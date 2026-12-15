@@ -144,7 +144,7 @@ function migrar(PDO $pdo): void {
    equipe (sem endereço de abrigo). */
 function semearSeVazio(PDO $pdo): void {
     $n = (int)$pdo->query("SELECT COUNT(*) FROM registros WHERE entidade = 'Servico'")->fetchColumn();
-    if ($n > 0) return;
+    if ($n > 0) { corrigirServicos($pdo); return; }
     $arq = __DIR__ . '/semente_servicos.json';
     if (!is_file($arq)) return;
     $itens = json_decode((string)file_get_contents($arq), true) ?: [];
@@ -155,6 +155,42 @@ function semearSeVazio(PDO $pdo): void {
         $criado = $it['created_date'] ?? agora();
         unset($it['id'], $it['created_date'], $it['updated_date'], $it['created_by_id'], $it['created_by']);
         $st->execute([$id, json_encode($it, JSON_UNESCAPED_UNICODE), $criado, agora()]);
+    }
+}
+
+/* Correções do cadastro já gravado (correcoes_servicos.json), aplicadas uma única vez.
+   Campo a campo, só troca o valor antigo conhecido: o que a equipe editou no painel fica. */
+function corrigirServicos(PDO $pdo): void {
+    $marca = 'correcao-servicos-2026-12-15';
+    $ja = $pdo->prepare("SELECT 1 FROM registros WHERE id = ?");
+    $ja->execute([$marca]);
+    if ($ja->fetchColumn()) return;
+    $itens = json_decode((string)@file_get_contents(__DIR__ . '/correcoes_servicos.json'), true);
+    if (!is_array($itens)) return;
+
+    $pdo->beginTransaction();
+    try {
+        /* a marca vai primeiro: se dois pedidos chegarem juntos, o segundo falha aqui */
+        $pdo->prepare("INSERT INTO registros (id, entidade, dono_id, dados, cifrado, criado_em, atualizado_em)
+                       VALUES (?, '_correcao', NULL, '{}', 0, ?, ?)")->execute([$marca, agora(), agora()]);
+        $ler = $pdo->prepare("SELECT dados FROM registros WHERE id = ? AND entidade = 'Servico'");
+        $gravar = $pdo->prepare("UPDATE registros SET dados = ?, atualizado_em = ? WHERE id = ?");
+        foreach ($itens as $it) {
+            $ler->execute([$it['id']]);
+            $d = json_decode((string)$ler->fetchColumn(), true);
+            $ler->closeCursor();
+            if (!is_array($d)) continue;
+            $mudou = false;
+            foreach ($it['depois'] as $campo => $novo) {
+                if (($d[$campo] ?? null) !== $it['antes'][$campo]) continue;
+                $d[$campo] = $novo;
+                $mudou = true;
+            }
+            if ($mudou) $gravar->execute([json_encode($d, JSON_UNESCAPED_UNICODE), agora(), $it['id']]);
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
     }
 }
 

@@ -6,6 +6,8 @@ import {
 import QuickExitButton from "@/components/QuickExitButton";
 import { api } from "@/api/apiClient";
 import { responder, responderInformativo, SAUDACAO, detectarCidade } from "@/lib/assistenteRede";
+import { numeroParaLigar } from "@/lib/telefone";
+import { carregarRede } from "@/lib/redeApoio";
 
 const C = {
   page: "#FAF8FE", card: "#FFFFFF", border: "#D9CFF0",
@@ -40,7 +42,7 @@ function Texto({ children }) {
 }
 
 function CartaoServico({ s, cidade }) {
-  const tel = String(s.telefone || "").replace(/\D/g, "");
+  const tel = numeroParaLigar(s.telefone);
   const cor = s.estadual ? C.purple : C.pink;
   const fundo = s.estadual ? C.purpleSoft : C.pinkSoft;
   return (
@@ -106,6 +108,9 @@ export default function Assistente() {
   const [pensando, setPensando] = useState(false);
   const fimRef = useRef(null);
 
+  /* já vai baixando a lista enquanto a pessoa lê a saudação */
+  useEffect(() => { carregarRede().catch(() => {}); }, []);
+
   /* mesma normalização e mesma regra de sigilo do diretório */
   useEffect(() => {
     let vivo = true;
@@ -140,13 +145,15 @@ export default function Assistente() {
     setTexto("");
     setPensando(true);
 
-    /* pequeno atraso só para a resposta não "piscar" na tela; a busca é local */
-    setTimeout(() => {
+    /* pequeno atraso só para a resposta não "piscar" na tela; a busca é local.
+       Se a lista não baixar, responde mesmo assim: 180 e 190 não dependem dela. */
+    setTimeout(async () => {
+      const semRede = await carregarRede().then(() => false, () => true);
       const nova = detectarCidade(p);
       if (nova) setCidadeAtual(nova);
       const r =
         responderInformativo(p) ||
-        responder(p, { cidadeAtual: nova || cidadeAtual, cadastrados });
+        responder(p, { cidadeAtual: nova || cidadeAtual, cadastrados, semRede });
       setMsgs((m) => [...m, { de: "bot", ...r, cidadeNome: (nova || cidadeAtual)?.nome }]);
       setPensando(false);
     }, 260);

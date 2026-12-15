@@ -10,9 +10,7 @@
  */
 
 import { MUNICIPIOS, SERVICOS_ESTADUAIS } from "@/data/redePB";
-import { SERVICOS_LOCAIS } from "@/data/redeSaudePB";
-import { SERVICOS_ESPECIALIZADOS } from "@/data/redeEspecializadaPB";
-import { SERVICOS_SUAS } from "@/data/redeSuasPB";
+import { servicosDaCidade } from "@/lib/redeApoio";
 
 export const TEXTO_SIGILO =
   "O endereço é sigiloso, por segurança. O acesso acontece por encaminhamento do CRAM, da DEAM ou da Justiça — ligue no número acima que elas fazem o encaminhamento.";
@@ -55,13 +53,13 @@ const INTENCOES = [
 ];
 
 const CATS = {
-  delegacia: ["Delegacia / DEAM", "Patrulha Maria da Penha"],
+  delegacia: ["Delegacia / DEAM", "Patrulha Maria da Penha", "Delegacia comum"],
   abrigo: ["Abrigo"],
   cram: ["CRAM"],
   juridico: ["Defensoria"],
-  creas: ["CREAS", "CRAS"],
+  creas: ["CREAS", "CRAS", "Assistência social"],
   mp: ["Ministério Público"],
-  saude: ["UPA / Saúde", "Hospital", "CAPS", "Saúde"],
+  saude: ["UPA / Saúde", "Hospital", "CAPS", "Saúde", "Posto de saúde"],
 };
 
 export function detectarIntencao(texto) {
@@ -71,16 +69,6 @@ export function detectarIntencao(texto) {
 }
 
 /* ---------- montagem da resposta ---------- */
-
-/* cadastrados = registros da entidade Servico (API própria), já normalizados pelo componente */
-export function servicosDaCidade(ibge, cadastrados = []) {
-  return [
-    ...(SERVICOS_ESPECIALIZADOS[ibge] || []),
-    ...(SERVICOS_LOCAIS[ibge] || []),
-    ...(SERVICOS_SUAS[ibge] || []),
-    ...cadastrados.filter((s) => s.cidadeIbge === ibge),
-  ];
-}
 
 const ESTADUAL = (tel) => SERVICOS_ESTADUAIS.find((s) => String(s.telefone) === tel);
 
@@ -105,7 +93,7 @@ const D_190 = () =>
 
 /* Resposta principal. Devolve { texto, cartoes, sugestoes } */
 export function responder(pergunta, contexto = {}) {
-  const { cidadeAtual = null, cadastrados = [] } = contexto;
+  const { cidadeAtual = null, cadastrados = [], semRede = false } = contexto;
   const cidadeDita = detectarCidade(pergunta);
   const cidade = cidadeDita || cidadeAtual;
   const intencao = detectarIntencao(pergunta);
@@ -131,7 +119,17 @@ export function responder(pergunta, contexto = {}) {
     };
   }
 
+  if (semRede) {
+    return {
+      texto: `Não consegui carregar a lista de **${cidade.nome}** agora. Ligue **180**: a central diz onde ir na sua região. Em perigo imediato, ligue **190**.`,
+      cartoes: [D_180(), D_190()],
+      cidade,
+      sugestoes: [`Delegacia em ${cidade.nome}`, "O que é medida protetiva?"],
+    };
+  }
+
   const todos = servicosDaCidade(cidade.ibge, cadastrados);
+  const daCidade = todos.filter((s) => s.local !== false);
 
   /* 3. denúncia anônima */
   if (intencao === "anonimo") {
@@ -147,13 +145,13 @@ export function responder(pergunta, contexto = {}) {
   const cats = CATS[intencao];
   if (cats) {
     const achados = todos
-      .filter((s) => cats.includes(s.categoria))
+      .filter((s) => cats.includes(s.categoria) && s.local !== false)
       /* na ordem da lista de categorias: CREAS (especializado) antes do CRAS */
       .sort((x, y) => cats.indexOf(x.categoria) - cats.indexOf(y.categoria));
 
     if (achados.length) {
       const rotulo = {
-        delegacia: "delegacia especializada",
+        delegacia: achados[0].categoria === "Delegacia / DEAM" ? "delegacia" : "delegacia (a cidade não tem Delegacia da Mulher no nosso levantamento)",
         abrigo: "acolhimento",
         cram: "centro de referência",
         juridico: "atendimento jurídico gratuito",
@@ -177,7 +175,7 @@ export function responder(pergunta, contexto = {}) {
       };
     }
 
-    /* categoria pedida não existe na cidade */
+    /* categoria pedida não existe na cidade: 180 e os canais que atendem todo o estado */
     return {
       texto: `**${cidade.nome}** não tem ${
         intencao === "delegacia" ? "delegacia da mulher própria"
@@ -185,20 +183,20 @@ export function responder(pergunta, contexto = {}) {
         : intencao === "cram" ? "CRAM próprio"
         : "esse serviço"
       } no nosso levantamento — e isso é comum: nem toda cidade da Paraíba tem.\n\nVocê tem direito a ser atendida na **unidade de referência da sua região**. Ligue **180** que a central identifica qual é e te orienta sobre como chegar. O **CRAS** da sua cidade também faz esse encaminhamento.`,
-      cartoes: [D_180()],
+      cartoes: [D_180(), ...todos.filter((s) => s.local === false && cats.includes(s.categoria))],
       cidade,
       sugestoes: sugestoesPara(cidade, todos, intencao),
     };
   }
 
   /* 5. lista geral da cidade */
-  if (todos.length) {
-    const especializados = todos.filter((s) =>
-      ["Delegacia / DEAM", "CRAM", "Abrigo", "Defensoria", "CREAS", "Ministério Público", "Patrulha Maria da Penha"].includes(s.categoria)
+  if (daCidade.length) {
+    const especializados = daCidade.filter((s) =>
+      ["Delegacia / DEAM", "CRAM", "Abrigo", "Defensoria", "CREAS", "Ministério Público", "Patrulha Maria da Penha"].includes(s.categoria) && !s.geral
     );
-    const mostrar = especializados.length ? especializados : todos;
+    const mostrar = especializados.length ? especializados : daCidade;
     return {
-      texto: `Em **${cidade.nome}** temos ${todos.length} serviço${todos.length > 1 ? "s" : ""} no levantamento${
+      texto: `Em **${cidade.nome}** temos ${daCidade.length} serviço${daCidade.length > 1 ? "s" : ""} no levantamento${
         especializados.length ? `, sendo ${especializados.length} especializado${especializados.length > 1 ? "s" : ""} em violência contra a mulher` : ""
       }. Os principais:`,
       cartoes: mostrar.slice(0, 6),
