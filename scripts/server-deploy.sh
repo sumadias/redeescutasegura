@@ -32,6 +32,13 @@ else
   rm -rf "$DEST/.git" "$DEST/server-deploy.sh"
 fi
 
+# /aplicativos e uma pagina do site. Em 15/12/2026 uma pasta de imagens com o
+# mesmo nome foi publicada e o Apache passou a responder 403 no lugar da pagina.
+# As imagens estao agora em /imagens-apps; a copia acima nao apaga o que sobrou.
+if [ -f "$DEST/aplicativos/app-sos.jpg" ] && [ -f "$DEST/imagens-apps/app-sos.jpg" ]; then
+  rm -rf "$DEST/aplicativos"
+fi
+
 # A pagina temporaria da HostGator (index.php) teria prioridade sobre o
 # index.html do site; remove apenas se for mesmo a pagina placeholder.
 if [ -f "$DEST/index.php" ] && grep -qi "hostgator" "$DEST/index.php"; then
