@@ -80,13 +80,13 @@ export default function GravadorAudio({ onGuardar, onCancelar }) {
   }
 
   return (
-    <div className="rounded-xl border p-4 space-y-3" style={{ background: "#fff", borderColor: "#E7E5E4" }}>
+    <div className="rounded-xl border p-4 space-y-3" style={{ background: "#fff", borderColor: "#D9CFF0" }}>
       {estado === "idle" && (
         <button
           onClick={iniciarGravacao}
           aria-label="Iniciar gravação de áudio"
           className="w-full h-12 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 focus:outline-none focus:ring-2"
-          style={{ background: "#FFF1F2", color: "#9F1239", border: "2px dashed #9F1239" }}
+          style={{ background: "#FCEAF2", color: "#B02E69", border: "2px dashed #B02E69" }}
         >
           <Mic className="w-5 h-5" /> Iniciar gravação
         </button>
@@ -99,7 +99,7 @@ export default function GravadorAudio({ onGuardar, onCancelar }) {
               <span className="w-3 h-3 rounded-full bg-red-600 animate-pulse" />
               <span className="text-sm font-semibold" style={{ color: "#B91C1C" }}>Gravando… {formatarTempo(segundos)}</span>
             </div>
-            <span className="text-xs" style={{ color: "#A8A29E" }}>máx 3 min</span>
+            <span className="text-xs" style={{ color: "#6A618A" }}>máx 3 min</span>
           </div>
           <button
             onClick={pararGravacao}
@@ -119,13 +119,13 @@ export default function GravadorAudio({ onGuardar, onCancelar }) {
               onClick={togglePlay}
               aria-label={tocando ? "Pausar áudio" : "Reproduzir áudio"}
               className="w-10 h-10 rounded-full flex items-center justify-center focus:outline-none focus:ring-2"
-              style={{ background: "#F0FDFA" }}
+              style={{ background: "#F4F0FB" }}
             >
-              {tocando ? <Pause className="w-5 h-5" style={{ color: "#0F766E" }} /> : <Play className="w-5 h-5" style={{ color: "#0F766E" }} />}
+              {tocando ? <Pause className="w-5 h-5" style={{ color: "#5E45B0" }} /> : <Play className="w-5 h-5" style={{ color: "#5E45B0" }} />}
             </button>
             <div className="flex-1">
-              <p className="text-sm font-medium" style={{ color: "#292524" }}>Áudio gravado</p>
-              <p className="text-xs" style={{ color: "#78716C" }}>{formatarTempo(segundos)}</p>
+              <p className="text-sm font-medium" style={{ color: "#2E2352" }}>Áudio gravado</p>
+              <p className="text-xs" style={{ color: "#5F5680" }}>{formatarTempo(segundos)}</p>
             </div>
             <button onClick={descartarAudio} aria-label="Descartar áudio" className="p-1 focus:outline-none focus:ring-2 rounded">
               <Trash2 className="w-4 h-4" style={{ color: "#B91C1C" }} />
@@ -136,7 +136,7 @@ export default function GravadorAudio({ onGuardar, onCancelar }) {
             <button
               onClick={onCancelar}
               className="flex-1 h-10 rounded-lg border text-sm font-medium focus:outline-none focus:ring-2"
-              style={{ borderColor: "#D6D3D1", color: "#57534E" }}
+              style={{ borderColor: "#C9BDE8", color: "#4F4570" }}
             >
               Cancelar
             </button>
@@ -144,7 +144,7 @@ export default function GravadorAudio({ onGuardar, onCancelar }) {
               onClick={guardar}
               aria-label="Guardar áudio no diário"
               className="flex-1 h-10 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2"
-              style={{ background: "#9F1239" }}
+              style={{ background: "#B02E69" }}
             >
               Guardar áudio
             </button>

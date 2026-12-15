@@ -52,7 +52,7 @@ export default function ConquistaModal({ conquista, onClose }) {
               🏆 CONQUISTA DESBLOQUEADA
             </div>
 
-            <h2 className="text-xl font-extrabold text-foreground mb-1">{conquista.titulo}</h2>
+            <h2 className="text-xl font-semibold text-foreground mb-1">{conquista.titulo}</h2>
             <p className="text-sm text-muted-foreground mb-2">{conquista.descricao}</p>
 
             <div className="flex items-center justify-center gap-1 mb-5">

@@ -4,6 +4,11 @@ module.exports = {
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		/* nada abaixo de 14 px no site: text-xs vale 14 e text-sm vale 15 */
+  		fontSize: {
+  			xs: ['0.875rem', { lineHeight: '1.25rem' }],
+  			sm: ['0.9375rem', { lineHeight: '1.375rem' }],
+  		},
   		fontFamily: {
   			lora: ['var(--font-lora)'],
   			inter: ['var(--font-inter)'],

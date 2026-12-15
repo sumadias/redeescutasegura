@@ -106,7 +106,23 @@ const integrations = {
   },
 };
 
+/* Cursos, mentorias e teste dos aplicativos (public/api/lib/formacao.php) */
+const formacao = {
+  inicio: () => chamar("GET", "/formacao/inicio"),
+  sala: () => chamar("GET", "/formacao/sala"),
+  aula: (id) => chamar("GET", `/formacao/aula/${encodeURIComponent(id)}`),
+  marcar: (aula_id, feita) => chamar("POST", "/formacao/feita", { aula_id, feita }),
+  pedirMentoria: (pedido) => chamar("POST", "/formacao/mentoria", pedido),
+  cancelarMentoria: () => chamar("DELETE", "/formacao/mentoria"),
+  meus: () => chamar("GET", "/formacao/meus"),
+  apagarMeus: () => chamar("DELETE", "/formacao/meus"),
+  testarApps: (dados) => chamar("POST", "/formacao/teste", dados),
+  painel: () => chamar("GET", "/admin/formacao"),
+  painelAgir: (acao, dados) => chamar("POST", "/admin/formacao", { acao, ...dados }),
+};
+
 export const api = {
+  formacao,
   entities: new Proxy({}, { get: (_alvo, nome) => entidade(String(nome)) }),
   auth,
   integrations,

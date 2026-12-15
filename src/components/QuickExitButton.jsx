@@ -3,6 +3,11 @@ import { X } from "lucide-react";
 
 const DEFAULT_EXIT_URL = "https://www.google.com/search?q=previsao+do+tempo+hoje";
 
+/* Esc uma vez fecha menus e janelas; duas vezes seguidas sai do site. Antes uma
+   única tecla tirava a pessoa daqui, e quem navega por teclado ou leitor de
+   tela saía sem querer ao fechar o menu. */
+const MS_ENTRE_TOQUES = 700;
+
 export function getQuickExitUrl() {
   try {
     return localStorage.getItem("quick_exit_url") || DEFAULT_EXIT_URL;
@@ -28,10 +33,16 @@ function activateExit() {
   window.location.replace(getQuickExitUrl());
 }
 
-export default function QuickExitButton() {
+/* noTopo: dentro do cabeçalho do site. Sem isso, flutua no canto da tela
+   (telas do aplicativo, que não têm o cabeçalho). */
+export default function QuickExitButton({ noTopo = false }) {
   useEffect(() => {
+    let ultimo = 0;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") activateExit();
+      if (e.key !== "Escape" || e.repeat) return;
+      const agora = Date.now();
+      if (agora - ultimo < MS_ENTRE_TOQUES) activateExit();
+      ultimo = agora;
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -41,11 +52,15 @@ export default function QuickExitButton() {
     <button
       type="button"
       onClick={activateExit}
-      className="fixed top-3 right-3 z-50 flex items-center gap-1.5 px-4 h-9 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-teal-400 transition-all duration-200"
-      aria-label="Sair rapidamente da plataforma. Pressione ESC a qualquer momento."
+      className={
+        noTopo
+          ? "bt sair"
+          : "fixed top-3 right-3 z-50 flex items-center gap-1.5 px-4 h-11 rounded-full bg-[#2E2352] text-white text-sm font-semibold shadow-lg hover:bg-[#46338F] focus:outline-none focus:ring-4 focus:ring-violet-300 transition-all duration-200"
+      }
+      aria-label="Sair rápido: troca esta página por uma neutra. No teclado, aperte Esc duas vezes."
     >
-      <X className="w-3.5 h-3.5" aria-hidden="true" />
-      <span>Sair rapidamente</span>
+      {!noTopo && <X className="w-4 h-4" aria-hidden="true" />}
+      <span>Sair rápido</span>
     </button>
   );
 }

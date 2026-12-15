@@ -13,10 +13,10 @@ import QuickExitButton, { getQuickExitUrl } from "@/components/QuickExitButton";
  * seguro ligar neste aparelho, como pede o documento de melhorias.
  */
 const C = {
-  fundo: "#150E38",
-  perigo: "#DC2626",
-  servico: "#6D3FD4",
-  sair: "#1F2937",
+  fundo: "#2E2352",
+  perigo: "#B02E69",
+  servico: "#5E45B0",
+  sair: "#46338F",
   texto: "#F3F0FA",
 };
 
@@ -50,8 +50,8 @@ export default function Agora() {
       <QuickExitButton />
 
       <main className="flex-1 flex flex-col justify-center max-w-md mx-auto w-full px-5 py-10">
-        <h1 className="text-2xl font-extrabold text-center mb-1">O que você precisa agora?</h1>
-        <p className="text-center text-sm mb-8" style={{ color: "#C9C2E8" }}>
+        <h1 className="text-2xl font-semibold text-center mb-1">O que você precisa agora?</h1>
+        <p className="text-center text-sm mb-8" style={{ color: "#E6DEF8" }}>
           Toque em uma opção. Nada é registrado.
         </p>
 
@@ -109,16 +109,16 @@ export default function Agora() {
           />
         </div>
 
-        <p className="text-center text-xs mt-8" style={{ color: "#9E96C8" }}>
-          <strong style={{ color: "#C9C2E8" }}>180</strong> orienta e recebe denúncia ·{" "}
-          <strong style={{ color: "#C9C2E8" }}>190</strong> é emergência imediata.
-          A tecla Esc também sai daqui.
+        <p className="text-center text-xs mt-8" style={{ color: "#CFC3EE" }}>
+          <strong style={{ color: "#E6DEF8" }}>180</strong> orienta e recebe denúncia ·{" "}
+          <strong style={{ color: "#E6DEF8" }}>190</strong> é emergência imediata.
+          Esc duas vezes também sai daqui.
         </p>
 
         <button
           onClick={() => navigate("/")}
-          className="mt-6 mx-auto text-sm inline-flex items-center gap-1.5"
-          style={{ color: "#9E96C8" }}
+          className="mt-3 mx-auto min-h-11 text-sm inline-flex items-center gap-1.5"
+          style={{ color: "#CFC3EE" }}
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Voltar ao site
         </button>

@@ -24,20 +24,20 @@ export default function TreinoAcolhimento() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/jogos" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/jogos" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Jogos Educativos
           </Link>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide mt-4"
-            style={{ color: "#F5B8CE" }}>
+            style={{ color: "#8F2253" }}>
             <Users className="w-3.5 h-3.5" aria-hidden="true" /> Para profissionais
           </span>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-1.5">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-1.5">
             Treino de acolhimento
           </h1>
-          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             Pratique respostas com uma personagem inteiramente fictícia. Escolha uma resposta e veja
             o retorno com base numa rubrica de acolhimento.
           </p>
@@ -60,7 +60,7 @@ export default function TreinoAcolhimento() {
               const escolhida = escolha === k;
               const destaque = respondido && o.seguro;
               let borda = T.borda, fundo = T.cartao;
-              if (destaque) { borda = "#86EFAC"; fundo = "#F0FDF4"; }
+              if (destaque) { borda = "#B9A9E3"; fundo = "#F4F0FB"; }
               else if (escolhida) { borda = T.roxo; fundo = T.roxoSuave; }
               return (
                 <button key={k} onClick={() => !respondido && setEscolha(k)} disabled={respondido}
@@ -69,7 +69,7 @@ export default function TreinoAcolhimento() {
                   aria-pressed={escolhida}>
                   <span className="w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5"
                     style={{ borderColor: borda }} aria-hidden="true">
-                    {destaque && <Check className="w-3.5 h-3.5" style={{ color: "#16A34A" }} />}
+                    {destaque && <Check className="w-3.5 h-3.5" style={{ color: "#5E45B0" }} />}
                   </span>
                   <span className="leading-relaxed">{o.texto}</span>
                 </button>
@@ -79,15 +79,15 @@ export default function TreinoAcolhimento() {
 
           {respondido && (
             <div className="mt-5 rounded-xl px-5 py-4" role="status" aria-live="polite"
-              style={{ background: "#FFF7ED", border: "1px solid #FDBA74" }}>
-              <p className="font-bold text-sm flex items-center gap-2" style={{ color: "#9A3412" }}>
+              style={{ background: "#FCEAF2", border: "1px solid #F0B3CC" }}>
+              <p className="font-bold text-sm flex items-center gap-2" style={{ color: "#B02E69" }}>
                 <Lightbulb className="w-4 h-4" aria-hidden="true" /> Retorno
               </p>
-              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: "#7C2D12" }}>
+              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: "#6E1B42" }}>
                 {c.opcoes[escolha].retorno}
               </p>
               {!c.opcoes[escolha].seguro && acolhedora && (
-                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#6E1B42" }}>
                   <strong>Resposta que acolhe melhor:</strong> {acolhedora.texto}
                 </p>
               )}

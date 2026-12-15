@@ -146,7 +146,93 @@ confere(((await B("GET", "/entidades/ChatSessao")).dados || []).some((s) => s.id
 confere(((await B("GET", "/entidades/DiarioEmocao")).dados || []).every((d) => d.id !== diario.id), "profissional continua SEM acesso ao diário de A");
 confere(((await ADM("GET", "/admin/equipe")).dados || []).some((m) => m.email === emailB), "B aparece na lista da equipe");
 
-console.log("\n8. Sair");
+console.log("\n8. Formação: só participante de projeto aprovado entra");
+const agir = (acao, dados = {}) => ADM("POST", "/admin/formacao", { acao, ...dados });
+const inicio0 = (await ANON("GET", "/formacao/inicio")).dados;
+confere(Array.isArray(inicio0?.cursos) && typeof inicio0.mentorias_abertas === "boolean", "página pública responde sem login");
+confere((await ANON("GET", "/formacao/sala")).status === 401, "sala exige login");
+confere((await A("GET", "/formacao/sala")).dados?.participa === false, "conta comum não participa (e não recebe curso nenhum)");
+confere((await A("GET", "/admin/formacao")).status === 403, "conta comum não vê o painel da formação");
+confere((await A("POST", "/admin/formacao", { acao: "projeto.salvar", nome: "x" })).status === 403, "conta comum não age no painel");
+confere((await B("GET", "/admin/formacao")).status === 403, "profissional também não: só administração");
+let p8 = (await agir("projeto.salvar", { nome: "Projeto teste " + sufixo })).dados;
+const proj = p8.projetos.find((p) => p.nome.endsWith(sufixo));
+confere(proj?.ativo === true, "admin cria o projeto");
+confere((await agir("participantes.incluir", { id: proj.id, lista: "Ana, isto-nao-e-email" })).status === 400, "lista com e-mail errado é recusada inteira");
+p8 = (await agir("participantes.incluir", { id: proj.id, lista: `Ana Teste, ${emailA.toUpperCase()}\r\n\r\n${emailA}` })).dados;
+confere(p8.projetos.find((p) => p.id === proj.id).participantes.length === 1, "mesmo e-mail duas vezes entra uma só");
+p8 = (await agir("curso.salvar", { titulo: "Curso teste " + sufixo, texto: "Descrição", capa: "celular" })).dados;
+let curso = p8.cursos.find((c) => c.titulo.endsWith(sufixo));
+confere(curso && !curso.publicado, "curso novo nasce escondido");
+confere((await agir("curso.salvar", { ...curso, publicado: true })).status === 400, "curso sem aula não é publicado");
+confere((await agir("aula.salvar", { curso_id: curso.id, titulo: "x", video: "https://site-estranho.com/v" })).status === 400, "vídeo fora do YouTube é recusado");
+confere((await agir("aula.salvar", { curso_id: curso.id, titulo: "x" })).status === 400, "aula vazia é recusada");
+p8 = (await agir("aula.salvar", { curso_id: curso.id, titulo: "Aula 1", video: "https://www.youtube.com/watch?v=abcdefghijk&t=3", texto: "CONTEUDO-" + sufixo, ordem: 1 })).dados;
+curso = p8.cursos.find((c) => c.id === curso.id);
+const aula = curso.aulas[0];
+confere(aula?.video === "abcdefghijk", "do link fica só o código do vídeo");
+confere((await A("GET", `/formacao/aula/${aula.id}`)).status === 404, "aula de curso escondido não abre");
+await agir("curso.salvar", { ...curso, publicado: true });
+const pub = (await ANON("GET", "/formacao/inicio")).dados.cursos.find((c) => c.id === curso.id);
+confere(pub?.aulas === 1 && !JSON.stringify(pub).includes("CONTEUDO"), "o público vê título e número de aulas, nunca o conteúdo");
+confere((await ANON("GET", `/formacao/aula/${aula.id}`)).status === 401, "visitante não abre a aula");
+confere((await B("GET", `/formacao/aula/${aula.id}`)).status === 403, "quem não está em projeto não abre a aula");
+const salaA = (await A("GET", "/formacao/sala")).dados;
+confere(salaA.participa && salaA.projetos.length === 1 && salaA.cursos.some((c) => c.id === curso.id), "participante entra na sala e vê o curso");
+confere((await A("GET", `/formacao/aula/${aula.id}`)).dados?.texto === "CONTEUDO-" + sufixo, "participante abre a aula");
+confere((await B("POST", "/formacao/feita", { aula_id: aula.id })).status === 403, "quem não participa não marca aula");
+await A("POST", "/formacao/feita", { aula_id: aula.id, feita: true });
+await A("POST", "/formacao/feita", { aula_id: aula.id, feita: true });
+confere((await A("GET", "/formacao/sala")).dados.cursos.find((c) => c.id === curso.id).aulas[0].feita === true, "progresso guardado (marcar duas vezes não dá erro)");
+
+const pedidoOk = { tema: "carreira", formato: "individual", contato: "plataforma" };
+await agir("mentorias.abrir", { abertas: false });
+confere((await A("POST", "/formacao/mentoria", pedidoOk)).status === 409, "mentoria fechada não recebe pedido");
+await agir("mentorias.abrir", { abertas: true });
+confere((await B("POST", "/formacao/mentoria", pedidoOk)).status === 403, "quem não participa não pede mentoria");
+confere((await A("POST", "/formacao/mentoria", { ...pedidoOk, tema: "<script>" })).status === 400, "opção inventada é recusada");
+confere((await A("POST", "/formacao/mentoria", pedidoOk)).status === 201, "participante pede mentoria");
+confere((await A("POST", "/formacao/mentoria", pedidoOk)).status === 409, "um pedido por vez");
+let men = (await ADM("GET", "/admin/formacao")).dados.mentorias.find((m) => m.quem === meA.anonymous_id);
+confere(!!men && !JSON.stringify(men).includes(emailA), "com contato pela plataforma, a equipe vê o código anônimo, não o e-mail");
+await agir("mentoria.responder", { id: men.id, resposta: "Sua mentora foi escolhida.", situacao: "combinada" });
+confere((await A("GET", "/formacao/sala")).dados.mentoria?.resposta === "Sua mentora foi escolhida.", "a resposta aparece na sala");
+
+if (existsSync(BANCO)) {
+  const b = new DatabaseSync(BANCO, { readOnly: true });
+  const tudo = JSON.stringify([b.prepare("SELECT * FROM formacao_participantes").all(), b.prepare("SELECT * FROM formacao_mentorias").all()]);
+  confere(!tudo.toLowerCase().includes(emailA) && !tudo.includes("carreira"), "no banco, participantes e pedidos estão cifrados");
+}
+await agir("projeto.salvar", { id: proj.id, nome: proj.nome, ativo: false });
+confere((await A("GET", "/formacao/sala")).dados.participa === false, "projeto pausado fecha a sala na hora");
+confere((await A("GET", `/formacao/aula/${aula.id}`)).status === 403, "e fecha também a aula");
+confere((await A("GET", "/formacao/meus")).dados.registros === 2, "ela ainda vê que há 2 registros seus");
+await A("DELETE", "/formacao/meus");
+confere((await A("GET", "/formacao/meus")).dados.registros === 0, "e apaga tudo, mesmo fora do projeto");
+
+console.log("\n9. Inscrição para testar os aplicativos");
+const insc = { nome: "Teste <b>", email: `apps.${sufixo}@teste.local`, apps: ["sos", "inventado"], aceite: true };
+confere((await ANON("POST", "/formacao/teste", { ...insc, aceite: "sim" })).status === 400, "sem autorização marcada não grava");
+confere((await ANON("POST", "/formacao/teste", { ...insc, email: "errado" })).status === 400, "e-mail errado é recusado");
+confere((await ANON("POST", "/formacao/teste", { ...insc, apps: ["inventado"] })).status === 400, "aplicativo inventado é recusado");
+const r1 = await ANON("POST", "/formacao/teste", insc), r2 = await ANON("POST", "/formacao/teste", { ...insc, apps: ["dias"] });
+confere(r1.status === 201 && JSON.stringify(r1.dados) === JSON.stringify(r2.dados), "inscrição repetida responde igual (não revela quem já está na lista)");
+const t9 = (await ADM("GET", "/admin/formacao")).dados.testes.filter((t) => t.email === insc.email);
+confere(t9.length === 1 && t9[0].apps.join() === "dias", "fica uma inscrição só, com a última escolha");
+if (existsSync(BANCO)) confere(!JSON.stringify(new DatabaseSync(BANCO, { readOnly: true }).prepare("SELECT * FROM testes_aplicativos").all()).includes(sufixo), "no banco, nome e e-mail estão cifrados");
+await agir("teste.apagar", { id: t9[0].id });
+confere(!(await ADM("GET", "/admin/formacao")).dados.testes.some((t) => t.email === insc.email), "admin apaga a inscrição");
+let barrou = false;
+for (let i = 0; i < 45 && !barrou; i++) barrou = (await ANON("POST", "/formacao/teste", insc)).status === 429;
+confere(barrou, "muitas inscrições seguidas do mesmo lugar são barradas");
+
+/* deixa o banco local como estava */
+for (const t of (await ADM("GET", "/admin/formacao")).dados.testes) if (t.email === insc.email) await agir("teste.apagar", { id: t.id });
+await agir("curso.apagar", { id: curso.id });
+await agir("projeto.apagar", { id: proj.id });
+await agir("mentorias.abrir", { abertas: inicio0.mentorias_abertas });
+
+console.log("\n10. Sair");
 await A("POST", "/auth/sair");
 confere((await A("GET", "/auth/eu")).status === 401, "depois de sair, a sessão não vale mais");
 

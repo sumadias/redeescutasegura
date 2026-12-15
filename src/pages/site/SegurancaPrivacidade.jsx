@@ -14,7 +14,7 @@ import { Secao, Cartao, FaixaAjuda } from "@/components/site/ui";
 const MEDIDAS = [
   {
     icone: DoorOpen, titulo: "Sair rápido, a qualquer momento",
-    texto: "O botão “Sair rapidamente” fica sempre no canto da tela. A tecla Esc faz o mesmo: troca esta página por uma neutra na hora. Ninguém precisa saber o que você estava vendo.",
+    texto: "O botão “Sair rápido” fica sempre no alto da tela. Apertar Esc duas vezes seguidas faz o mesmo: troca esta página por uma neutra na hora. Ninguém precisa saber o que você estava vendo.",
   },
   {
     icone: MapPinOff, titulo: "O site não pede sua localização",
@@ -34,12 +34,12 @@ export default function SegurancaPrivacidade() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-          <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
             Segurança e privacidade
           </h1>
-          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
             Como usar este site com mais discrição, e o que ele faz — e não faz — para proteger
             você. Faça só o que for seguro neste momento.
           </p>
@@ -64,9 +64,9 @@ export default function SegurancaPrivacidade() {
 
         {/* honestidade sobre o que o site NÃO controla */}
         <div className="mt-6 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             <strong>O que não podemos prometer:</strong> este site não controla o histórico do seu
             navegador, notificações do aparelho ou o que outras contas registram. Por isso não
             dizemos que “apagamos tudo” — dizemos com honestidade o que está no nosso alcance.

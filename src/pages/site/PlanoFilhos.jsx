@@ -25,16 +25,16 @@ export default function PlanoFilhos() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/orientacao" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/orientacao" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Orientação
           </Link>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-3">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-3">
             Plano para filhos e dependentes
           </h1>
-          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             Um checklist para se organizar com calma. Você não precisa completar tudo hoje — marque
             só o que for seguro preparar.
           </p>
@@ -48,7 +48,7 @@ export default function PlanoFilhos() {
             const ativo = perfis.includes(p.id);
             return (
               <button key={p.id} onClick={() => alternarPerfil(p.id)}
-                className="h-10 px-4 rounded-full text-sm font-medium border transition-colors inline-flex items-center gap-1.5"
+                className="h-11 px-4 rounded-full text-sm font-medium border transition-colors inline-flex items-center gap-1.5"
                 style={{
                   background: ativo ? T.roxoSuave : T.cartao,
                   color: ativo ? T.roxoTinta : T.texto,
@@ -73,10 +73,10 @@ export default function PlanoFilhos() {
                   return (
                     <button key={k} onClick={() => setFeito((f) => ({ ...f, [k]: !f[k] }))}
                       className="w-full text-left rounded-xl border p-4 flex items-start gap-3 transition-colors"
-                      style={{ background: marcado ? "#F0FDF4" : T.cartao, borderColor: marcado ? "#86EFAC" : T.borda }}
+                      style={{ background: marcado ? "#F4F0FB" : T.cartao, borderColor: marcado ? "#B9A9E3" : T.borda }}
                       aria-pressed={marcado}>
                       <span className="w-6 h-6 rounded-md border flex items-center justify-center flex-shrink-0 mt-0.5"
-                        style={{ borderColor: marcado ? "#16A34A" : "#D1D5DB", background: marcado ? "#16A34A" : "#fff" }}
+                        style={{ borderColor: marcado ? "#5E45B0" : "#C9BDE8", background: marcado ? "#5E45B0" : "#fff" }}
                         aria-hidden="true">
                         {marcado && <Check className="w-4 h-4 text-white" />}
                       </span>
@@ -92,9 +92,9 @@ export default function PlanoFilhos() {
         </div>
 
         <div className="mt-8 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             Este plano fica só na sua tela — não pedimos nomes nem guardamos nada. É educativo e não
             garante ausência de risco: um plano de saída deve considerar a sua situação, e o CRAM ou
             a assistência social podem ajudar a montá-lo com segurança. Em perigo imediato, ligue

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { api } from "@/api/apiClient";
 import {
-  SERVICOS_ESTADUAIS, MUNICIPIOS,
+  MUNICIPIOS,
   ORIENTACAO_ZONA_RURAL, DATA_VERIFICACAO,
 } from "@/data/redePB";
 import { SERVICOS_LOCAIS } from "@/data/redeSaudePB";
@@ -98,34 +98,26 @@ function detectarCidade(texto, municipios) {
 
 /* Paleta do layout institucional */
 const C = {
-  page: "#FAFAFB", card: "#FFFFFF", border: "#E5E7EB",
-  ink: "#1F2937", muted: "#6B7280",
-  pink: "#E8235C", pinkSoft: "#FCE7F3", pinkInk: "#BE1249",
-  purple: "#7C3AED", purpleSoft: "#F3E8FF", purpleInk: "#6D28D9",
-  red: "#EF4444", redSoft: "#FEE2E2", redInk: "#B91C1C",
-  orange: "#EA580C", orangeSoft: "#FFEDD5", orangeInk: "#C2410C",
-  teal: "#0D9488", tealSoft: "#CCFBF1", tealInk: "#0F766E",
-};
-
-const ESTADUAL_UI = {
-  "180": { icon: Phone,       fg: C.purple, bg: C.purpleSoft, badgeBg: C.purpleSoft, badgeFg: C.purpleInk, titulo: "Disque 180", sub: "Central de Atendimento\nà Mulher" },
-  "190": { icon: ShieldAlert, fg: C.purple, bg: C.purpleSoft, badgeBg: C.purpleSoft, badgeFg: C.purpleInk, titulo: "190",        sub: "Polícia Militar\nEmergência" },
-  "192": { icon: Plus,        fg: C.red,    bg: C.redSoft,    badgeBg: C.redSoft,    badgeFg: C.redInk,    titulo: "SAMU 192",   sub: "Serviço de Atendimento\nMóvel de Urgência" },
-  "193": { icon: Flame,       fg: C.orange, bg: C.orangeSoft, badgeBg: C.orangeSoft, badgeFg: C.orangeInk, titulo: "193",        sub: "Corpo de Bombeiros\nMilitar" },
-  "100": { icon: Users,       fg: C.teal,   bg: C.tealSoft,   badgeBg: C.tealSoft,   badgeFg: C.tealInk,   titulo: "Disque 100", sub: "Direitos Humanos\n(Anônimo)" },
+  page: "#FAF8FE", card: "#FFFFFF", border: "#D9CFF0",
+  ink: "#2E2352", muted: "#5F5680",
+  pink: "#B02E69", pinkSoft: "#FCEAF2", pinkInk: "#8F2253",
+  purple: "#5E45B0", purpleSoft: "#E6DEF8", purpleInk: "#46338F",
+  red: "#8F2253", redSoft: "#FCEAF2", redInk: "#8F2253",
+  orange: "#B02E69", orangeSoft: "#FCEAF2", orangeInk: "#B02E69",
+  teal: "#5E45B0", tealSoft: "#E6DEF8", tealInk: "#5E45B0",
 };
 
 const CAT_UI = {
   /* serviços estaduais (planilha verificada) */
-  "Atendimento à mulher":  { fg: "#DB2777", bg: C.pinkSoft,   icon: Users,       rot: "Atendimento à Mulher" },
+  "Atendimento à mulher":  { fg: "#B02E69", bg: C.pinkSoft,   icon: Users,       rot: "Atendimento à Mulher" },
   "Segurança pública":     { fg: C.purple,  bg: C.purpleSoft, icon: ShieldAlert, rot: "Segurança Pública" },
   "Urgência em saúde":     { fg: C.red,     bg: C.redSoft,    icon: Plus,        rot: "Saúde" },
   "Incêndio e salvamento": { fg: C.orange,  bg: C.orangeSoft, icon: Flame,       rot: "Incêndio e Salvamento" },
   "Direitos humanos":      { fg: C.teal,    bg: C.tealSoft,   icon: Heart,       rot: "Direitos Humanos" },
   /* serviços municipais (cadastro verificado) */
   "Delegacia / DEAM":      { fg: C.purple,  bg: C.purpleSoft, icon: ShieldAlert, rot: "Delegacia / DEAM" },
-  "Abrigo":                { fg: "#DB2777", bg: C.pinkSoft,   icon: Lock,        rot: "Abrigo" },
-  "CRAM":                  { fg: "#DB2777", bg: C.pinkSoft,   icon: HandHeart,   rot: "CRAM" },
+  "Abrigo":                { fg: "#B02E69", bg: C.pinkSoft,   icon: Lock,        rot: "Abrigo" },
+  "CRAM":                  { fg: "#B02E69", bg: C.pinkSoft,   icon: HandHeart,   rot: "CRAM" },
   "CREAS":                 { fg: C.teal,    bg: C.tealSoft,   icon: HandHeart,   rot: "CREAS" },
   "CRAS":                  { fg: C.teal,    bg: C.tealSoft,   icon: Users,       rot: "CRAS (assistência social)" },
   "UPA / Saúde":           { fg: C.red,     bg: C.redSoft,    icon: Plus,        rot: "UPA / Saúde" },
@@ -143,7 +135,7 @@ const CAT_UI = {
 
 function LinhaServico({ s, cidade }) {
   const [aberto, setAberto] = useState(false);
-  const ui = CAT_UI[s.categoria] || { fg: C.muted, bg: "#F3F4F6", icon: Info, rot: s.categoria };
+  const ui = CAT_UI[s.categoria] || { fg: C.muted, bg: "#F4F0FB", icon: Info, rot: s.categoria };
   const Icone = ui.icon;
   const tel = String(s.telefone).replace(/\D/g, "");
 
@@ -168,7 +160,7 @@ function LinhaServico({ s, cidade }) {
           </p>
           {s.local ? (
             s.sigiloso ? (
-              <p className="mt-1 pl-5 flex items-start gap-1.5 font-medium" style={{ color: "#BE1249" }}>
+              <p className="mt-1 pl-5 flex items-start gap-1.5 font-medium" style={{ color: "#8F2253" }}>
                 <Lock className="w-3.5 h-3.5 mt-[1px] flex-shrink-0" aria-hidden="true" />
                 Endereço sigiloso
               </p>
@@ -192,13 +184,13 @@ function LinhaServico({ s, cidade }) {
         <div className="md:w-[14%] flex md:justify-end gap-2">
           {tel.length >= 8 && (
             <a href={`tel:${tel}`}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg text-xs font-semibold text-white"
+              className="inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-lg text-xs font-semibold text-white"
               style={{ background: ui.fg }} aria-label={`Ligar para ${s.servico}`}>
               <Phone className="w-3.5 h-3.5" aria-hidden="true" /> Ligar
             </a>
           )}
           <button onClick={() => setAberto(!aberto)}
-            className="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-lg text-xs font-semibold border"
+            className="inline-flex items-center justify-center gap-1 h-11 px-3 rounded-lg text-xs font-semibold border"
             style={{ borderColor: ui.fg + "55", color: ui.fg, background: C.card }}
             aria-expanded={aberto}>
             Detalhes
@@ -208,9 +200,9 @@ function LinhaServico({ s, cidade }) {
       </div>
 
       {aberto && (
-        <div className="px-4 pb-4 border-t" style={{ borderColor: "#F3F4F6" }}>
+        <div className="px-4 pb-4 border-t" style={{ borderColor: "#F4F0FB" }}>
           {s.sigiloso && (
-            <p className="text-sm mt-3 px-3 py-2.5 rounded-lg flex items-start gap-2" style={{ background: C.pinkSoft, color: "#831843" }}>
+            <p className="text-sm mt-3 px-3 py-2.5 rounded-lg flex items-start gap-2" style={{ background: C.pinkSoft, color: "#6E1B42" }}>
               <Lock className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
               <span>{TEXTO_SIGILO}</span>
             </p>
@@ -226,7 +218,7 @@ function LinhaServico({ s, cidade }) {
                 )}&travelmode=driving`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold text-white"
+                className="mt-3 inline-flex items-center gap-2 h-11 px-4 rounded-lg text-sm font-semibold text-white"
                 style={{ background: ui.fg }}
                 aria-label={`Traçar rota até ${s.servico} — abre o mapa em nova aba`}
               >
@@ -238,7 +230,7 @@ function LinhaServico({ s, cidade }) {
             <p className="text-sm mt-2 leading-relaxed" style={{ color: C.muted }}>{s.descricao}</p>
           )}
           {s.orientacao && (
-            <p className="text-xs mt-2 px-3 py-2 rounded-lg" style={{ background: "#FEF3C7", color: "#92400E" }}>
+            <p className="text-xs mt-2 px-3 py-2 rounded-lg" style={{ background: "#FCEAF2", color: "#8F2253" }}>
               {s.orientacao}
             </p>
           )}
@@ -348,44 +340,6 @@ export default function RedeMunicipios() {
     <div style={{ background: C.page }}>
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
 
-        {/* ATENDIMENTO ESTADUAL */}
-        <section className="rounded-2xl border p-5 md:p-6" style={{ background: C.card, borderColor: C.border }}>
-          <div className="flex items-start gap-3 mb-5">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: C.purpleSoft }}>
-              <ShieldAlert className="w-5 h-5" style={{ color: C.purple }} aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold" style={{ color: C.ink }}>Atendimento Estadual</h2>
-              <p className="text-sm" style={{ color: C.muted }}>Serviços disponíveis em todo o estado da Paraíba</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            {SERVICOS_ESTADUAIS.map((s) => {
-              const ui = ESTADUAL_UI[String(s.telefone)] || ESTADUAL_UI["180"];
-              const Icone = ui.icon;
-              return (
-                <a key={s.id} href={`tel:${String(s.telefone).replace(/\D/g, "")}`}
-                  className="rounded-xl border p-4 text-center transition-colors hover:border-gray-300"
-                  style={{ borderColor: C.border, background: C.card }}
-                  aria-label={`Ligar para ${s.servico}`}>
-                  <div className="w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-2.5" style={{ background: ui.bg }}>
-                    <Icone className="w-6 h-6" style={{ color: ui.fg }} aria-hidden="true" />
-                  </div>
-                  <p className="font-bold text-sm" style={{ color: C.ink }}>{ui.titulo}</p>
-                  <p className="text-xs mt-0.5 whitespace-pre-line leading-snug" style={{ color: C.muted }}>{ui.sub}</p>
-                  <span className="inline-block text-xs px-2 py-1 rounded-md font-medium mt-2.5"
-                    style={{ background: ui.badgeBg, color: ui.badgeFg }}>24h – Todos os dias</span>
-                </a>
-              );
-            })}
-          </div>
-
-          <p className="text-sm text-center mt-5" style={{ color: C.muted }}>
-            Estes serviços atendem todo o estado da Paraíba. Em caso de emergência, ligue!
-          </p>
-        </section>
-
         {/* FILTROS */}
         <section>
           <div className="flex items-center gap-2 mb-1">
@@ -402,7 +356,7 @@ export default function RedeMunicipios() {
               <label htmlFor="cidade" className="text-xs font-medium" style={{ color: C.muted }}>Filtrar por Cidade</label>
               <select id="cidade" value={ibge} onChange={(e) => setIbge(e.target.value)}
                 className="mt-1.5 w-full h-11 rounded-lg border px-3 text-sm bg-white focus:outline-none focus:ring-2"
-                style={{ borderColor: "#D1D5DB", color: C.ink }}>
+                style={{ borderColor: "#C9BDE8", color: C.ink }}>
                 <option value="">Todas as cidades da Paraíba</option>
                 {MUNICIPIOS.map((m) => <option key={m.ibge} value={m.ibge}>{m.nome}</option>)}
               </select>
@@ -412,7 +366,7 @@ export default function RedeMunicipios() {
               <input id="busca" value={busca} onChange={(e) => setBusca(e.target.value)}
                 placeholder="Ex: mulher, polícia, saúde..."
                 className="mt-1.5 w-full h-11 rounded-lg border px-3 text-sm focus:outline-none focus:ring-2"
-                style={{ borderColor: "#D1D5DB", color: C.ink }} />
+                style={{ borderColor: "#C9BDE8", color: C.ink }} />
             </div>
             <div className="h-11 px-6 rounded-lg text-sm font-semibold text-white inline-flex items-center justify-center gap-2"
               style={{ background: C.pink }} aria-hidden="true">
@@ -434,7 +388,7 @@ export default function RedeMunicipios() {
               const ativo = aba === a;
               return (
                 <button key={a} onClick={() => setAba(a)}
-                  className="flex-shrink-0 h-10 px-4 rounded-lg text-sm font-medium border transition-colors"
+                  className="flex-shrink-0 h-11 px-4 rounded-lg text-sm font-medium border transition-colors"
                   style={{
                     background: ativo ? C.pinkSoft : C.card,
                     color: ativo ? C.pinkInk : C.muted,
@@ -484,7 +438,7 @@ export default function RedeMunicipios() {
             )}
             {lista.length === 0 && (
               <div className="rounded-xl border p-6 text-center" style={{ background: C.card, borderColor: C.border }}>
-                <MapPin className="w-8 h-8 mx-auto mb-2" style={{ color: "#D1D5DB" }} aria-hidden="true" />
+                <MapPin className="w-8 h-8 mx-auto mb-2" style={{ color: "#C9BDE8" }} aria-hidden="true" />
                 <p className="text-sm font-medium" style={{ color: C.ink }}>
                   {municipio
                     ? `Nenhum serviço encontrado em ${municipio.nome} com esse filtro.`
@@ -492,8 +446,8 @@ export default function RedeMunicipios() {
                 </p>
                 <p className="text-sm mt-1" style={{ color: C.muted }}>
                   {municipio
-                    ? "Tente outra categoria ou use o Atendimento Estadual acima."
-                    : "Assim mostramos os serviços que atendem você. Os telefones de emergência acima funcionam em todo o estado."}
+                    ? "Tente outra categoria ou ligue 180."
+                    : "Assim mostramos os serviços que atendem você. Os telefones do alto da página funcionam em todo o estado."}
                 </p>
               </div>
             )}
@@ -502,24 +456,24 @@ export default function RedeMunicipios() {
 
         {/* REDE ESPECIALIZADA — referência regional */}
         {municipio && !temEspecializado && (
-          <section className="rounded-2xl border p-5" style={{ background: "#FFF7ED", borderColor: "#FDBA74" }}>
+          <section className="rounded-2xl border p-5" style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }}>
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: C.orange }} aria-hidden="true" />
               <div>
                 <p className="font-bold text-sm" style={{ color: C.orangeInk }}>
                   {municipio.nome} não tem serviço especializado próprio
                 </p>
-                <p className="text-sm mt-1 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-1 leading-relaxed" style={{ color: "#6E1B42" }}>
                   Nem toda cidade da Paraíba tem Delegacia da Mulher (DEAM), CRAM, casa abrigo ou
                   Defensoria. Nesses casos, o atendimento é feito por uma <strong>unidade de referência
                   regional</strong> — e você tem direito a ser atendida nela.
                 </p>
-                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#6E1B42" }}>
                   <strong>Ligue 180</strong> (gratuito, 24h): a central identifica a unidade de referência
                   da sua região e te orienta sobre onde ir e como chegar. Em perigo imediato, ligue{" "}
                   <strong>190</strong>.
                 </p>
-                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#6E1B42" }}>
                   Você também pode procurar o <strong>CRAS</strong> da sua cidade ou a{" "}
                   <strong>Secretaria de Assistência Social</strong>, que fazem o encaminhamento.
                 </p>
@@ -529,17 +483,17 @@ export default function RedeMunicipios() {
         )}
 
         {/* ZONA RURAL */}
-        <section className="rounded-2xl border p-5" style={{ background: "#FDF2F8", borderColor: "#FBCFE8" }}>
+        <section className="rounded-2xl border p-5" style={{ background: "#FCEAF2", borderColor: "#F8C6DA" }}>
           <div className="flex items-start gap-3">
             <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: C.pinkSoft }}>
               <Info className="w-5 h-5" style={{ color: C.pink }} aria-hidden="true" />
             </div>
             <div>
               <p className="font-bold text-sm" style={{ color: C.pinkInk }}>Mora na zona rural?</p>
-              <p className="text-sm mt-1 leading-relaxed" style={{ color: "#831843" }}>
+              <p className="text-sm mt-1 leading-relaxed" style={{ color: "#6E1B42" }}>
                 {ORIENTACAO_ZONA_RURAL}
               </p>
-              <p className="text-sm mt-1 leading-relaxed" style={{ color: "#831843" }}>
+              <p className="text-sm mt-1 leading-relaxed" style={{ color: "#6E1B42" }}>
                 Você também pode ligar para o <strong>Disque 180</strong> e ser orientada sobre os serviços
                 disponíveis na sua região.
               </p>
@@ -566,12 +520,12 @@ export default function RedeMunicipios() {
             <button onClick={() => navigate("/assistente")}
               className="h-11 px-5 rounded-lg text-sm font-semibold text-white inline-flex items-center gap-2"
               style={{ background: C.purple }}>
-              <MessageCircle className="w-4 h-4" aria-hidden="true" /> Chatbot
+              <MessageCircle className="w-4 h-4" aria-hidden="true" /> Assistente
             </button>
           </div>
         </section>
 
-        <p className="text-xs text-center pb-2" style={{ color: "#9CA3AF" }}>
+        <p className="text-xs text-center pb-2" style={{ color: "#6A618A" }}>
           Informações verificadas em fontes oficiais: Ministério da Saúde (CNES), Ministério do
           Desenvolvimento e Assistência Social (Censo SUAS 2024 — CRAS e CREAS), IBGE e
           Senado Federal — Observatório da Mulher contra a Violência.

@@ -90,7 +90,7 @@ export default function JogoPartida() {
             </div>
           )}
 
-          <p className="text-sm mt-8 px-4 py-3 rounded-lg inline-block" style={{ background: "#FEF3C7", color: "#92400E" }}>
+          <p className="text-sm mt-8 px-4 py-3 rounded-lg inline-block" style={{ background: "#FCEAF2", color: "#8F2253" }}>
             Este é um conteúdo educativo. Ele não substitui atendimento psicológico,
             jurídico, policial, de saúde ou de assistência social.
           </p>
@@ -128,21 +128,21 @@ export default function JogoPartida() {
 
   return (
     <>
-      <div style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+      <div style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-6">
-          <Link to="/jogos" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/jogos" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Jogos Educativos
           </Link>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-white mt-3 tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-semibold text-[#2E2352] mt-3 tracking-tight">
             <span aria-hidden="true">{jogo.icone}</span> {jogo.titulo}
           </h1>
           <div className="flex items-center gap-3 mt-4">
-            <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.22)" }}>
+            <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "#fff" }}>
               <div className="h-full rounded-full transition-all duration-500"
-                style={{ width: `${((indice + (respondida ? 1 : 0)) / total) * 100}%`, background: "#FF4D8D" }} />
+                style={{ width: `${((indice + (respondida ? 1 : 0)) / total) * 100}%`, background: "#5E45B0" }} />
             </div>
-            <span className="text-xs font-semibold whitespace-nowrap" style={{ color: "#E4DBFB" }}>
+            <span className="text-xs font-semibold whitespace-nowrap" style={{ color: "#4F4570" }}>
               {indice + 1} de {total} · {pontos} {jogo.rotuloPontos.toLowerCase()}
             </span>
           </div>
@@ -169,7 +169,7 @@ export default function JogoPartida() {
               const escolhida = escolha === i;
               const revelarCerta = respondida && o.correta;
               let borda = T.borda, fundo = T.cartao, cor = T.tinta;
-              if (revelarCerta) { borda = "#86EFAC"; fundo = "#F0FDF4"; cor = "#166534"; }
+              if (revelarCerta) { borda = "#B9A9E3"; fundo = "#F4F0FB"; cor = "#46338F"; }
               else if (escolhida) { borda = "#FCA5A5"; fundo = "#FEF2F2"; cor = "#991B1B"; }
               return (
                 <button key={i} onClick={() => responder(i)} disabled={respondida}
@@ -189,16 +189,16 @@ export default function JogoPartida() {
           {respondida && (
             <div ref={retornoRef} tabIndex={-1} role="status" aria-live="polite"
               className="mt-5 rounded-xl px-5 py-4 outline-none"
-              style={{ background: acertou ? "#F0FDF4" : "#FFF7ED", border: `1px solid ${acertou ? "#BBF7D0" : "#FDBA74"}` }}>
-              <p className="font-bold text-sm flex items-center gap-2" style={{ color: acertou ? "#166534" : "#9A3412" }}>
+              style={{ background: acertou ? "#F4F0FB" : "#FCEAF2", border: `1px solid ${acertou ? "#D9CFF0" : "#F0B3CC"}` }}>
+              <p className="font-bold text-sm flex items-center gap-2" style={{ color: acertou ? "#46338F" : "#B02E69" }}>
                 <Lightbulb className="w-4 h-4" aria-hidden="true" />
                 {acertou ? `Caminho mais seguro · +${missao.pontos} ${jogo.rotuloPontos.toLowerCase()}` : "Vamos pensar juntas"}
               </p>
-              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: acertou ? "#166534" : "#7C2D12" }}>
+              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: acertou ? "#46338F" : "#6E1B42" }}>
                 {missao.opcoes[escolha].retorno}
               </p>
               {!acertou && (
-                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#6E1B42" }}>
                   <strong>Caminho mais seguro:</strong>{" "}
                   {missao.opcoes.find((o) => o.correta)?.retorno}
                 </p>

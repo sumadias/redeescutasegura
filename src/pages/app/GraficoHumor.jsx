@@ -128,7 +128,7 @@ export default function GraficoHumor() {
         <div className="pt-4 flex items-center gap-3">
           <button
             onClick={() => navigate("/app/meu-espaco")}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2"
+            className="w-11 h-11 -ml-2 flex-shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2"
             aria-label="Voltar"
           >
             <ArrowLeft className="w-5 h-5" style={{ color: "#57534E" }} />

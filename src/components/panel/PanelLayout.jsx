@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, ArrowLeftRight, Map, FileText, Building2, Settings, Shield, MessageCircle, CalendarDays } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, Map, FileText, Building2, Settings, Shield, GraduationCap, MessageCircle, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PanelGuard from "@/components/panel/PanelGuard";
 
@@ -20,6 +20,7 @@ export default function PanelLayout({ type = "profissional" }) {
   const adminLinks = [
     { to: "/admin", icon: LayoutDashboard, label: "Visão Geral" },
     { to: "/admin/usuarias", icon: Shield, label: "Pessoas atendidas" },
+    { to: "/admin/formacao", icon: GraduationCap, label: "Formação e testes" },
     { to: "/admin/config", icon: Settings, label: "Configurações" },
   ];
 

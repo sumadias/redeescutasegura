@@ -1,19 +1,14 @@
 import { Outlet } from "react-router-dom";
-import QuickExitButton from "@/components/QuickExitButton";
-import SiteHeader from "./SiteHeader";
+import SiteHeader, { BarraDeBaixo } from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import { T } from "./tokens";
 
-/* Casca do site institucional: cabeçalho, rodapé e o botão de saída rápida.
-   A /emergencia NÃO usa este layout — ela tem cabeçalho próprio e ficou
-   intocada, conforme combinado. */
-/* A rolagem ao trocar de rota é tratada globalmente em <RolagemDeRota />,
-   dentro do Router — aqui ela cobriria só as páginas institucionais, e o
-   problema aparecia justamente ao ir para /emergencia e /assistente. */
+/* Casca do site: cabeçalho (com o "Sair rápido"), conteúdo, rodapé e a barra
+   de atalhos do celular.
+   A rolagem ao trocar de rota é tratada globalmente em <RolagemDeRota />. */
 export default function SiteLayout() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: T.pagina }}>
-      <QuickExitButton />
+    <div className="com-barra min-h-screen flex flex-col" style={{ background: T.pagina }}>
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg"
@@ -21,10 +16,11 @@ export default function SiteLayout() {
         Ir para o conteúdo principal
       </a>
       <SiteHeader />
-      <main id="conteudo" className="flex-1">
+      <main id="conteudo" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
       <SiteFooter />
+      <BarraDeBaixo />
     </div>
   );
 }

@@ -10,6 +10,7 @@
  *   DELETE /api/entidades/{Entidade}/{id}
  *   POST   /api/integracoes/email
  *   GET    /api/admin/equipe     PUT /api/admin/papel   (só admin)
+ *   /api/formacao/*  e  /api/admin/formacao             (ver lib/formacao.php)
  */
 declare(strict_types=1);
 
@@ -18,6 +19,7 @@ require __DIR__ . '/lib/email.php';
 require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/entidades.php';
 require __DIR__ . '/lib/admin.php';
+require __DIR__ . '/lib/formacao.php';
 
 set_exception_handler(function (Throwable $e) {
     error_log('[api] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
@@ -49,6 +51,8 @@ if ($rota === 'entidades' && isset($partes[1])) {
     if (!preg_match('/^[A-Za-z]{2,40}$/', $partes[1])) erro(404, 'Entidade desconhecida.');
     rotaEntidades($partes[1], isset($partes[2]) ? (string)$partes[2] : null, $metodo);
 }
+if ($rota === 'formacao' && isset($partes[1])) rotaFormacao($partes[1], isset($partes[2]) ? (string)$partes[2] : null, $metodo);
+if ($rota === 'admin' && ($partes[1] ?? '') === 'formacao') rotaAdminFormacao($metodo);
 if ($rota === 'admin' && isset($partes[1])) rotaAdmin($partes[1], $metodo);
 if ($rota === 'integracoes' && ($partes[1] ?? '') === 'email' && $metodo === 'POST') rotaEmail();
 erro(404, 'Rota não encontrada.');

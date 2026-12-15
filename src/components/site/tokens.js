@@ -1,41 +1,45 @@
-/* Tokens visuais do site institucional (roxo), extraídos do layout aprovado.
-   A /emergencia mantém a paleta própria dela — não foi alterada. */
+/* Cores do site, todas tiradas da logo: anel roxo, miolo lilás, coração rosa.
+   Rosa forte (T.rosa) só para urgência e avisos. Os nomes verde/ambar ficaram
+   por compatibilidade com as páginas antigas: hoje são roxo e rosa da logo. */
 
 export const T = {
-  roxo: "#6D3FD4",
-  roxoEscuro: "#5327B0",
-  roxoProfundo: "#4A1F9E",
-  roxoSuave: "#EDE7FD",
-  roxoTinta: "#3B1980",
+  roxo: "#5E45B0",
+  roxoEscuro: "#46338F",
+  roxoProfundo: "#46338F",
+  roxoSuave: "#E6DEF8",
+  roxoTinta: "#2E2352",
 
-  rosa: "#E8235C",
-  rosaSuave: "#FCE7F3",
-  rosaTinta: "#BE1249",
+  rosa: "#B02E69",
+  rosaSuave: "#FCEAF2",
+  rosaTinta: "#8F2253",
 
-  verde: "#0D9488",
-  verdeSuave: "#CCFBF1",
-  ambar: "#EA580C",
-  ambarSuave: "#FFEDD5",
+  verde: "#46338F",
+  verdeSuave: "#F4F0FB",
+  ambar: "#B02E69",
+  ambarSuave: "#FCEAF2",
 
-  pagina: "#F8F7FC",
+  pagina: "#FAF8FE",
   cartao: "#FFFFFF",
-  borda: "#E7E3F5",
-  tinta: "#1F1B33",
-  texto: "#4B4667",
-  apagado: "#7C7898",
+  borda: "#D9CFF0",
+  tinta: "#2E2352",
+  texto: "#4F4570",
+  apagado: "#5F5680",
 };
 
-/* Navegação do site, na ordem da jornada de quem chega: primeiro o que ajuda
-   (Emergência, Orientação, Jogos), depois quem somos (Sobre, Projetos), e a
-   área pessoal (Meu Espaço) por último. "Como Ajudar", "Contato" e "Notícias"
-   ficaram de fora. */
+/* Menu do topo: o que a pessoa vem fazer. "Buscar ajuda" abre a página de
+   serviços, sem discar. O resto do site fica em NAV_MAIS (gaveta e rodapé). */
 export const NAV = [
-  { rotulo: "Home", href: "/" },
-  { rotulo: "Emergência", href: "/emergencia" },
+  { rotulo: "Buscar ajuda", href: "/emergencia" },
   { rotulo: "Orientação", href: "/orientacao" },
-  { rotulo: "Jogos Educativos", href: "/jogos" },
+  { rotulo: "Cursos e aperfeiçoamento", href: "/cursos" },
+  { rotulo: "Mentorias", href: "/mentorias" },
+  { rotulo: "Aplicativos", href: "/aplicativos" },
+];
+
+export const NAV_MAIS = [
+  { rotulo: "Jogos educativos", href: "/jogos" },
   { rotulo: "Sobre a Rede", href: "/sobre" },
-  { rotulo: "Nossos Projetos", href: "/projetos" },
+  { rotulo: "Nossos projetos", href: "/projetos" },
   { rotulo: "Meu Espaço", href: "/app/meu-espaco" },
 ];
 
@@ -50,9 +54,9 @@ export const CONTATO = {
 
 /* Telefones públicos, os mesmos verificados que alimentam a /emergencia */
 export const TELEFONES = [
-  { numero: "180", nome: "Disque 180", sub: "Central de Atendimento à Mulher" },
-  { numero: "190", nome: "190", sub: "Polícia Militar — Emergência" },
-  { numero: "192", nome: "SAMU 192", sub: "Atendimento Móvel de Urgência" },
-  { numero: "193", nome: "193", sub: "Corpo de Bombeiros Militar" },
-  { numero: "100", nome: "Disque 100", sub: "Direitos Humanos (Anônimo)" },
+  { numero: "180", nome: "Disque 180", sub: "Central de Atendimento à Mulher", para: "Orientação e denúncia" },
+  { numero: "190", nome: "190", sub: "Polícia Militar", para: "Perigo agora" },
+  { numero: "192", nome: "SAMU 192", sub: "SAMU", para: "Urgência de saúde" },
+  { numero: "193", nome: "193", sub: "Corpo de Bombeiros", para: "Resgate" },
+  { numero: "100", nome: "Disque 100", sub: "Disque Direitos Humanos", para: "Denúncia" },
 ];

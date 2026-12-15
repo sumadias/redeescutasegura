@@ -35,8 +35,8 @@ export default function BarraAcessibilidade() {
       {/* gatilho */}
       <button
         onClick={() => setAberto((v) => !v)}
-        className="fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-white focus:outline-none focus:ring-4 focus:ring-violet-300 transition-transform hover:scale-105"
-        style={{ background: "#6D3FD4" }}
+        className="a11y-botao fixed bottom-4 right-4 z-40 w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-white focus:outline-none focus:ring-4 focus:ring-violet-300 transition-transform hover:scale-105"
+        style={{ background: "#5E45B0" }}
         aria-expanded={aberto}
         aria-controls="painel-acessibilidade"
         aria-label="Acessibilidade: ajustar fonte, contraste e leitura"
@@ -50,35 +50,35 @@ export default function BarraAcessibilidade() {
           ref={painelRef}
           role="dialog"
           aria-label="Opções de acessibilidade"
-          className="fixed bottom-20 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] rounded-2xl border shadow-2xl p-4"
-          style={{ background: "#FFFFFF", borderColor: "#E7E3F5" }}
+          className="a11y-painel fixed bottom-20 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] rounded-2xl border shadow-2xl p-4"
+          style={{ background: "#FFFFFF", borderColor: "#D9CFF0" }}
         >
           <div className="flex items-center justify-between mb-3">
-            <p className="font-bold text-sm" style={{ color: "#1F1B33" }}>Acessibilidade</p>
+            <p className="font-bold text-sm" style={{ color: "#2E2352" }}>Acessibilidade</p>
             <button onClick={() => setAberto(false)} className="p-1 rounded-lg hover:bg-violet-50"
               aria-label="Fechar">
-              <X className="w-4 h-4" style={{ color: "#7C7898" }} />
+              <X className="w-4 h-4" style={{ color: "#5F5680" }} />
             </button>
           </div>
 
           {/* tamanho da fonte */}
           <div className="mb-3">
-            <p className="text-xs font-semibold mb-1.5 flex items-center gap-1.5" style={{ color: "#4B4667" }}>
+            <p className="text-xs font-semibold mb-1.5 flex items-center gap-1.5" style={{ color: "#4F4570" }}>
               <Type className="w-3.5 h-3.5" aria-hidden="true" /> Tamanho do texto
             </p>
             <div className="flex items-center gap-2">
               <button onClick={() => mudarFonte(-1)} disabled={prefs.fonte === 0}
                 className="w-9 h-9 rounded-lg border font-bold disabled:opacity-40"
-                style={{ borderColor: "#E7E3F5", color: "#6D3FD4" }} aria-label="Diminuir texto">
+                style={{ borderColor: "#D9CFF0", color: "#5E45B0" }} aria-label="Diminuir texto">
                 A−
               </button>
-              <div className="flex-1 text-center text-sm font-medium" style={{ color: "#1F1B33" }}
+              <div className="flex-1 text-center text-sm font-medium" style={{ color: "#2E2352" }}
                 role="status" aria-live="polite">
                 {NIVEIS_FONTE[prefs.fonte]}
               </div>
               <button onClick={() => mudarFonte(1)} disabled={prefs.fonte === 3}
                 className="w-9 h-9 rounded-lg border font-bold text-lg disabled:opacity-40"
-                style={{ borderColor: "#E7E3F5", color: "#6D3FD4" }} aria-label="Aumentar texto">
+                style={{ borderColor: "#D9CFF0", color: "#5E45B0" }} aria-label="Aumentar texto">
                 A+
               </button>
             </div>
@@ -89,15 +89,15 @@ export default function BarraAcessibilidade() {
             onClick={() => alternar("espacado")}
             className={linhaBotao + " mb-2"}
             style={{
-              borderColor: prefs.espacado ? "#6D3FD4" : "#E7E3F5",
-              background: prefs.espacado ? "#EDE7FD" : "#FFF",
-              color: "#1F1B33",
+              borderColor: prefs.espacado ? "#5E45B0" : "#D9CFF0",
+              background: prefs.espacado ? "#E6DEF8" : "#FFF",
+              color: "#2E2352",
             }}
             aria-pressed={prefs.espacado}
           >
-            <AlignJustify className="w-4 h-4 flex-shrink-0" style={{ color: "#6D3FD4" }} aria-hidden="true" />
+            <AlignJustify className="w-4 h-4 flex-shrink-0" style={{ color: "#5E45B0" }} aria-hidden="true" />
             <span className="flex-1">Mais espaçamento</span>
-            {prefs.espacado && <Check className="w-4 h-4" style={{ color: "#6D3FD4" }} aria-hidden="true" />}
+            {prefs.espacado && <Check className="w-4 h-4" style={{ color: "#5E45B0" }} aria-hidden="true" />}
           </button>
 
           {/* reduzir movimento */}
@@ -105,15 +105,15 @@ export default function BarraAcessibilidade() {
             onClick={() => alternar("semMovimento")}
             className={linhaBotao + " mb-2"}
             style={{
-              borderColor: prefs.semMovimento ? "#6D3FD4" : "#E7E3F5",
-              background: prefs.semMovimento ? "#EDE7FD" : "#FFF",
-              color: "#1F1B33",
+              borderColor: prefs.semMovimento ? "#5E45B0" : "#D9CFF0",
+              background: prefs.semMovimento ? "#E6DEF8" : "#FFF",
+              color: "#2E2352",
             }}
             aria-pressed={prefs.semMovimento}
           >
-            <Pause className="w-4 h-4 flex-shrink-0" style={{ color: "#6D3FD4" }} aria-hidden="true" />
+            <Pause className="w-4 h-4 flex-shrink-0" style={{ color: "#5E45B0" }} aria-hidden="true" />
             <span className="flex-1">Reduzir animações</span>
-            {prefs.semMovimento && <Check className="w-4 h-4" style={{ color: "#6D3FD4" }} aria-hidden="true" />}
+            {prefs.semMovimento && <Check className="w-4 h-4" style={{ color: "#5E45B0" }} aria-hidden="true" />}
           </button>
 
           {/* sublinhar links */}
@@ -121,15 +121,15 @@ export default function BarraAcessibilidade() {
             onClick={() => alternar("sublinhar")}
             className={linhaBotao + " mb-2"}
             style={{
-              borderColor: prefs.sublinhar ? "#6D3FD4" : "#E7E3F5",
-              background: prefs.sublinhar ? "#EDE7FD" : "#FFF",
-              color: "#1F1B33",
+              borderColor: prefs.sublinhar ? "#5E45B0" : "#D9CFF0",
+              background: prefs.sublinhar ? "#E6DEF8" : "#FFF",
+              color: "#2E2352",
             }}
             aria-pressed={prefs.sublinhar}
           >
-            <Underline className="w-4 h-4 flex-shrink-0" style={{ color: "#6D3FD4" }} aria-hidden="true" />
+            <Underline className="w-4 h-4 flex-shrink-0" style={{ color: "#5E45B0" }} aria-hidden="true" />
             <span className="flex-1">Sublinhar links</span>
-            {prefs.sublinhar && <Check className="w-4 h-4" style={{ color: "#6D3FD4" }} aria-hidden="true" />}
+            {prefs.sublinhar && <Check className="w-4 h-4" style={{ color: "#5E45B0" }} aria-hidden="true" />}
           </button>
 
           {/* ler em voz alta */}
@@ -138,13 +138,13 @@ export default function BarraAcessibilidade() {
               onClick={() => (lendo ? parar() : lerConteudo())}
               className={linhaBotao}
               style={{
-                borderColor: lendo ? "#6D3FD4" : "#E7E3F5",
-                background: lendo ? "#EDE7FD" : "#FFF",
-                color: "#1F1B33",
+                borderColor: lendo ? "#5E45B0" : "#D9CFF0",
+                background: lendo ? "#E6DEF8" : "#FFF",
+                color: "#2E2352",
               }}
               aria-pressed={lendo}
             >
-              <Volume2 className="w-4 h-4 flex-shrink-0" style={{ color: "#6D3FD4" }} aria-hidden="true" />
+              <Volume2 className="w-4 h-4 flex-shrink-0" style={{ color: "#5E45B0" }} aria-hidden="true" />
               <span className="flex-1">{lendo ? "Parar leitura" : "Ouvir esta página"}</span>
             </button>
           )}
@@ -152,12 +152,12 @@ export default function BarraAcessibilidade() {
           {!semAlteracao && (
             <button onClick={redefinir}
               className="w-full mt-3 text-xs font-medium inline-flex items-center justify-center gap-1.5 py-1.5"
-              style={{ color: "#7C7898" }}>
+              style={{ color: "#5F5680" }}>
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" /> Restaurar padrão
             </button>
           )}
 
-          <p className="text-[11px] mt-3 leading-snug" style={{ color: "#9A94B8" }}>
+          <p className="text-xs mt-3 leading-snug" style={{ color: "#5F5680" }}>
             A leitura em voz usa a voz do seu aparelho. Nada do que você lê é enviado para fora.
           </p>
         </div>

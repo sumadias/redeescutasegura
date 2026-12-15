@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
 import { api } from "@/api/apiClient";
-import { GravuraBroto, DivisorCostura } from "@/components/art/Gravuras";
+import { DivisorCostura } from "@/components/art/Gravuras";
 import AppFooter from "@/components/AppFooter";
 
 const AREAS = {
@@ -30,20 +30,20 @@ function AreaRestritaModal({ path, onClose, onNavigate }) {
         exit={{ opacity: 0, y: 40 }}
         className="bg-white rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "#E7E5E4" }}>
+        <div className="flex items-center justify-between px-5 py-4 border-b" style={{ borderColor: "#D9CFF0" }}>
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4" style={{ color: "#0F766E" }} />
-            <span className="font-semibold text-sm" style={{ color: "#292524" }}>Área restrita</span>
+            <Lock className="w-4 h-4" style={{ color: "#5E45B0" }} />
+            <span className="font-semibold text-sm" style={{ color: "#2E2352" }}>Área restrita</span>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-stone-100 transition-colors" aria-label="Fechar">
-            <X className="w-4 h-4" style={{ color: "#78716C" }} />
+          <button onClick={onClose} className="p-1 rounded-lg hover:bg-violet-50 transition-colors" aria-label="Fechar">
+            <X className="w-4 h-4" style={{ color: "#5F5680" }} />
           </button>
         </div>
         <div className="p-6 text-center space-y-3">
-          <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto" style={{ background: "#F0FDFA" }}>
-            <ShieldAlert className="w-7 h-7" style={{ color: "#0F766E" }} />
+          <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto" style={{ background: "#F4F0FB" }}>
+            <ShieldAlert className="w-7 h-7" style={{ color: "#5E45B0" }} />
           </div>
-          <p className="text-sm leading-relaxed" style={{ color: "#57534E" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#4F4570" }}>
             Este acesso é reservado para profissionais autorizados e administradores da plataforma.
           </p>
         </div>
@@ -51,14 +51,14 @@ function AreaRestritaModal({ path, onClose, onNavigate }) {
           <button
             onClick={() => onNavigate(`/login?next=${path}`)}
             className="w-full h-12 font-semibold rounded-xl text-sm transition-colors text-white"
-            style={{ background: "#0F766E" }}
+            style={{ background: "#5E45B0" }}
           >
             {AREAS[path]?.loginLabel}
           </button>
           <button
             onClick={onClose}
-            className="w-full h-12 border font-semibold rounded-xl text-sm transition-colors hover:bg-stone-50"
-            style={{ borderColor: "#E7E5E4", color: "#57534E" }}
+            className="w-full h-12 border font-semibold rounded-xl text-sm transition-colors hover:bg-violet-50"
+            style={{ borderColor: "#D9CFF0", color: "#4F4570" }}
           >
             Entendi
           </button>
@@ -78,7 +78,7 @@ export default function AppMenu() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAF9F7" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
 
       <main className="flex-1 px-4 pt-14 pb-10 max-w-md mx-auto w-full space-y-6">
@@ -89,13 +89,10 @@ export default function AppMenu() {
           animate={{ opacity: 1, y: 0 }}
           className="pt-4 space-y-1 relative overflow-hidden"
         >
-          <div className="absolute -top-2 -right-4 pointer-events-none" aria-hidden="true">
-            <GravuraBroto size={140} color="#0F766E" opacity={0.10} />
-          </div>
-          <h1 className="text-2xl font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>
+          <h1 className="text-2xl font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>
             Como podemos te apoiar agora?
           </h1>
-          <p className="text-base leading-relaxed" style={{ color: "#57534E" }}>
+          <p className="text-base leading-relaxed" style={{ color: "#4F4570" }}>
             Escolha uma opção. Você pode sair rapidamente a qualquer momento.
           </p>
         </motion.div>
@@ -108,14 +105,14 @@ export default function AppMenu() {
           onClick={() => navigate("/app/emergencia")}
           aria-label="Preciso de ajuda agora — acessar emergência"
           className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2"
-          style={{ background: "#B91C1C", minHeight: 64 }}
+          style={{ background: "#B02E69", minHeight: 64 }}
         >
           <div className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.15)" }}>
             <ShieldAlert className="w-6 h-6 text-white" aria-hidden="true" />
           </div>
           <div className="flex-1">
             <p className="text-white font-semibold text-base leading-tight">Preciso de ajuda agora</p>
-            <p className="text-sm mt-0.5" style={{ color: "rgba(255,255,255,0.75)" }}>190 · 180 · 192 · Serviços próximos</p>
+            <p className="text-sm mt-0.5" style={{ color: "#fff" }}>190 · 180 · 192 · Serviços próximos</p>
           </div>
           <ChevronRight className="w-5 h-5 flex-shrink-0" style={{ color: "rgba(255,255,255,0.6)" }} />
         </motion.button>
@@ -128,7 +125,7 @@ export default function AppMenu() {
             transition={{ delay: 0.08 }}
             onClick={() => navigate("/app/meu-espaco")}
             className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all active:scale-[0.98] focus:outline-none focus:ring-2 shadow-sm"
-            style={{ background: "#0F766E", minHeight: 68 }}
+            style={{ background: "#5E45B0", minHeight: 68 }}
             aria-label="Acessar meu espaço"
           >
             <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.15)" }}>
@@ -152,7 +149,7 @@ export default function AppMenu() {
             <button
               onClick={() => navigate("/register")}
               className="w-full flex items-center gap-4 rounded-xl px-5 py-4 text-left transition-all active:scale-[0.98] focus:outline-none focus:ring-2 shadow-sm"
-              style={{ background: "#0F766E", minHeight: 68 }}
+              style={{ background: "#5E45B0", minHeight: 68 }}
               aria-label="Criar meu espaço"
             >
               <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.15)" }}>
@@ -167,8 +164,8 @@ export default function AppMenu() {
             <div className="text-center">
               <button
                 onClick={() => navigate("/login")}
-                className="text-sm underline underline-offset-2 focus:outline-none focus:ring-2 rounded"
-                style={{ color: "#78716C" }}
+                className="text-sm min-h-11 underline underline-offset-2 focus:outline-none focus:ring-2 rounded"
+                style={{ color: "#5F5680" }}
               >
                 Já tenho cadastro — entrar
               </button>
@@ -183,22 +180,22 @@ export default function AppMenu() {
           transition={{ delay: 0.1 }}
           onClick={() => navigate("/app/mapa")}
           className="w-full flex items-center gap-4 rounded-xl px-4 py-4 text-left border bg-white transition-all active:scale-[0.99] focus:outline-none focus:ring-2"
-          style={{ borderColor: "#15803D33", minHeight: 64 }}
+          style={{ borderColor: "#46338F33", minHeight: 64 }}
           aria-label="Encontrar serviços próximos"
         >
-          <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F0FDF4" }}>
-            <MapPin className="w-5 h-5" style={{ color: "#15803D" }} aria-hidden="true" />
+          <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F4F0FB" }}>
+            <MapPin className="w-5 h-5" style={{ color: "#46338F" }} aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-base leading-tight" style={{ color: "#292524" }}>Encontrar serviços próximos</p>
-            <p className="text-sm mt-0.5" style={{ color: "#57534E" }}>Delegacias, abrigos, CRAM e mais</p>
+            <p className="font-semibold text-base leading-tight" style={{ color: "#2E2352" }}>Encontrar serviços próximos</p>
+            <p className="text-sm mt-0.5" style={{ color: "#4F4570" }}>Delegacias, abrigos, CRAM e mais</p>
           </div>
-          <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: "#15803D66" }} />
+          <ChevronRight className="w-4 h-4 flex-shrink-0" style={{ color: "#46338F66" }} />
         </motion.button>
 
         {/* Divisor */}
         <div className="flex justify-center">
-          <DivisorCostura width={180} color="#D6D3D1" />
+          <DivisorCostura width={180} color="#C9BDE8" />
         </div>
 
         {/* Talvez você precise de… */}
@@ -208,22 +205,22 @@ export default function AppMenu() {
           transition={{ delay: 0.15 }}
           className="space-y-2"
         >
-          <p className="text-sm font-semibold" style={{ color: "#57534E" }}>Talvez você precise de…</p>
+          <p className="text-sm font-semibold" style={{ color: "#4F4570" }}>Talvez você precise de…</p>
           <div className="grid grid-cols-3 gap-2">
             {[
-              { icon: Scale,      label: "Orientação jurídica",     path: "/app/apoio",              color: "#0F766E" },
-              { icon: Stethoscope,label: "Serviços de saúde",       path: "/app/mapa?categoria=saude",color: "#0F766E" },
+              { icon: Scale,      label: "Orientação jurídica",     path: "/app/apoio",              color: "#5E45B0" },
+              { icon: Stethoscope,label: "Serviços de saúde",       path: "/app/mapa?categoria=saude",color: "#5E45B0" },
               { icon: ShieldCheck,label: "Proteção e acolhimento",  path: "/app/emergencia",         color: "#B91C1C" },
             ].map((item) => (
               <button
                 key={item.path}
                 onClick={() => navigate(item.path)}
-                className="flex flex-col items-center gap-1.5 rounded-xl p-3 text-center border bg-white hover:bg-stone-50 active:scale-[0.97] transition-all focus:outline-none focus:ring-2"
+                className="flex flex-col items-center gap-1.5 rounded-xl p-3 text-center border bg-white hover:bg-violet-50 active:scale-[0.97] transition-all focus:outline-none focus:ring-2"
                 style={{ minHeight: 80, borderColor: item.color + "22" }}
                 aria-label={item.label}
               >
                 <item.icon className="w-5 h-5" style={{ color: item.color }} aria-hidden="true" />
-                <span className="text-sm font-medium leading-tight" style={{ color: "#292524" }}>{item.label}</span>
+                <span className="text-sm font-medium leading-tight" style={{ color: "#2E2352" }}>{item.label}</span>
               </button>
             ))}
           </div>
@@ -239,15 +236,15 @@ export default function AppMenu() {
           <button
             onClick={() => navigate("/app/direitos")}
             className="flex items-center gap-3 rounded-xl px-4 py-4 text-left border bg-white transition-all active:scale-[0.98] focus:outline-none focus:ring-2"
-            style={{ borderColor: "#0F766E22", minHeight: 64 }}
+            style={{ borderColor: "#5E45B022", minHeight: 64 }}
             aria-label="Meus direitos"
           >
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F0FDFA" }}>
-              <Scale className="w-4 h-4" style={{ color: "#0F766E" }} aria-hidden="true" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F4F0FB" }}>
+              <Scale className="w-4 h-4" style={{ color: "#5E45B0" }} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-sm leading-tight" style={{ color: "#292524" }}>Meus direitos</p>
-              <p className="text-xs mt-0.5" style={{ color: "#57534E" }}>Informações simples</p>
+              <p className="font-semibold text-sm leading-tight" style={{ color: "#2E2352" }}>Meus direitos</p>
+              <p className="text-xs mt-0.5" style={{ color: "#4F4570" }}>Informações simples</p>
             </div>
           </button>
           <a
@@ -255,15 +252,15 @@ export default function AppMenu() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 rounded-xl px-4 py-4 text-left border bg-white transition-all active:scale-[0.98] focus:outline-none focus:ring-2"
-            style={{ borderColor: "#9A341222", minHeight: 64 }}
+            style={{ borderColor: "#B02E6922", minHeight: 64 }}
             aria-label="Boletim de Ocorrência Online"
           >
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#FEF5EF" }}>
-              <FileText className="w-4 h-4" style={{ color: "#9A3412" }} aria-hidden="true" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#FCEAF2" }}>
+              <FileText className="w-4 h-4" style={{ color: "#B02E69" }} aria-hidden="true" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-semibold text-sm leading-tight" style={{ color: "#292524" }}>B.O Online</p>
-              <p className="text-xs mt-0.5" style={{ color: "#57534E" }}>Registrar ocorrência</p>
+              <p className="font-semibold text-sm leading-tight" style={{ color: "#2E2352" }}>B.O Online</p>
+              <p className="text-xs mt-0.5" style={{ color: "#4F4570" }}>Registrar ocorrência</p>
             </div>
           </a>
         </motion.div>

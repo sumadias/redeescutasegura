@@ -178,7 +178,7 @@ export default function DiarioEmocoes() {
   const emocaoObj = EMOCOES.find(e => e.value === emocao);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAF9F7" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
 
       <div className="px-4 pt-14 pb-10 max-w-md mx-auto w-full space-y-5">
@@ -186,33 +186,30 @@ export default function DiarioEmocoes() {
         <button
           onClick={() => navigate("/app/meu-espaco")}
           className="flex items-center gap-2 text-sm focus:outline-none focus:ring-2 rounded"
-          style={{ color: "#78716C" }}
+          style={{ color: "#5F5680" }}
         >
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
 
         {/* Título com marca-d'água */}
         <div className="flex items-center gap-3 relative overflow-hidden">
-          <div className="absolute -top-2 -right-2 pointer-events-none" aria-hidden="true">
-            <GravuraCoracao size={140} color="#9F1239" opacity={0.10} />
-          </div>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#FFF1F2" }}>
-            <GravuraCoracao size={26} color="#9F1239" opacity={1} />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#FCEAF2" }}>
+            <GravuraCoracao size={26} color="#B02E69" opacity={1} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>Diário de Emoções</h1>
-            <p className="text-xs" style={{ color: "#78716C" }}>Privado · Somente você tem acesso</p>
+            <h1 className="text-xl font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>Diário de Emoções</h1>
+            <p className="text-xs" style={{ color: "#5F5680" }}>Privado · Somente você tem acesso</p>
           </div>
         </div>
 
         {/* Página do diário — hoje */}
         <div
           className="rounded-xl shadow-sm border overflow-hidden"
-          style={{ background: "#FFFBF7", borderColor: "#E7E5E4", backgroundImage: "repeating-linear-gradient(transparent, transparent 27px, #F0EDE8 28px)" }}
+          style={{ background: "#FFFFFF", borderColor: "#D9CFF0", backgroundImage: "repeating-linear-gradient(transparent, transparent 27px, #E6DEF8 28px)" }}
         >
           {/* Topo da página */}
-          <div className="px-5 pt-4 pb-2 border-b" style={{ borderColor: "#EDE9E2", background: "#FFF8F0" }}>
-            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#A8A29E" }}>
+          <div className="px-5 pt-4 pb-2 border-b" style={{ borderColor: "#E6DEF8", background: "#FCEAF2" }}>
+            <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#6A618A" }}>
               {formatarData(today)}
             </p>
           </div>
@@ -220,7 +217,7 @@ export default function DiarioEmocoes() {
           <div className="px-5 py-5 space-y-5">
             {/* Como estou hoje */}
             <div>
-              <p className="text-sm font-semibold mb-3" style={{ color: "#292524" }}>Como estou hoje?</p>
+              <p className="text-sm font-semibold mb-3" style={{ color: "#2E2352" }}>Como estou hoje?</p>
               <div className="flex gap-2 flex-wrap">
                 {EMOCOES.map(e => (
                   <button
@@ -228,15 +225,15 @@ export default function DiarioEmocoes() {
                     onClick={() => { setEmocao(e.value); setSalvo(false); }}
                     className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border-2 transition-all focus:outline-none focus:ring-2"
                     style={{
-                      borderColor: emocao === e.value ? "#9F1239" : "#E7E5E4",
-                      background: emocao === e.value ? "#FFF1F2" : "#fff",
+                      borderColor: emocao === e.value ? "#B02E69" : "#D9CFF0",
+                      background: emocao === e.value ? "#FCEAF2" : "#fff",
                       minWidth: 52,
                     }}
                     aria-label={e.label}
                     aria-pressed={emocao === e.value}
                   >
                     <span className="text-2xl leading-none">{e.emoji}</span>
-                    <span className="text-xs font-medium" style={{ color: emocao === e.value ? "#9F1239" : "#78716C" }}>{e.label}</span>
+                    <span className="text-xs font-medium" style={{ color: emocao === e.value ? "#B02E69" : "#5F5680" }}>{e.label}</span>
                   </button>
                 ))}
               </div>
@@ -244,8 +241,8 @@ export default function DiarioEmocoes() {
 
             {/* Gravuras */}
             <div>
-              <p className="text-sm font-semibold mb-2" style={{ color: "#292524" }}>
-                Gravuras {gravuras.length > 0 && <span style={{ color: "#A8A29E", fontWeight: 400 }}>({gravuras.length}/{MAX_GRAVURAS})</span>}
+              <p className="text-sm font-semibold mb-2" style={{ color: "#2E2352" }}>
+                Gravuras {gravuras.length > 0 && <span style={{ color: "#6A618A", fontWeight: 400 }}>({gravuras.length}/{MAX_GRAVURAS})</span>}
               </p>
 
               {/* Gravuras adicionadas */}
@@ -257,7 +254,7 @@ export default function DiarioEmocoes() {
                       onClick={() => removerGravura(i)}
                       aria-label={`Remover gravura ${g}`}
                       className="text-2xl w-10 h-10 rounded-lg flex items-center justify-center border-2 transition-all focus:outline-none focus:ring-2"
-                      style={{ background: "#FFF8F0", borderColor: "#E7E5E4" }}
+                      style={{ background: "#FCEAF2", borderColor: "#D9CFF0" }}
                       title="Toque para remover"
                     >
                       {g}
@@ -275,7 +272,7 @@ export default function DiarioEmocoes() {
                     disabled={gravuras.length >= MAX_GRAVURAS}
                     aria-label={`Adicionar gravura ${g}`}
                     className="flex-shrink-0 text-2xl w-11 h-11 rounded-lg border flex items-center justify-center transition-all focus:outline-none focus:ring-2 disabled:opacity-40"
-                    style={{ background: "#fff", borderColor: "#E7E5E4" }}
+                    style={{ background: "#fff", borderColor: "#D9CFF0" }}
                   >
                     {g}
                   </button>
@@ -285,7 +282,7 @@ export default function DiarioEmocoes() {
 
             {/* Área de escrita */}
             <div>
-              <p className="text-sm font-semibold mb-2" style={{ color: "#292524" }}>
+              <p className="text-sm font-semibold mb-2" style={{ color: "#2E2352" }}>
                 {emocaoObj ? `Você está se sentindo ${emocaoObj.label.toLowerCase()} ${emocaoObj.emoji}. O que mais você quer registrar?` : "Escreva o que quiser..."}
               </p>
               <textarea
@@ -296,8 +293,8 @@ export default function DiarioEmocoes() {
                 className="w-full rounded-lg px-3 py-2.5 text-sm resize-none focus:outline-none focus:ring-2"
                 style={{
                   background: "transparent",
-                  border: "1px dashed #D6D3D1",
-                  color: "#292524",
+                  border: "1px dashed #C9BDE8",
+                  color: "#2E2352",
                   lineHeight: "28px",
                   fontFamily: "Georgia, serif",
                 }}
@@ -320,8 +317,8 @@ export default function DiarioEmocoes() {
 
             {/* Áudio gravado */}
             {audioLocal && (
-              <div className="flex items-center gap-3 rounded-lg border px-3 py-2.5" style={{ background: "#FFF1F2", borderColor: "#F9A8D4" }}>
-                <Mic className="w-4 h-4 flex-shrink-0" style={{ color: "#9F1239" }} />
+              <div className="flex items-center gap-3 rounded-lg border px-3 py-2.5" style={{ background: "#FCEAF2", borderColor: "#F8C6DA" }}>
+                <Mic className="w-4 h-4 flex-shrink-0" style={{ color: "#B02E69" }} />
                 <div className="flex-1 min-w-0">
                   <audio src={audioLocal.url} controls className="w-full h-8" style={{ maxWidth: "100%" }} />
                 </div>
@@ -350,7 +347,7 @@ export default function DiarioEmocoes() {
             {/* Desenho guardado */}
             {desenhoLocal && (
               <div className="relative">
-                <img src={desenhoLocal} alt="Desenho do diário" className="w-full rounded-lg object-cover border" style={{ borderColor: "#E7E5E4" }} />
+                <img src={desenhoLocal} alt="Desenho do diário" className="w-full rounded-lg object-cover border" style={{ borderColor: "#D9CFF0" }} />
                 <button
                   onClick={() => { setDesenhoLocal(null); setSalvo(false); }}
                   className="absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center bg-white shadow"
@@ -386,7 +383,7 @@ export default function DiarioEmocoes() {
                 <button
                   onClick={() => fileRef.current?.click()}
                   className="h-10 rounded-lg border text-sm font-medium flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-2"
-                  style={{ borderColor: "#D6D3D1", color: "#57534E", background: "#fff" }}
+                  style={{ borderColor: "#C9BDE8", color: "#4F4570", background: "#fff" }}
                   aria-label="Adicionar foto ou imagem ao diário"
                 >
                   <ImagePlus className="w-4 h-4" /> Foto
@@ -398,9 +395,9 @@ export default function DiarioEmocoes() {
                   aria-pressed={mostrarCanvas}
                   className="h-10 rounded-lg border text-sm font-medium flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-2"
                   style={{
-                    borderColor: mostrarCanvas ? "#0F766E" : "#D6D3D1",
-                    color: mostrarCanvas ? "#0F766E" : "#57534E",
-                    background: mostrarCanvas ? "#F0FDFA" : "#fff",
+                    borderColor: mostrarCanvas ? "#5E45B0" : "#C9BDE8",
+                    color: mostrarCanvas ? "#5E45B0" : "#4F4570",
+                    background: mostrarCanvas ? "#F4F0FB" : "#fff",
                   }}
                 >
                   <Pencil className="w-4 h-4" /> Desenhar
@@ -412,9 +409,9 @@ export default function DiarioEmocoes() {
                   aria-pressed={mostrarGravador}
                   className="h-10 rounded-lg border text-sm font-medium flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus:ring-2"
                   style={{
-                    borderColor: mostrarGravador ? "#9F1239" : "#D6D3D1",
-                    color: mostrarGravador ? "#9F1239" : "#57534E",
-                    background: mostrarGravador ? "#FFF1F2" : "#fff",
+                    borderColor: mostrarGravador ? "#B02E69" : "#C9BDE8",
+                    color: mostrarGravador ? "#B02E69" : "#4F4570",
+                    background: mostrarGravador ? "#FCEAF2" : "#fff",
                   }}
                 >
                   <Mic className="w-4 h-4" /> Áudio
@@ -425,7 +422,7 @@ export default function DiarioEmocoes() {
                 onClick={salvarRegistro}
                 disabled={!emocao || salvando}
                 className="w-full h-11 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 text-white transition-colors disabled:opacity-40 focus:outline-none focus:ring-2"
-                style={{ background: "#9F1239" }}
+                style={{ background: "#B02E69" }}
                 aria-label="Salvar registro do diário"
               >
                 <Save className="w-4 h-4" />
@@ -433,7 +430,7 @@ export default function DiarioEmocoes() {
               </button>
 
               {!salvo && emocao && (
-                <p className="text-xs text-center" style={{ color: "#A8A29E" }}>
+                <p className="text-xs text-center" style={{ color: "#6A618A" }}>
                   Seus registros ficam no banco de dados com ID anônimo. Profissionais não têm acesso.
                 </p>
               )}
@@ -446,7 +443,7 @@ export default function DiarioEmocoes() {
           <button
             onClick={() => setMostrarHistorico(!mostrarHistorico)}
             className="w-full flex items-center justify-between py-2 text-sm font-semibold focus:outline-none focus:ring-2 rounded"
-            style={{ color: "#57534E" }}
+            style={{ color: "#4F4570" }}
           >
             <span>Páginas anteriores ({historico.filter(r => r.data !== today).length})</span>
             {mostrarHistorico ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -462,23 +459,23 @@ export default function DiarioEmocoes() {
               >
                 {carregando ? (
                   <div className="py-6 flex justify-center">
-                    <div className="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: "#9F1239" }} />
+                    <div className="w-5 h-5 border-2 border-t-transparent rounded-full animate-spin" style={{ borderColor: "#B02E69" }} />
                   </div>
                 ) : (
                   <div className="space-y-2 pt-2">
                     {historico.filter(r => r.data !== today).length === 0 ? (
                       <div className="text-center py-10 space-y-3">
                         <div className="flex justify-center">
-                          <GravuraCoracao size={72} color="#9F1239" opacity={0.75} />
+                          <GravuraCoracao size={72} color="#B02E69" opacity={0.75} />
                         </div>
-                        <p className="text-sm italic" style={{ color: "#9F1239", fontFamily: "var(--font-lora)" }}>Sua primeira página está em branco, esperando por você.</p>
+                        <p className="text-sm italic" style={{ color: "#B02E69", fontFamily: "var(--font-lora)" }}>Sua primeira página está em branco, esperando por você.</p>
                       </div>
                     ) : (
                       historico.filter(r => r.data !== today).map(reg => {
                         const em = EMOCOES.find(e => e.value === reg.emocao);
                         const aberto = expandidoId === reg.id;
                         return (
-                          <div key={reg.id} className="rounded-xl border overflow-hidden" style={{ background: "#FFFBF7", borderColor: "#E7E5E4" }}>
+                          <div key={reg.id} className="rounded-xl border overflow-hidden" style={{ background: "#FFFFFF", borderColor: "#D9CFF0" }}>
                             <button
                               onClick={() => setExpandidoId(aberto ? null : reg.id)}
                               className="w-full flex items-center gap-3 px-4 py-3 text-left focus:outline-none focus:ring-2"
@@ -486,15 +483,15 @@ export default function DiarioEmocoes() {
                             >
                               <span className="text-xl flex-shrink-0">{em?.emoji}</span>
                               <div className="flex-1 min-w-0">
-                                <p className="text-xs font-semibold" style={{ color: "#292524" }}>
+                                <p className="text-xs font-semibold" style={{ color: "#2E2352" }}>
                                   {new Date(reg.data + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" })}
                                 </p>
-                                <p className="text-xs" style={{ color: "#78716C" }}>
+                                <p className="text-xs" style={{ color: "#5F5680" }}>
                                   {em?.label}
                                   {reg.tags?.length > 0 && <span className="ml-2">{reg.tags.join(" ")}</span>}
                                 </p>
                               </div>
-                              {aberto ? <ChevronUp className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#A8A29E" }} /> : <ChevronDown className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#A8A29E" }} />}
+                              {aberto ? <ChevronUp className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#6A618A" }} /> : <ChevronDown className="w-3.5 h-3.5 flex-shrink-0" style={{ color: "#6A618A" }} />}
                             </button>
                             <AnimatePresence>
                               {aberto && (
@@ -504,7 +501,7 @@ export default function DiarioEmocoes() {
                                   exit={{ height: 0, opacity: 0 }}
                                   className="overflow-hidden"
                                 >
-                                  <div className="px-4 pb-4 space-y-3 border-t" style={{ borderColor: "#F0EDE8" }}>
+                                  <div className="px-4 pb-4 space-y-3 border-t" style={{ borderColor: "#E6DEF8" }}>
                                     {reg.tags?.length > 0 && (
                                       <div className="pt-3 flex flex-wrap gap-1">
                                         {reg.tags.map((g, i) => (
@@ -513,11 +510,11 @@ export default function DiarioEmocoes() {
                                       </div>
                                     )}
                                     {reg.nota ? (
-                                      <p className="pt-2 text-sm leading-relaxed whitespace-pre-wrap" style={{ color: "#292524", fontFamily: "Georgia, serif" }}>
+                                      <p className="pt-2 text-sm leading-relaxed whitespace-pre-wrap" style={{ color: "#2E2352", fontFamily: "Georgia, serif" }}>
                                         {reg.nota}
                                       </p>
                                     ) : (
-                                      <p className="pt-3 text-sm italic" style={{ color: "#A8A29E" }}>Sem texto nesta entrada.</p>
+                                      <p className="pt-3 text-sm italic" style={{ color: "#6A618A" }}>Sem texto nesta entrada.</p>
                                     )}
                                     <button
                                       onClick={() => excluirRegistro(reg.id)}

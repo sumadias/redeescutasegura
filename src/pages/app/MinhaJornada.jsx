@@ -28,7 +28,7 @@ export default function MinhaJornada() {
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
 
-        <h1 className="text-xl font-extrabold">Minha Jornada 🕐</h1>
+        <h1 className="text-xl font-semibold">Minha Jornada 🕐</h1>
 
         <Card className="p-4 bg-accent/50 flex items-center gap-3">
           <Shield className="w-8 h-8 text-primary" />

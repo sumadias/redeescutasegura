@@ -130,11 +130,11 @@ export default function ChatUsuaria() {
 
       {/* Header */}
       <div className="px-4 py-3 border-b bg-card flex items-center gap-3 shrink-0">
-        <button onClick={() => fase === "historico" ? setFase("inicio") : navigate("/app/menu")} className="p-1 hover:bg-muted rounded-lg transition-colors mt-5">
+        <button onClick={() => fase === "historico" ? setFase("inicio") : navigate("/app/menu")} aria-label="Voltar" className="w-11 h-11 -ml-2 inline-flex items-center justify-center hover:bg-muted rounded-lg transition-colors mt-5">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div className="flex-1 mt-5">
-          <h1 className="font-extrabold text-sm">
+          <h1 className="font-semibold text-sm">
             {fase === "chat" ? "Chat ao Vivo" : fase === "historico" ? "Histórico" : "Atendimento Online"}
           </h1>
           {sessao && fase === "chat" && (
@@ -142,7 +142,7 @@ export default function ChatUsuaria() {
           )}
         </div>
         {fase === "inicio" && (
-          <button onClick={handleVerHistorico} className="mt-5 flex items-center gap-1.5 text-xs text-primary font-semibold">
+          <button onClick={handleVerHistorico} className="mt-5 min-h-11 flex items-center gap-1.5 text-xs text-primary font-semibold">
             <History className="w-4 h-4" /> Histórico
           </button>
         )}
@@ -188,7 +188,7 @@ export default function ChatUsuaria() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             className="flex-1 overflow-y-auto px-4 py-6 space-y-5 max-w-sm mx-auto w-full"
           >
-            <h2 className="font-extrabold text-base">Configure seu atendimento</h2>
+            <h2 className="font-semibold text-base">Configure seu atendimento</h2>
 
             <div className="space-y-2">
               <label className="text-sm font-semibold">Tipo de apoio</label>
@@ -275,7 +275,7 @@ export default function ChatUsuaria() {
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
               <Shield className="w-8 h-8 text-green-600" />
             </div>
-            <h2 className="text-lg font-extrabold">Atendimento encerrado</h2>
+            <h2 className="text-lg font-semibold">Atendimento encerrado</h2>
             <p className="text-sm text-muted-foreground">Obrigado(a) por buscar apoio. Cuide-se! <span aria-hidden="true">💜</span></p>
             <Button onClick={() => setFase("historico")} variant="outline" className="rounded-xl gap-2">
               <History className="w-4 h-4" /> Ver Histórico

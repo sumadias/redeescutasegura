@@ -139,39 +139,36 @@ export default function PlanoSeguranca() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAF9F7" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
 
       <div className="px-4 pt-14 pb-12 max-w-md mx-auto w-full space-y-6">
-        <button onClick={() => navigate("/app/meu-espaco")} className="flex items-center gap-2 text-sm focus:outline-none focus:ring-2 rounded" style={{ color: "#78716C" }}>
+        <button onClick={() => navigate("/app/meu-espaco")} className="flex items-center gap-2 text-sm focus:outline-none focus:ring-2 rounded" style={{ color: "#5F5680" }}>
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
 
         {/* Header com marca-d'água */}
         <div className="flex items-center gap-3 relative overflow-hidden">
-          <div className="absolute -top-2 -right-2 pointer-events-none" aria-hidden="true">
-            <GravuraAbrigo size={140} color="#0F766E" opacity={0.10} />
-          </div>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F0FDFA" }}>
-            <GravuraAbrigo size={28} color="#0F766E" opacity={1} />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F4F0FB" }}>
+            <GravuraAbrigo size={28} color="#5E45B0" opacity={1} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>Meu Plano de Segurança</h1>
-            <p className="text-xs" style={{ color: "#78716C" }}>Privado · Somente você tem acesso</p>
+            <h1 className="text-xl font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>Meu Plano de Segurança</h1>
+            <p className="text-xs" style={{ color: "#5F5680" }}>Privado · Somente você tem acesso</p>
           </div>
         </div>
 
-        <p className="text-base leading-relaxed" style={{ color: "#57534E" }}>
+        <p className="text-base leading-relaxed" style={{ color: "#4F4570" }}>
           Prepare-se com calma. Tudo aqui é opcional, editável e só visível para você.
         </p>
 
         {/* Pessoas de confiança */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold" style={{ color: "#292524" }}>Pessoas de confiança</h2>
+          <h2 className="text-sm font-semibold" style={{ color: "#2E2352" }}>Pessoas de confiança</h2>
           {contatos.map((c, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border p-4 space-y-2 bg-white" style={{ borderColor: "#E7E5E4" }}>
+            <motion.div key={i} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="rounded-xl border p-4 space-y-2 bg-white" style={{ borderColor: "#D9CFF0" }}>
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold" style={{ color: "#78716C" }}>Contato {i + 1}</span>
+                <span className="text-xs font-semibold" style={{ color: "#5F5680" }}>Contato {i + 1}</span>
                 {contatos.length > 1 && (
                   <button onClick={() => removerContato(i)} aria-label="Remover contato" className="p-1 rounded focus:outline-none focus:ring-2">
                     <X className="w-3.5 h-3.5" style={{ color: "#B91C1C" }} />
@@ -183,7 +180,7 @@ export default function PlanoSeguranca() {
                 onChange={e => alterarContato(i, "nome", e.target.value)}
                 placeholder="Nome"
                 className="w-full rounded-xl px-3 py-2 text-base border focus:outline-none focus:ring-2"
-                style={{ borderColor: "#E7E5E4" }}
+                style={{ borderColor: "#D9CFF0" }}
               />
               <div className="flex gap-2">
                 <input
@@ -192,12 +189,12 @@ export default function PlanoSeguranca() {
                   placeholder="Telefone"
                   type="tel"
                   className="flex-1 rounded-xl px-3 py-2 text-base border focus:outline-none focus:ring-2"
-                  style={{ borderColor: "#E7E5E4" }}
+                  style={{ borderColor: "#D9CFF0" }}
                 />
                 {c.telefone && (
                   <a href={`tel:${c.telefone.replace(/\D/g, "")}`} aria-label={`Ligar para ${c.nome || "contato"}`}>
-                    <button className="h-11 w-11 rounded-xl flex items-center justify-center focus:outline-none focus:ring-2" style={{ background: "#F0FDFA" }}>
-                      <Phone className="w-4 h-4" style={{ color: "#0F766E" }} />
+                    <button className="h-11 w-11 rounded-xl flex items-center justify-center focus:outline-none focus:ring-2" style={{ background: "#F4F0FB" }}>
+                      <Phone className="w-4 h-4" style={{ color: "#5E45B0" }} />
                     </button>
                   </a>
                 )}
@@ -205,7 +202,7 @@ export default function PlanoSeguranca() {
             </motion.div>
           ))}
           {contatos.length < 3 && (
-            <button onClick={adicionarContato} className="flex items-center gap-2 text-sm font-medium focus:outline-none focus:ring-2 rounded" style={{ color: "#0F766E" }}>
+            <button onClick={adicionarContato} className="flex items-center gap-2 text-sm font-medium focus:outline-none focus:ring-2 rounded" style={{ color: "#5E45B0" }}>
               <Plus className="w-4 h-4" /> Adicionar contato
             </button>
           )}
@@ -213,31 +210,31 @@ export default function PlanoSeguranca() {
 
         {/* Para onde posso ir */}
         <section className="space-y-2">
-          <h2 className="text-sm font-semibold" style={{ color: "#292524" }}>Para onde posso ir</h2>
+          <h2 className="text-sm font-semibold" style={{ color: "#2E2352" }}>Para onde posso ir</h2>
           <textarea
             value={lugarSeguro}
             onChange={e => { setLugarSeguro(e.target.value); setSalvo(false); }}
             placeholder="Endereço ou nome do serviço seguro (ex.: Casa de Acolhimento, casa de familiar...)"
             rows={3}
             className="w-full rounded-xl px-3 py-2.5 text-base border resize-none focus:outline-none focus:ring-2"
-            style={{ borderColor: "#E7E5E4" }}
+            style={{ borderColor: "#D9CFF0" }}
           />
         </section>
 
         {/* O que levar */}
         <section className="space-y-2">
-          <h2 className="text-sm font-semibold" style={{ color: "#292524" }}>O que levar</h2>
-          <div className="rounded-xl border overflow-hidden bg-white" style={{ borderColor: "#E7E5E4" }}>
+          <h2 className="text-sm font-semibold" style={{ color: "#2E2352" }}>O que levar</h2>
+          <div className="rounded-xl border overflow-hidden bg-white" style={{ borderColor: "#D9CFF0" }}>
             {CHECKLIST_ITEMS.map((item, i) => (
-              <label key={item.key} className={`flex items-center gap-3 px-4 py-3 cursor-pointer ${i < CHECKLIST_ITEMS.length - 1 ? "border-b" : ""}`} style={{ borderColor: "#F0EDE8" }}>
+              <label key={item.key} className={`flex items-center gap-3 px-4 py-3 cursor-pointer ${i < CHECKLIST_ITEMS.length - 1 ? "border-b" : ""}`} style={{ borderColor: "#E6DEF8" }}>
                 <input
                   type="checkbox"
                   checked={checklist[item.key] || false}
                   onChange={() => alterarCheck(item.key)}
                   className="w-5 h-5 rounded focus:ring-2"
-                  style={{ accentColor: "#0F766E" }}
+                  style={{ accentColor: "#5E45B0" }}
                 />
-                <span className="text-base" style={{ color: checklist[item.key] ? "#78716C" : "#292524", textDecoration: checklist[item.key] ? "line-through" : "none" }}>
+                <span className="text-base" style={{ color: checklist[item.key] ? "#5F5680" : "#2E2352", textDecoration: checklist[item.key] ? "line-through" : "none" }}>
                   {item.label}
                 </span>
               </label>
@@ -247,14 +244,14 @@ export default function PlanoSeguranca() {
 
         {/* Palavra-código */}
         <section className="space-y-2">
-          <h2 className="text-sm font-semibold" style={{ color: "#292524" }}>Palavra-código</h2>
-          <p className="text-sm" style={{ color: "#78716C" }}>Uma palavra combinada com pessoas de confiança para pedir ajuda discretamente.</p>
+          <h2 className="text-sm font-semibold" style={{ color: "#2E2352" }}>Palavra-código</h2>
+          <p className="text-sm" style={{ color: "#5F5680" }}>Uma palavra combinada com pessoas de confiança para pedir ajuda discretamente.</p>
           <input
             value={palavraCodigo}
             onChange={e => { setPalavraCodigo(e.target.value); setSalvo(false); }}
             placeholder="Ex.: azul, borboleta..."
             className="w-full rounded-xl px-3 py-2.5 text-base border focus:outline-none focus:ring-2"
-            style={{ borderColor: "#E7E5E4" }}
+            style={{ borderColor: "#D9CFF0" }}
           />
         </section>
 
@@ -264,7 +261,7 @@ export default function PlanoSeguranca() {
             onClick={salvar}
             disabled={salvando}
             className="w-full h-12 rounded-xl text-base font-semibold text-white transition-colors disabled:opacity-40 focus:outline-none focus:ring-2 flex items-center justify-center gap-2"
-            style={{ background: "#0F766E" }}
+            style={{ background: "#5E45B0" }}
           >
             {salvando ? "Salvando..." : salvo ? "Plano salvo" : <><Save className="w-4 h-4" />Salvar plano</>}
           </button>
@@ -280,7 +277,7 @@ export default function PlanoSeguranca() {
             </button>
           )}
 
-          <p className="text-xs text-center" style={{ color: "#A8A29E" }}>
+          <p className="text-xs text-center" style={{ color: "#6A618A" }}>
             Seus registros ficam com ID anônimo. Profissionais não têm acesso.
           </p>
         </div>

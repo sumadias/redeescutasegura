@@ -71,13 +71,13 @@ export default function AppPrivacidade() {
     <>
       <div
         className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}
+        style={{ background: "#E6DEF8" }}
       >
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-          <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
             Privacidade do aplicativo SOS Agora
           </h1>
-          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
             Como o aplicativo de emergência da Rede Escuta Segura trata seus dados:
             o que coleta, para quê, e o que nunca faz.
           </p>
@@ -102,9 +102,9 @@ export default function AppPrivacidade() {
           ))}
         </div>
 
-        <Cartao className="p-6 mt-6 flex gap-4" style={{ background: "#FEF9C3" }}>
-          <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#854D0E" }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#854D0E" }}>
+        <Cartao className="p-6 mt-6 flex gap-4" style={{ background: "#FCEAF2" }}>
+          <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#8F2253" }} aria-hidden="true" />
+          <p className="text-sm leading-relaxed" style={{ color: "#8F2253" }}>
             <strong>Importante:</strong> o SOS Agora não substitui a polícia. Em perigo
             imediato, ligue <strong>190</strong>. O aplicativo é um apoio para avisar
             rapidamente pessoas de confiança e depende de sinal de celular e GPS.

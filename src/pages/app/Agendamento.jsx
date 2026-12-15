@@ -127,7 +127,7 @@ export default function Agendamento() {
           {step === 1 && (
             <motion.div key="s1" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-4">
               <div>
-                <h2 className="text-lg font-extrabold">Que tipo de apoio você precisa?</h2>
+                <h2 className="text-lg font-semibold">Que tipo de apoio você precisa?</h2>
                 <p className="text-sm text-muted-foreground mt-1">Escolha a área de atendimento</p>
               </div>
               {TIPOS.map(t => (
@@ -148,7 +148,7 @@ export default function Agendamento() {
           {step === 2 && (
             <motion.div key="s2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-4">
               <div>
-                <h2 className="text-lg font-extrabold">Escolha a profissional</h2>
+                <h2 className="text-lg font-semibold">Escolha a profissional</h2>
                 <p className="text-sm text-muted-foreground mt-1">Disponíveis para atendimento</p>
               </div>
               {profFiltrados.length === 0 && profissionais.length === 0 && (
@@ -178,7 +178,7 @@ export default function Agendamento() {
           {step === 3 && (
             <motion.div key="s3" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
               <div>
-                <h2 className="text-lg font-extrabold">Quando você prefere?</h2>
+                <h2 className="text-lg font-semibold">Quando você prefere?</h2>
                 <p className="text-sm text-muted-foreground mt-1">Selecione data e horário</p>
               </div>
 
@@ -230,7 +230,7 @@ export default function Agendamento() {
           {step === 4 && (
             <motion.div key="s4" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
               <div>
-                <h2 className="text-lg font-extrabold">Confirmar agendamento</h2>
+                <h2 className="text-lg font-semibold">Confirmar agendamento</h2>
               </div>
 
               {/* Resumo */}
@@ -297,7 +297,7 @@ export default function Agendamento() {
                 <CheckCircle className="w-10 h-10 text-green-600" />
               </div>
               <div>
-                <h2 className="text-xl font-extrabold">Consulta agendada! 💜</h2>
+                <h2 className="text-xl font-semibold">Consulta agendada! 💜</h2>
                 <p className="text-sm text-muted-foreground mt-2">
                   {form.data?.toLocaleDateString("pt-BR")} às {form.horario} com {form.profissional?.name}
                 </p>

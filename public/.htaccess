@@ -41,9 +41,10 @@
 #   cdnjs.cloudflare.com       imagens dos marcadores do Leaflet em /app/mapa
 #   *.tile.openstreetmap.org   ladrilhos do mapa
 #   connect-src 'self'         dados na API própria em /api
+#   frame-src youtube-nocookie vídeo das aulas em /sala, só depois do toque
 # ==========================================================================
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://*.tile.openstreetmap.org; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://*.tile.openstreetmap.org; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
 
   # Não vazar a rota visitada. Sem isto, o clique na "Saída rápida" — e qualquer
   # link externo aberto de /app/plano ou /app/diario — entrega o endereço de

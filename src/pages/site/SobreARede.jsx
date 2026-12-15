@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import {
   HeartHandshake, Compass, Network, Target, MapPin, ArrowRight, ShieldCheck, Database,
 } from "lucide-react";
-import MapaPBNeon from "@/components/MapaPBNeon";
+import MapaPB from "@/components/MapaPB";
 import LogoRES from "@/components/site/LogoRES";
 import { T } from "@/components/site/tokens";
 import { Secao, TituloSecao, Cartao, FaixaAjuda } from "@/components/site/ui";
@@ -47,21 +47,21 @@ export default function SobreARede() {
     <>
       {/* HERO */}
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16
                         md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
           <div>
-            <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
               Sobre a Rede Escuta Segura
             </h1>
-            <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+            <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
               Somos uma rede comprometida em acolher, orientar e conectar mulheres em situação
               de violência a serviços confiáveis e seguros em todo o estado da Paraíba.
             </p>
           </div>
           <div className="hidden md:flex items-center justify-center">
             <span className="w-[168px] h-[168px] rounded-full flex items-center justify-center"
-              style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.25)" }}>
+              style={{ background: "#fff" }}>
               <LogoRES tamanho={96} semTexto id="sobre" />
             </span>
           </div>
@@ -132,8 +132,8 @@ export default function SobreARede() {
               </Link>
             </div>
             <div className="relative min-h-[220px] md:min-h-[300px] flex items-center justify-center p-6"
-              style={{ background: "linear-gradient(135deg,#1A1145 0%,#2A1A63 100%)" }}>
-              <MapaPBNeon className="w-full h-auto max-w-[420px]" />
+              style={{ background: "#E6DEF8" }}>
+              <MapaPB className="w-full h-auto max-w-[420px]" />
             </div>
           </div>
         </Cartao>

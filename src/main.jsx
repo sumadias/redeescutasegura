@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
+import '@/components/rede/rede.css'
 import { apagarRestosDaVersaoAnterior } from '@/lib/sairDaConta'
 
 /* antes de qualquer tela ler o localStorage: tira do aparelho o que a versão

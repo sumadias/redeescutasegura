@@ -30,7 +30,7 @@ const CONHECIDOS = {
   },
   quick_exit_url: {
     rotulo: "Página de saída rápida",
-    finalidade: "Para onde o botão “Sair rapidamente” leva você.",
+    finalidade: "Para onde o botão “Sair rápido” leva você.",
   },
   diary_master_key: {
     rotulo: "Chave do diário",
@@ -108,16 +108,16 @@ export default function MeusDados() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/seguranca" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/seguranca" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Segurança e privacidade
           </Link>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-3">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-3">
             Meus dados
           </h1>
-          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             Veja o que está guardado neste aparelho, para que serve, e apague o que quiser.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default function MeusDados() {
           </h2>
           {itens.length > 0 && (
             <button onClick={exportar}
-              className="h-9 px-3 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5"
+              className="h-11 px-3 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5"
               style={{ background: T.roxo }}>
               <Download className="w-3.5 h-3.5" aria-hidden="true" /> Exportar
             </button>
@@ -163,7 +163,7 @@ export default function MeusDados() {
                   <p className="text-sm mt-1 leading-relaxed" style={{ color: T.texto }}>{item.finalidade}</p>
                 </div>
                 <button onClick={() => apagar(item)}
-                  className="h-9 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border flex-shrink-0"
+                  className="h-11 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border flex-shrink-0"
                   style={{ borderColor: "#FCA5A5", color: "#B91C1C", background: "#fff" }}
                   aria-label={item.ehSessao ? "Sair da conta" : `Apagar ${item.rotulo}`}>
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -178,7 +178,7 @@ export default function MeusDados() {
           <div className="mt-6">
             {!confirmarTudo ? (
               <button onClick={() => setConfirmarTudo(true)}
-                className="text-sm font-semibold inline-flex items-center gap-1.5"
+                className="text-sm font-semibold min-h-11 inline-flex items-center gap-1.5"
                 style={{ color: "#B91C1C" }}>
                 <Trash2 className="w-4 h-4" aria-hidden="true" /> Apagar tudo deste aparelho
               </button>
@@ -190,12 +190,12 @@ export default function MeusDados() {
                 </p>
                 <div className="flex gap-3 mt-3">
                   <button onClick={apagarTudo}
-                    className="h-10 px-4 rounded-lg text-sm font-semibold text-white"
+                    className="h-11 px-4 rounded-lg text-sm font-semibold text-white"
                     style={{ background: "#B91C1C" }}>
                     Sim, apagar tudo
                   </button>
                   <button onClick={() => setConfirmarTudo(false)}
-                    className="h-10 px-4 rounded-lg text-sm font-semibold border"
+                    className="h-11 px-4 rounded-lg text-sm font-semibold border"
                     style={{ borderColor: T.borda, color: T.texto, background: T.cartao }}>
                     Cancelar
                   </button>
@@ -222,7 +222,7 @@ export default function MeusDados() {
               <Cartao key={f.fim} className="p-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="font-bold text-sm" style={{ color: T.tinta }}>{f.fim}</p>
-                  <span className="text-[11px] px-2 py-0.5 rounded-md font-medium"
+                  <span className="text-xs px-2 py-0.5 rounded-md font-medium"
                     style={{ background: T.roxoSuave, color: T.roxo }}>{f.onde}</span>
                 </div>
                 <p className="text-sm mt-1 leading-relaxed" style={{ color: T.texto }}>{f.txt}</p>
@@ -252,9 +252,9 @@ export default function MeusDados() {
         </Cartao>
 
         <div className="mt-4 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             O controlador dos seus dados é a <strong>Nous Inovação &amp; Tecnologia Inova Simples I.S.</strong> (CNPJ 65.276.411/0001-50) e o encarregado (DPO) é <strong>Victor Higo Alves de Souza</strong>, OAB/PB 27.292. Para exercer seus direitos, escreva para <strong>contato@redeescutasegura.com.br</strong>. A política completa está em <a href="/privacidade" className="underline font-semibold">Política de Privacidade</a>.
           </p>
         </div>

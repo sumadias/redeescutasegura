@@ -40,7 +40,7 @@ export default function AppLanding() {
             <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
               <Shield className="w-10 h-10 text-primary" />
             </div>
-            <h1 className="text-2xl font-extrabold text-foreground">Rede Escuta Segura</h1>
+            <h1 className="text-2xl font-semibold text-foreground">Rede Escuta Segura</h1>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Da proteção à autonomia: tecnologia que acolhe, orienta, capacita e conecta
             </p>

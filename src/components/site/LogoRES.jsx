@@ -32,7 +32,7 @@ export default function LogoRES({ tamanho = 40, escuro = false, semTexto = false
       </svg>
       {!semTexto && (
         <span
-          className="font-bold text-[13px] leading-[1.15] tracking-tight"
+          className="font-bold text-xs leading-[1.15] tracking-tight"
           style={{ color: escuro ? "#FFFFFF" : "#1F1B33" }}
         >
           Rede<br />Escuta<br />Segura

@@ -6,7 +6,7 @@ import { LISTA_JOGOS } from "@/data/jogos";
 import GravuraJogos from "@/components/GravuraJogos";
 
 const CORES = {
-  sementes: { fg: "#15803D", bg: "#DCFCE7" },
+  sementes: { fg: "#46338F", bg: "#E6DEF8" },
   rede: { fg: T.roxo, bg: T.roxoSuave },
   missao: { fg: T.rosa, bg: T.rosaSuave },
 };
@@ -14,7 +14,7 @@ const CORES = {
 const PRINCIPIOS = [
   { icone: EyeOff, titulo: "Uso anônimo", texto: "Sem cadastro, sem nome real e sem localização. Nenhum relato é coletado." },
   { icone: HeartHandshake, titulo: "Errar faz parte", texto: "O erro é tratado como aprendizado: você recebe a explicação, sem punição nem culpa." },
-  { icone: DoorOpen, titulo: "Saída rápida", texto: "O botão de sair está sempre no canto da tela, e a tecla ESC também funciona." },
+  { icone: DoorOpen, titulo: "Saída rápida", texto: "O botão de sair está sempre no alto da tela, e apertar Esc duas vezes também funciona." },
   { icone: ShieldCheck, titulo: "Nada fica gravado", texto: "As respostas ficam só na memória da aba e somem ao fechar — não gravamos nada no aparelho." },
 ];
 
@@ -22,19 +22,17 @@ export default function JogosEducativos() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
-        {/* mesma estrutura dos outros heros: no desktop a gravura é COLUNA da
-            grade, então nunca encosta no texto; no celular vira fundo apagado */}
+        style={{ background: "#E6DEF8" }}>
+        {/* a gravura é coluna da grade e nunca encosta no texto; no celular ela sai */}
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16 relative w-full
                         md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,42%)] md:items-center md:gap-8">
-          <GravuraJogos className="absolute inset-y-0 right-[-24%] h-full w-auto max-w-none opacity-20 pointer-events-none
-                                   md:static md:opacity-100 md:h-auto md:w-full md:col-start-2 md:row-start-1" />
+          <GravuraJogos className="hidden md:block w-full h-auto md:col-start-2 md:row-start-1" />
 
           <div className="relative md:col-start-1 md:row-start-1">
-            <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
               Jogos Educativos
             </h1>
-            <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+            <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
               Três jornadas interativas para reconhecer sinais de violência, conhecer direitos e
               saber a quem recorrer. Sem cadastro e sem deixar rastro no aparelho.
             </p>
@@ -113,9 +111,9 @@ export default function JogosEducativos() {
         </Cartao>
 
         <div className="mt-6 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <ShieldCheck className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             <strong>Conteúdo educativo.</strong> Estas jornadas ajudam a reconhecer situações e a
             conhecer caminhos de proteção, mas não substituem atendimento psicológico, jurídico,
             policial, de saúde ou de assistência social. Em perigo imediato, ligue <strong>190</strong>.

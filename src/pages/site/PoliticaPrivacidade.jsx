@@ -1,5 +1,6 @@
 import {
   BookLock, MapPinOff, UserCog, Trash2, Users, Server, Clock, Info,
+  GraduationCap, Smartphone, PlayCircle,
 } from "lucide-react";
 import { T } from "@/components/site/tokens";
 import { Secao, Cartao, FaixaAjuda } from "@/components/site/ui";
@@ -14,7 +15,8 @@ import { Secao, Cartao, FaixaAjuda } from "@/components/site/ui";
  *
  * O conteúdo abaixo foi escrito a partir do que o código realmente grava
  * (entidades DiarioEmocao, PlanoSeguranca, CartaPessoal, ItemSalvo,
- * ChatSessao/ChatMensagem, Consulta), não do que se supõe que ele faça.
+ * ChatSessao/ChatMensagem, Consulta e as tabelas de
+ * api/lib/formacao.php), não do que se supõe que ele faça.
  *
  * PENDENTE DE DEFINIÇÃO (Victor): base legal por finalidade e prazo de
  * retenção. Estão marcados na tela como "em definição" em vez de inventados —
@@ -41,6 +43,33 @@ const DADOS = [
       "diário e das cartas, que ninguém além de você vê.",
   },
   {
+    icone: GraduationCap,
+    titulo: "Se você participa de um projeto da Rede",
+    texto:
+      "A equipe cadastra o seu nome e e-mail na lista do projeto, e é isso que abre a sua " +
+      "sala. O site guarda quais aulas você concluiu e, se pedir mentoria, o tema, o formato " +
+      "e a forma de contato que você escolheu. A equipe lê o pedido de mentoria para poder " +
+      "responder e só vê o seu e-mail nele se você escolher contato por e-mail. Nenhuma " +
+      "participante vê as outras.",
+  },
+  {
+    icone: Smartphone,
+    titulo: "Se você se inscreve para testar um aplicativo",
+    texto:
+      "Guardamos o nome ou apelido, o e-mail e os aplicativos que você escolheu, só para " +
+      "enviar o convite e os avisos do teste. O e-mail é incluído na lista de testadores " +
+      "da loja do Google, que é quem libera a instalação. Para sair e apagar a inscrição, " +
+      "escreva para contato@redeescutasegura.com.br.",
+  },
+  {
+    icone: PlayCircle,
+    titulo: "Vídeos das aulas",
+    texto:
+      "Os vídeos dos cursos da Rede ficam no YouTube, no modo de privacidade reforçada. " +
+      "Nada é pedido ao YouTube enquanto você não toca em assistir. Depois do toque, o " +
+      "Google recebe dados técnicos da conexão, como em qualquer vídeo.",
+  },
+  {
     icone: MapPinOff,
     titulo: "O que NÃO pedimos",
     texto:
@@ -54,7 +83,8 @@ const DADOS = [
     texto:
       "Num servidor próprio da Rede Escuta Segura, em hospedagem contratada pelo projeto. " +
       "O diário, o plano de segurança, as cartas, os itens salvos, as conversas e os " +
-      "agendamentos ficam criptografados no banco de dados, e a conexão é sempre " +
+      "agendamentos, a lista dos projetos, os pedidos de mentoria e as inscrições de " +
+      "teste ficam criptografados no banco de dados, e a conexão é sempre " +
       "criptografada (HTTPS). No seu aparelho ficam apenas preferências de uso — tamanho " +
       "de fonte, contraste e o endereço da saída rápida — e, enquanto você estiver " +
       "conectada, um cookie de sessão que o próprio site não consegue ler.",
@@ -64,7 +94,8 @@ const DADOS = [
     titulo: "Você apaga quando quiser",
     texto:
       "Cada registro pode ser excluído na própria tela, e em Meus Dados existe a opção de " +
-      "apagar de uma vez o diário, o plano, as cartas e os itens salvos. A exclusão é " +
+      "apagar de uma vez o diário, o plano, as cartas, os itens salvos, as aulas concluídas e o " +
+      "pedido de mentoria. A exclusão é " +
       "imediata e definitiva — não vai para uma lixeira.",
   },
   {
@@ -72,7 +103,7 @@ const DADOS = [
     titulo: "Sua sessão fecha sozinha",
     texto:
       "Depois de 2 minutos sem uso nas telas do Meu Espaço, a sessão é encerrada " +
-      "automaticamente. É proteção para o caso de o aparelho ficar com outra pessoa — " +
+      "automaticamente. Na sala de aulas são 30 minutos, para dar tempo de assistir. É proteção para o caso de o aparelho ficar com outra pessoa — " +
       "nada do que você escreveu é perdido.",
   },
 ];
@@ -82,13 +113,13 @@ export default function PoliticaPrivacidade() {
     <>
       <div
         className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}
+        style={{ background: "#E6DEF8" }}
       >
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-          <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
             Política de Privacidade
           </h1>
-          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
             O que a Rede Escuta Segura guarda, o que nunca pede, quem responde por
             esses dados e como você apaga tudo.
           </p>
@@ -154,9 +185,9 @@ export default function PoliticaPrivacidade() {
         </Cartao>
 
         {/* Honesto sobre o que ainda não está definido, em vez de inventar prazo. */}
-        <Cartao className="p-6 mt-4 flex gap-4" style={{ background: "#FEF9C3" }}>
-          <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#854D0E" }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#854D0E" }}>
+        <Cartao className="p-6 mt-4 flex gap-4" style={{ background: "#FCEAF2" }}>
+          <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#8F2253" }} aria-hidden="true" />
+          <p className="text-sm leading-relaxed" style={{ color: "#8F2253" }}>
             <strong>Em definição:</strong> a base legal de cada finalidade e o prazo de
             guarda dos registros estão sendo formalizados pelo encarregado e serão
             publicados aqui. Enquanto isso, vale o que já está escrito acima: você pode

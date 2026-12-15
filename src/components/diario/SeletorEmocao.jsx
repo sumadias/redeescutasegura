@@ -26,7 +26,7 @@ export default function SeletorEmocao({ value, onChange }) {
           }`}
         >
           <span className="text-2xl leading-none">{e.emoji}</span>
-          <span className={`text-[10px] font-bold leading-tight ${value === e.value ? e.text : "text-muted-foreground"}`}>
+          <span className={`text-xs font-bold leading-tight ${value === e.value ? e.text : "text-muted-foreground"}`}>
             {e.label}
           </span>
         </motion.button>

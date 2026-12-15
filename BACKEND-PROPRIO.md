@@ -23,6 +23,14 @@ roda num **back-end próprio em PHP + MySQL, na mesma conta da HostGator**, em
 As telas falam com `/api` por `src/api/apiClient.js` (`api.entities`, `api.auth`,
 `api.integrations`). Não há mais nenhum pacote, variável ou chamada ao Base44 no projeto.
 
+## Formação: cursos, mentorias e testes dos aplicativos (15/12/2026)
+
+- Rotas em `public/api/lib/formacao.php`; as tabelas são criadas sozinhas na primeira chamada.
+- Quem entra na sala (`/sala`): contas cujo e-mail está em um projeto ativo, e a administração. Quem decide é o servidor.
+- Tudo se administra em `/admin/formacao`: projetos e participantes, cursos e aulas (YouTube ou texto), abrir mentorias, inscrições para teste.
+- Curso novo nasce escondido e as mentorias nascem fechadas: o site diz "em preparação" até a equipe abrir.
+- Nomes, e-mails e pedidos ficam cifrados. A inscrição para teste não manda e-mail: o convite é feito pela equipe.
+
 ## Como rodar localmente
 
 ```bash

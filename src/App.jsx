@@ -21,7 +21,6 @@ import Acolhimento from './pages/app/Acolhimento';
 import MapaRede from './pages/app/MapaRede';
 import ApoioJuridico from './pages/app/ApoioJuridico';
 import ArteEscuta from './pages/app/ArteEscuta';
-import TrilhaRecomeco from './pages/app/TrilhaRecomeco';
 import MinhaJornada from './pages/app/MinhaJornada';
 
 // Panel pages
@@ -57,6 +56,11 @@ import SegurancaDigital from './pages/site/SegurancaDigital';
 import PlanoFilhos from './pages/site/PlanoFilhos';
 import RelatoOrganizado from './pages/site/RelatoOrganizado';
 import MeusDados from './pages/site/MeusDados';
+import TrilhaRecomeco from './pages/app/TrilhaRecomeco';
+import Cursos from './pages/site/Cursos';
+import Mentorias from './pages/site/Mentorias';
+import Aplicativos from './pages/site/Aplicativos';
+import Sala, { Aula, PortaDaSala } from './pages/site/Sala';
 import LeituraSimples from './pages/site/LeituraSimples';
 import Agora from './pages/app/Agora';
 import Agendamento from './pages/app/Agendamento';
@@ -78,6 +82,7 @@ import { FLAGS } from './lib/featureFlags';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminUsuarias from './pages/admin/AdminUsuarias';
 import AdminConfig from './pages/admin/AdminConfig';
+import AdminFormacao from './pages/admin/AdminFormacao';
 
 const AuthenticatedApp = () => {
   return (
@@ -124,6 +129,16 @@ const AuthenticatedApp = () => {
         <Route path="/app/emergencia" element={<Emergencia />} />
         <Route element={<ProtectedRoute unauthenticatedElement={<MeuEspacoGuard />} />}>
           <Route path="/app/meu-espaco" element={<MeuEspaco />} />
+        </Route>
+
+        {/* Formação: cursos e mentorias são páginas abertas; a sala é só para
+            quem participa dos projetos (quem confere é o servidor). */}
+        <Route path="/cursos" element={<Cursos />} />
+        <Route path="/mentorias" element={<Mentorias />} />
+        <Route path="/aplicativos" element={<Aplicativos />} />
+        <Route element={<ProtectedRoute unauthenticatedElement={<PortaDaSala />} />}>
+          <Route path="/sala" element={<Sala />} />
+          <Route path="/sala/aula/:id" element={<Aula />} />
         </Route>
       </Route>
 
@@ -178,6 +193,7 @@ const AuthenticatedApp = () => {
         <Route element={<PanelLayout type="admin" />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/usuarias" element={<AdminUsuarias />} />
+          <Route path="/admin/formacao" element={<AdminFormacao />} />
           <Route path="/admin/config" element={<AdminConfig />} />
         </Route>
       </Route>

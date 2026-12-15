@@ -25,12 +25,12 @@ export default function NossosProjetos() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-          <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
             Nossos Projetos
           </h1>
-          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
             Desenvolvemos iniciativas que promovem informação, acolhimento, prevenção e autonomia
             para mulheres em todo o estado da Paraíba.
           </p>
@@ -46,7 +46,7 @@ export default function NossosProjetos() {
             return (
               <button key={s.id} onClick={() => setAba(s.id)}
                 role="tab" aria-selected={ativo}
-                className="flex-shrink-0 h-10 px-5 rounded-lg text-sm font-medium border transition-colors"
+                className="flex-shrink-0 h-11 px-5 rounded-lg text-sm font-medium border transition-colors"
                 style={{
                   background: ativo ? T.roxoSuave : T.cartao,
                   color: ativo ? T.roxoTinta : T.texto,
@@ -81,7 +81,7 @@ export default function NossosProjetos() {
                     </span>
                     {p.link && (
                       <Link to={p.link}
-                        className="text-sm font-semibold mt-3 ml-3 inline-flex items-center gap-1.5"
+                        className="text-sm font-semibold mt-2 ml-3 min-h-11 inline-flex items-center gap-1.5"
                         style={{ color: T.roxo }}>
                         {p.linkRotulo || "Saiba mais"}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />

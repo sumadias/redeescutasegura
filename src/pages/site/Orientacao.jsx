@@ -52,12 +52,12 @@ export default function Orientacao() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-          <h1 className="text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-[42px] font-semibold text-[#2E2352] leading-tight">
             Orientação
           </h1>
-          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-4 leading-relaxed max-w-2xl" style={{ color: "#4F4570" }}>
             Guias e ferramentas para entender seus direitos, saber a quem recorrer e apoiar quem
             precisa. Conteúdo aberto, sem cadastro.
           </p>
@@ -89,9 +89,9 @@ export default function Orientacao() {
         </div>
 
         <div className="mt-6 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <BookOpen className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             <strong>Conteúdo educativo.</strong> Estes guias ajudam a entender e a se orientar, mas
             não substituem atendimento jurídico, psicológico, policial, de saúde ou de assistência
             social. Em perigo imediato, ligue <strong>190</strong>.

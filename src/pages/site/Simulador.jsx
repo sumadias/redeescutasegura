@@ -25,16 +25,16 @@ export default function Simulador() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/jogos" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/jogos" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Jogos Educativos
           </Link>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-3">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-3">
             Simulador de situações
           </h1>
-          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             Situações fictícias para pensar com calma, sem pressa e sem julgamento. Aqui não
             existe resposta errada — só caminhos mais ou menos seguros.
           </p>
@@ -57,7 +57,7 @@ export default function Simulador() {
               const escolhida = escolha === k;
               const destaqueSeguro = respondido && o.seguro;
               let borda = T.borda, fundo = T.cartao;
-              if (destaqueSeguro) { borda = "#86EFAC"; fundo = "#F0FDF4"; }
+              if (destaqueSeguro) { borda = "#B9A9E3"; fundo = "#F4F0FB"; }
               else if (escolhida) { borda = T.roxo; fundo = T.roxoSuave; }
               return (
                 <button key={k} onClick={() => !respondido && setEscolha(k)} disabled={respondido}
@@ -66,7 +66,7 @@ export default function Simulador() {
                   aria-pressed={escolhida}>
                   <span className="w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5"
                     style={{ borderColor: borda }} aria-hidden="true">
-                    {destaqueSeguro && <Check className="w-3.5 h-3.5" style={{ color: "#16A34A" }} />}
+                    {destaqueSeguro && <Check className="w-3.5 h-3.5" style={{ color: "#5E45B0" }} />}
                   </span>
                   <span className="leading-relaxed">{o.texto}</span>
                 </button>
@@ -76,15 +76,15 @@ export default function Simulador() {
 
           {respondido && (
             <div className="mt-5 rounded-xl px-5 py-4" role="status" aria-live="polite"
-              style={{ background: "#FFF7ED", border: "1px solid #FDBA74" }}>
-              <p className="font-bold text-sm flex items-center gap-2" style={{ color: "#9A3412" }}>
+              style={{ background: "#FCEAF2", border: "1px solid #F0B3CC" }}>
+              <p className="font-bold text-sm flex items-center gap-2" style={{ color: "#B02E69" }}>
                 <Lightbulb className="w-4 h-4" aria-hidden="true" /> Vamos pensar juntas
               </p>
-              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: "#7C2D12" }}>
+              <p className="text-sm mt-1.5 leading-relaxed" style={{ color: "#6E1B42" }}>
                 {c.opcoes[escolha].retorno}
               </p>
               {!c.opcoes[escolha].seguro && opcaoSegura && (
-                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#7C2D12" }}>
+                <p className="text-sm mt-2 leading-relaxed" style={{ color: "#6E1B42" }}>
                   <strong>Caminho mais seguro:</strong> {opcaoSegura.retorno}
                 </p>
               )}

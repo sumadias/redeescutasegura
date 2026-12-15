@@ -82,16 +82,16 @@ export default function RelatoOrganizado() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-3xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/orientacao" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/orientacao" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Orientação
           </Link>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-3">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-3">
             Organizar meu relato
           </h1>
-          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-sm md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             Anote o que aconteceu, com as suas palavras. A ferramenta apenas coloca em ordem de
             data — não completa, não interpreta e não decide se algo é verdadeiro.
           </p>
@@ -116,7 +116,7 @@ export default function RelatoOrganizado() {
           </label>
           <input id="data" type="date" value={data} onChange={(e) => setData(e.target.value)}
             className="mt-1.5 w-full sm:w-auto h-11 rounded-xl border px-3 text-sm bg-white focus:outline-none focus:ring-2"
-            style={{ borderColor: "#D1D5DB", color: T.tinta }} />
+            style={{ borderColor: "#C9BDE8", color: T.tinta }} />
 
           <label htmlFor="texto" className="text-sm font-semibold mt-4 block" style={{ color: T.texto }}>
             O que aconteceu
@@ -124,7 +124,7 @@ export default function RelatoOrganizado() {
           <textarea id="texto" value={texto} onChange={(e) => setTexto(e.target.value)}
             rows={4} placeholder="Escreva com as suas palavras…"
             className="mt-1.5 w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-2"
-            style={{ borderColor: "#D1D5DB", color: T.tinta }} />
+            style={{ borderColor: "#C9BDE8", color: T.tinta }} />
 
           <button onClick={adicionar} disabled={!texto.trim()}
             className="mt-3 h-11 px-5 rounded-lg text-sm font-semibold text-white inline-flex items-center gap-2 disabled:opacity-40"
@@ -142,13 +142,13 @@ export default function RelatoOrganizado() {
               </h2>
               <div className="flex gap-2">
                 <button onClick={copiar}
-                  className="h-9 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border"
+                  className="h-11 px-3 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 border"
                   style={{ borderColor: T.borda, color: T.texto, background: T.cartao }}>
-                  {copiado ? <Check className="w-3.5 h-3.5" style={{ color: "#16A34A" }} /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiado ? <Check className="w-3.5 h-3.5" style={{ color: "#5E45B0" }} /> : <Copy className="w-3.5 h-3.5" />}
                   {copiado ? "Copiado" : "Copiar"}
                 </button>
                 <button onClick={baixar}
-                  className="h-9 px-3 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5"
+                  className="h-11 px-3 rounded-lg text-xs font-semibold text-white inline-flex items-center gap-1.5"
                   style={{ background: T.roxo }}>
                   <Download className="w-3.5 h-3.5" aria-hidden="true" /> Baixar
                 </button>
@@ -173,9 +173,9 @@ export default function RelatoOrganizado() {
         )}
 
         <div className="mt-6 rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             Este relato é seu e organizado por você. Para uso jurídico, leve-o a um profissional — a
             Defensoria acompanha de graça. A ferramenta não substitui o registro oficial nem decide
             o valor do que você escreveu.

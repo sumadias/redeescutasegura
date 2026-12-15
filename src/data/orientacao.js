@@ -139,6 +139,6 @@ export const DOCUMENTOS = [
 ];
 
 export const NIVEL_ROTULO = {
-  rec: { texto: "Ajuda a agilizar", cor: "#B06A00", fundo: "#FBEFD8" },
+  rec: { texto: "Ajuda a agilizar", cor: "#8A5200", fundo: "#FBEFD8" },
   opc: { texto: "Se você tiver", cor: "#5E5878", fundo: "#ECEAF2" },
 };

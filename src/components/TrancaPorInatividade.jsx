@@ -31,10 +31,11 @@ const ROTAS_PRIVADAS = [
    aparelho. Para conteúdo sensível (plano de segurança, contatos de fuga),
    2 min é o equilíbrio entre praticidade e risco de alguém pegar o celular. */
 const MINUTOS = 2;
+const MINUTOS_EM_AULA = 30;
 
-function Relogio() {
+function Relogio({ minutos }) {
   useAutoLogout({
-    timeoutMs: MINUTOS * 60 * 1000,
+    timeoutMs: minutos * 60 * 1000,
     /* O destino é a própria porta do Meu Espaço: sem sessão ela mostra
        "Este espaço é privado". O ?expirou=1 troca o texto para explicar
        que foi a inatividade, e não um erro. */
@@ -51,8 +52,11 @@ export default function TrancaPorInatividade() {
     (r) => pathname === r || pathname.startsWith(r + "/")
   );
 
+  /* Na sala de aulas a pessoa passa minutos só ouvindo, sem tocar na tela. */
+  const emAula = pathname === "/sala" || pathname.startsWith("/sala/");
+
   /* O relógio vive num filho para poder simplesmente não existir fora das
      rotas privadas — hook não pode ser chamado condicionalmente. */
-  if (!isAuthenticated || !emRotaPrivada) return null;
-  return <Relogio />;
+  if (!isAuthenticated || !(emRotaPrivada || emAula)) return null;
+  return <Relogio minutos={emAula ? MINUTOS_EM_AULA : MINUTOS} />;
 }

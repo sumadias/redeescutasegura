@@ -23,16 +23,16 @@ export default function LeituraSimples() {
   return (
     <>
       <div className="relative overflow-hidden"
-        style={{ background: "linear-gradient(115deg,#5327B0 0%,#6D3FD4 55%,#7C4DE0 100%)" }}>
+        style={{ background: "#E6DEF8" }}>
         <div className="max-w-2xl mx-auto px-4 py-10 md:py-14">
-          <Link to="/orientacao" className="text-sm font-medium inline-flex items-center gap-1.5"
-            style={{ color: "#E4DBFB" }}>
+          <Link to="/orientacao" className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5"
+            style={{ color: "#4F4570" }}>
             <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Orientação
           </Link>
-          <h1 className="text-3xl md:text-[38px] font-extrabold text-white tracking-tight leading-tight mt-3">
+          <h1 className="text-3xl md:text-[38px] font-semibold text-[#2E2352] leading-tight mt-3">
             Explicação simples
           </h1>
-          <p className="text-base md:text-lg mt-3 leading-relaxed" style={{ color: "#E4DBFB" }}>
+          <p className="text-base md:text-lg mt-3 leading-relaxed" style={{ color: "#4F4570" }}>
             As informações mais importantes, com palavras fáceis e frases curtas.
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function LeituraSimples() {
             <Bloco>É espalhar mentiras para te envergonhar.</Bloco>
             <Bloco><strong>Nada disso é culpa sua.</strong> Você pode pedir ajuda.</Bloco>
           </div>
-          <Link to="/app/o-que-e-violencia" className="text-sm font-semibold mt-4 inline-flex items-center gap-1.5"
+          <Link to="/app/o-que-e-violencia" className="text-sm font-semibold mt-2 min-h-11 inline-flex items-center gap-1.5"
             style={{ color: T.roxo }}>
             <BookOpen className="w-4 h-4" aria-hidden="true" /> Ler o texto completo
           </Link>
@@ -78,7 +78,7 @@ export default function LeituraSimples() {
             <Bloco>Você não precisa de advogado nem de dinheiro para isso.</Bloco>
             <Bloco>A polícia tem o dever de te atender.</Bloco>
           </div>
-          <Link to="/app/direitos" className="text-sm font-semibold mt-4 inline-flex items-center gap-1.5"
+          <Link to="/app/direitos" className="text-sm font-semibold mt-2 min-h-11 inline-flex items-center gap-1.5"
             style={{ color: T.roxo }}>
             <BookOpen className="w-4 h-4" aria-hidden="true" /> Ler o texto completo
           </Link>
@@ -102,7 +102,7 @@ export default function LeituraSimples() {
             ].map((passo, i) => (
               <li key={i} className="flex items-start gap-3">
                 <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold"
-                  style={{ background: T.verdeSuave, color: "#0F766E" }} aria-hidden="true">{i + 1}</span>
+                  style={{ background: T.verdeSuave, color: "#5E45B0" }} aria-hidden="true">{i + 1}</span>
                 <span className="text-base leading-relaxed" style={{ color: T.tinta }}>{passo}</span>
               </li>
             ))}
@@ -114,13 +114,13 @@ export default function LeituraSimples() {
           <h2 className="text-xl font-bold mb-3" style={{ color: T.tinta }}>Onde pedir ajuda</h2>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href="tel:180"
-              className="flex-1 h-14 rounded-xl inline-flex items-center justify-center gap-2 text-base font-bold text-white"
+              className="h-14 sm:flex-1 rounded-xl inline-flex items-center justify-center gap-2 text-base font-bold text-white"
               style={{ background: T.roxo }}>
               <Phone className="w-5 h-5" aria-hidden="true" /> Ligar 180
             </a>
             <a href="tel:190"
-              className="flex-1 h-14 rounded-xl inline-flex items-center justify-center gap-2 text-base font-bold text-white"
-              style={{ background: "#DC2626" }}>
+              className="h-14 sm:flex-1 rounded-xl inline-flex items-center justify-center gap-2 text-base font-bold text-white"
+              style={{ background: "#B02E69" }}>
               <Phone className="w-5 h-5" aria-hidden="true" /> Ligar 190
             </a>
           </div>
@@ -132,9 +132,9 @@ export default function LeituraSimples() {
         </Cartao>
 
         <div className="rounded-2xl border p-5 flex items-start gap-3"
-          style={{ background: "#FFF7ED", borderColor: "#FDBA74" }} role="note">
+          style={{ background: "#FCEAF2", borderColor: "#F0B3CC" }} role="note">
           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: T.ambar }} aria-hidden="true" />
-          <p className="text-sm leading-relaxed" style={{ color: "#7C2D12" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "#6E1B42" }}>
             Esta é uma versão em linguagem simples, feita para ser fácil de ler. Ela ainda vai passar
             por revisão. Os textos completos trazem mais detalhes.
           </p>

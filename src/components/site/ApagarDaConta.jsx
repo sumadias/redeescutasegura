@@ -27,6 +27,8 @@ const ENTIDADES = [
   { chave: "CartaPessoal",   rotulo: "Cartas para mim" },
   { chave: "ItemSalvo",      rotulo: "Conteúdos salvos" },
 ];
+/* aulas concluídas e pedido de mentoria ficam em tabelas próprias no servidor */
+const FORMACAO = { chave: "formacao", rotulo: "Aulas concluídas e mentoria" };
 
 export default function ApagarDaConta() {
   const { isAuthenticated, isLoadingAuth } = useAuth();
@@ -43,7 +45,8 @@ export default function ApagarDaConta() {
       const pares = await Promise.all(
         ENTIDADES.map(async (e) => [e.chave, (await api.entities[e.chave].filter({})).length])
       );
-      setContagem(Object.fromEntries(pares));
+      const { registros } = await api.formacao.meus();
+      setContagem(Object.fromEntries([...pares, [FORMACAO.chave, registros]]));
     } catch {
       /* Não deixamos falhar em silêncio: sem a contagem, a pessoa não sabe se
          não há nada guardado ou se a leitura é que não funcionou. */
@@ -74,6 +77,13 @@ export default function ApagarDaConta() {
       } catch {
         falhas.push(ent.rotulo);
       }
+    }
+
+    try {
+      await api.formacao.apagarMeus();
+      apagados += contagem?.[FORMACAO.chave] || 0;
+    } catch {
+      falhas.push(FORMACAO.rotulo);
     }
 
     setApagando(false);
@@ -139,7 +149,7 @@ export default function ApagarDaConta() {
         </Cartao>
       ) : (
         <div className="space-y-3">
-          {ENTIDADES.map((e) => (
+          {[...ENTIDADES, FORMACAO].map((e) => (
             <Cartao key={e.chave} className="p-4 flex items-center gap-3">
               <p className="flex-1 font-bold text-sm" style={{ color: T.tinta }}>{e.rotulo}</p>
               <span className="text-sm tabular-nums" style={{ color: T.texto }}>
@@ -152,12 +162,12 @@ export default function ApagarDaConta() {
 
       {resultado && (
         <Cartao className="p-5 mt-4 flex items-start gap-3"
-          style={{ borderColor: resultado.falhas.length ? "#FCA5A5" : "#86EFAC" }}>
+          style={{ borderColor: resultado.falhas.length ? "#FCA5A5" : "#B9A9E3" }}>
           {resultado.falhas.length
             ? <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#B91C1C" }} aria-hidden="true" />
-            : <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#15803D" }} aria-hidden="true" />}
+            : <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: "#46338F" }} aria-hidden="true" />}
           <div>
-            <p className="text-sm font-bold" style={{ color: resultado.falhas.length ? "#B91C1C" : "#15803D" }}>
+            <p className="text-sm font-bold" style={{ color: resultado.falhas.length ? "#B91C1C" : "#46338F" }}>
               {resultado.falhas.length
                 ? "Apagamos parte, mas sobrou coisa"
                 : `Pronto — ${resultado.apagados} ${resultado.apagados === 1 ? "registro apagado" : "registros apagados"}`}
@@ -176,7 +186,7 @@ export default function ApagarDaConta() {
         <div className="mt-4">
           {!confirmando ? (
             <button onClick={() => { setConfirmando(true); setResultado(null); }}
-              className="text-sm font-semibold inline-flex items-center gap-1.5"
+              className="text-sm font-semibold min-h-11 inline-flex items-center gap-1.5"
               style={{ color: "#B91C1C" }}>
               <Trash2 className="w-4 h-4" aria-hidden="true" /> Apagar tudo da minha conta
             </button>
@@ -186,7 +196,7 @@ export default function ApagarDaConta() {
                 Apagar {total} {total === 1 ? "registro" : "registros"} da sua conta?
               </p>
               <p className="text-sm mt-1 leading-relaxed" style={{ color: T.texto }}>
-                Diário, plano de segurança, cartas e salvos somem de todos os aparelhos e não há
+                Diário, plano de segurança, cartas, salvos e o histórico das aulas somem de todos os aparelhos e não há
                 como recuperar. Para confirmar, escreva <strong>APAGAR</strong> abaixo.
               </p>
               <label htmlFor="confirma-apagar" className="block text-sm font-semibold mt-3 mb-1"
@@ -199,13 +209,13 @@ export default function ApagarDaConta() {
               <div className="flex gap-3 mt-3">
                 <button onClick={apagarTudoDaConta}
                   disabled={apagando || palavra.trim().toUpperCase() !== "APAGAR"}
-                  className="h-10 px-4 rounded-lg text-sm font-semibold text-white inline-flex items-center gap-2 disabled:opacity-50"
+                  className="h-11 px-4 rounded-lg text-sm font-semibold text-white inline-flex items-center gap-2 disabled:opacity-50"
                   style={{ background: "#B91C1C" }}>
                   {apagando && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                   {apagando ? "Apagando…" : "Sim, apagar tudo"}
                 </button>
                 <button onClick={() => { setConfirmando(false); setPalavra(""); }} disabled={apagando}
-                  className="h-10 px-4 rounded-lg text-sm font-semibold border"
+                  className="h-11 px-4 rounded-lg text-sm font-semibold border"
                   style={{ borderColor: T.borda, color: T.texto, background: T.cartao }}>
                   Cancelar
                 </button>

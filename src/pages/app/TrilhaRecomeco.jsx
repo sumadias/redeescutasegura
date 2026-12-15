@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ExternalLink, GraduationCap, Briefcase, Scale, Lightbulb, ChevronRight } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
-import { GravuraSol } from "@/components/art/Gravuras";
 
 const CATEGORIAS = [
   { id: "todos",           label: "Todos",            icon: GraduationCap },
@@ -34,45 +33,44 @@ export default function TrilhaRecomeco() {
     : CURSOS.filter(c => c.categoria === categoriaAtiva);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAF9F7" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
 
-      {/* Header com marca-d'água */}
       <div className="px-4 pt-14 pb-3 max-w-md mx-auto w-full relative overflow-hidden">
-        <div className="absolute top-10 -right-4 pointer-events-none" aria-hidden="true">
-          <GravuraSol size={140} color="#9A3412" opacity={0.10} />
-        </div>
         <button
           onClick={() => navigate("/app/meu-espaco")}
-          className="flex items-center gap-2 text-sm mb-4 focus:outline-none focus:ring-2 rounded"
-          style={{ color: "#78716C" }}
+          className="flex items-center gap-2 min-h-11 text-sm mb-2 focus:outline-none focus:ring-2 rounded"
+          style={{ color: "#5F5680" }}
         >
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
         <div className="flex items-center gap-3 mb-1">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F0FDF4" }}>
-            <GraduationCap className="w-5 h-5" style={{ color: "#15803D" }} />
+          <div className="w-10 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#F4F0FB" }}>
+            <GraduationCap className="w-5 h-5" style={{ color: "#46338F" }} />
           </div>
           <div>
-            <h1 className="text-xl font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>Trilha Recomeço</h1>
-            <p className="text-sm" style={{ color: "#78716C" }}>Cursos, mentorias e caminhos para autonomia</p>
+            <h1 className="text-xl font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>Trilha Recomeço</h1>
+            <p className="text-sm" style={{ color: "#5F5680" }}>Cursos, mentorias e caminhos para autonomia</p>
           </div>
         </div>
       </div>
 
       {/* Aviso */}
       <div className="mx-4 max-w-md self-center w-full mb-3 space-y-2">
-        <div className="rounded-xl px-4 py-2.5 text-sm border" style={{ background: "#F0FDF4", color: "#166534", borderColor: "#15803D22" }}>
+        <div className="rounded-xl px-4 py-2.5 text-sm border" style={{ background: "#F4F0FB", color: "#46338F", borderColor: "#46338F22" }}>
           Cursos gratuitos e com certificado da Escola Virtual do Governo (gov.br). Os links abrem em nova aba.
         </div>
+        <Link to="/cursos" className="flex items-center justify-center w-full h-11 rounded-xl text-sm font-semibold text-white" style={{ background: "#5E45B0" }}>
+          Ver todos os cursos e mentorias
+        </Link>
         <a
           href="https://www.escolavirtual.gov.br/catalogo"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 w-full h-10 rounded-xl text-sm font-semibold border transition-colors"
-          style={{ borderColor: "#15803D", color: "#15803D", background: "#fff" }}
+          className="flex items-center justify-center gap-2 w-full h-11 rounded-xl text-sm font-semibold border transition-colors"
+          style={{ borderColor: "#46338F", color: "#46338F", background: "#fff" }}
         >
-          Ver todo o catálogo de cursos <ExternalLink className="w-3.5 h-3.5" />
+          Catálogo da Escola Virtual <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
 
@@ -83,11 +81,11 @@ export default function TrilhaRecomeco() {
             <button
               key={cat.id}
               onClick={() => setCategoriaAtiva(cat.id)}
-              className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold border transition-all focus:outline-none focus:ring-2"
+              className="flex-shrink-0 flex items-center gap-1.5 px-3 min-h-11 rounded-full text-xs font-semibold border transition-all focus:outline-none focus:ring-2"
               style={{
-                background: categoriaAtiva === cat.id ? "#15803D" : "#fff",
-                color: categoriaAtiva === cat.id ? "#fff" : "#57534E",
-                borderColor: categoriaAtiva === cat.id ? "#15803D" : "#D6D3D1",
+                background: categoriaAtiva === cat.id ? "#46338F" : "#fff",
+                color: categoriaAtiva === cat.id ? "#fff" : "#4F4570",
+                borderColor: categoriaAtiva === cat.id ? "#46338F" : "#C9BDE8",
               }}
               aria-label={cat.label}
             >
@@ -100,7 +98,7 @@ export default function TrilhaRecomeco() {
 
       {/* Lista */}
       <div className="flex-1 px-4 pb-10 max-w-md mx-auto w-full space-y-3">
-        <p className="text-xs" style={{ color: "#A8A29E" }}>{cursosFiltrados.length} recursos disponíveis</p>
+        <p className="text-xs" style={{ color: "#6A618A" }}>{cursosFiltrados.length} recursos disponíveis</p>
         {cursosFiltrados.map((curso, i) => {
           const aberto = expandido === curso.id;
           return (
@@ -110,7 +108,7 @@ export default function TrilhaRecomeco() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
               className="rounded-xl border overflow-hidden bg-white"
-              style={{ borderColor: "#E7E5E4" }}
+              style={{ borderColor: "#D9CFF0" }}
             >
               <button
                 onClick={() => setExpandido(aberto ? null : curso.id)}
@@ -120,19 +118,19 @@ export default function TrilhaRecomeco() {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-semibold text-sm" style={{ color: "#292524" }}>{curso.titulo}</p>
+                    <p className="font-semibold text-sm" style={{ color: "#2E2352" }}>{curso.titulo}</p>
                     {curso.gratuito && (
-                      <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: "#F0FDF4", color: "#15803D" }}>Gratuito</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: "#F4F0FB", color: "#46338F" }}>Gratuito</span>
                     )}
                     {curso.certificado && (
-                      <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: "#F0FDFA", color: "#0F766E" }}>Certificado</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full font-semibold" style={{ background: "#F4F0FB", color: "#5E45B0" }}>Certificado</span>
                     )}
                   </div>
-                  <p className="text-xs mt-0.5" style={{ color: "#78716C" }}>{curso.instituicao} · {curso.formato}{curso.duracao ? ` · ${curso.duracao}` : ""}</p>
+                  <p className="text-xs mt-0.5" style={{ color: "#5F5680" }}>{curso.instituicao} · {curso.formato}{curso.duracao ? ` · ${curso.duracao}` : ""}</p>
                 </div>
                 <ChevronRight
                   className="w-4 h-4 flex-shrink-0 transition-transform"
-                  style={{ color: "#A8A29E", transform: aberto ? "rotate(90deg)" : "rotate(0deg)" }}
+                  style={{ color: "#6A618A", transform: aberto ? "rotate(90deg)" : "rotate(0deg)" }}
                 />
               </button>
 
@@ -144,13 +142,13 @@ export default function TrilhaRecomeco() {
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 pb-4 space-y-3 border-t" style={{ borderColor: "#F5F5F4" }}>
+                    <div className="px-4 pb-4 space-y-3 border-t" style={{ borderColor: "#F4F0FB" }}>
                       <div className="pt-3 space-y-1.5">
-                        <p className="text-xs" style={{ color: "#57534E" }}>
+                        <p className="text-xs" style={{ color: "#4F4570" }}>
                           <strong>Público:</strong> {curso.publico}
                         </p>
                         {curso.obs && (
-                          <p className="text-xs px-3 py-2 rounded-xl" style={{ background: "#FEF3C7", color: "#92400E" }}>
+                          <p className="text-xs px-3 py-2 rounded-xl" style={{ background: "#FCEAF2", color: "#8F2253" }}>
                             {curso.obs}
                           </p>
                         )}
@@ -159,13 +157,13 @@ export default function TrilhaRecomeco() {
                         href={curso.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 w-full h-10 rounded-xl text-sm font-semibold text-white transition-colors"
-                        style={{ background: "#15803D" }}
+                        className="flex items-center justify-center gap-2 w-full h-11 rounded-xl text-sm font-semibold text-white transition-colors"
+                        style={{ background: "#46338F" }}
                         aria-label={`Acessar ${curso.titulo} — abre em nova aba`}
                       >
                         Acessar curso <ExternalLink className="w-3.5 h-3.5" />
                       </a>
-                      <p className="text-xs text-center" style={{ color: "#A8A29E" }}>Este link abre em uma nova aba, em site externo.</p>
+                      <p className="text-xs text-center" style={{ color: "#6A618A" }}>Este link abre em uma nova aba, em site externo.</p>
                     </div>
                   </motion.div>
                 )}

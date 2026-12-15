@@ -7,7 +7,6 @@ import { ArrowLeft, Mic, Send, MapPin, Users } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import QuickExitButton from "@/components/QuickExitButton";
 import RiskBadge from "@/components/RiskBadge";
-import { GravuraMaos } from "@/components/art/Gravuras";
 
 const SKIP = "Prefiro não responder";
 
@@ -67,25 +66,22 @@ export default function Acolhimento() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAF9F7" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
 
       <div className="px-4 pt-14 pb-12 max-w-sm mx-auto w-full space-y-6">
         <button
           onClick={() => navigate("/app/menu")}
           className="flex items-center gap-2 text-sm focus:outline-none focus:ring-2 rounded"
-          style={{ color: "#78716C" }}
+          style={{ color: "#5F5680" }}
         >
           <ArrowLeft className="w-4 h-4" /> Voltar
         </button>
 
         {/* Cabeçalho com marca-d'água */}
         <div className="relative overflow-hidden">
-          <div className="absolute -top-2 -right-2 pointer-events-none" aria-hidden="true">
-            <GravuraMaos size={140} color="#9A3412" opacity={0.10} />
-          </div>
-          <h1 className="text-xl font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>Acolhimento Seguro</h1>
-          <p className="text-sm mt-1" style={{ color: "#57534E" }}>Responda no seu ritmo. Tudo é opcional.</p>
+          <h1 className="text-xl font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>Acolhimento Seguro</h1>
+          <p className="text-sm mt-1" style={{ color: "#4F4570" }}>Responda no seu ritmo. Tudo é opcional.</p>
         </div>
 
         {!risk ? (
@@ -97,8 +93,8 @@ export default function Acolhimento() {
               exit={{ opacity: 0, x: -20 }}
               className="space-y-4"
             >
-              <div className="rounded-xl border bg-white p-6" style={{ borderColor: "#E7E5E4" }}>
-                <p className="text-lg font-semibold mb-4" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>{questions[step].text}</p>
+              <div className="rounded-xl border bg-white p-6" style={{ borderColor: "#D9CFF0" }}>
+                <p className="text-lg font-semibold mb-4" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>{questions[step].text}</p>
                 <div className="space-y-2">
                   {questions[step].options.map((opt) => (
                     <button
@@ -106,8 +102,8 @@ export default function Acolhimento() {
                       onClick={() => handleAnswer(opt)}
                       className={`w-full text-left p-4 rounded-xl border-2 transition-all text-base font-medium focus:outline-none focus:ring-2 ${opt === SKIP ? "border-dashed" : "border"}`}
                       style={{
-                        borderColor: opt === SKIP ? "#D6D3D1" : "#E7E5E4",
-                        color: opt === SKIP ? "#78716C" : "#292524",
+                        borderColor: opt === SKIP ? "#C9BDE8" : "#D9CFF0",
+                        color: opt === SKIP ? "#5F5680" : "#2E2352",
                       }}
                     >
                       {opt}
@@ -117,7 +113,7 @@ export default function Acolhimento() {
               </div>
               <div className="flex justify-center gap-2">
                 {questions.map((_, i) => (
-                  <div key={i} className="w-2.5 h-2.5 rounded-full transition-colors" style={{ background: i <= step ? "#0F766E" : "#E7E5E4" }} />
+                  <div key={i} className="w-2.5 h-2.5 rounded-full transition-colors" style={{ background: i <= step ? "#5E45B0" : "#D9CFF0" }} />
                 ))}
               </div>
             </motion.div>
@@ -126,14 +122,14 @@ export default function Acolhimento() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
             <div className="rounded-xl border p-6"
               style={{
-                background: risk === "vermelho" ? "#fff5f5" : risk === "amarelo" ? "#FFFBEB" : "#F0FDF4",
-                borderColor: risk === "vermelho" ? "#B91C1C33" : risk === "amarelo" ? "#92400E33" : "#15803D33",
+                background: risk === "vermelho" ? "#fff5f5" : risk === "amarelo" ? "#FCEAF2" : "#F4F0FB",
+                borderColor: risk === "vermelho" ? "#B91C1C33" : risk === "amarelo" ? "#8F225333" : "#46338F33",
               }}
             >
               <div className="text-center space-y-3">
                 <RiskBadge level={risk} size="lg" />
-                <h2 className="text-lg font-semibold" style={{ color: "#292524", fontFamily: "var(--font-lora)" }}>{riskMessages[risk].title}</h2>
-                <p className="text-base leading-relaxed" style={{ color: "#57534E" }}>{riskMessages[risk].desc}</p>
+                <h2 className="text-lg font-semibold" style={{ color: "#2E2352", fontFamily: "var(--font-lora)" }}>{riskMessages[risk].title}</h2>
+                <p className="text-base leading-relaxed" style={{ color: "#4F4570" }}>{riskMessages[risk].desc}</p>
               </div>
             </div>
 
@@ -145,17 +141,17 @@ export default function Acolhimento() {
 
             <div className="space-y-2">
               {risk !== "verde" && (
-                <button onClick={() => navigate("/app/mapa")} className="w-full h-12 rounded-xl font-semibold text-white transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2" style={{ background: "#0F766E" }}>
+                <button onClick={() => navigate("/app/mapa")} className="w-full h-12 rounded-xl font-semibold text-white transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2" style={{ background: "#5E45B0" }}>
                   <MapPin className="w-4 h-4" /> Ver serviços próximos
                 </button>
               )}
-              <button onClick={() => navigate("/app/apoio")} className="w-full h-12 rounded-xl font-semibold border transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2" style={{ borderColor: "#0F766E33", color: "#0F766E", background: "#fff" }}>
+              <button onClick={() => navigate("/app/apoio")} className="w-full h-12 rounded-xl font-semibold border transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2" style={{ borderColor: "#5E45B033", color: "#5E45B0", background: "#fff" }}>
                 <Users className="w-4 h-4" /> Falar com profissional
               </button>
             </div>
 
-            <div className="rounded-xl border bg-white p-4" style={{ borderColor: "#E7E5E4" }}>
-              <button onClick={() => setShowReport(!showReport)} className="text-sm font-semibold w-full text-left focus:outline-none focus:ring-2 rounded" style={{ color: "#0F766E" }}>
+            <div className="rounded-xl border bg-white p-4" style={{ borderColor: "#D9CFF0" }}>
+              <button onClick={() => setShowReport(!showReport)} className="text-sm font-semibold w-full text-left focus:outline-none focus:ring-2 rounded" style={{ color: "#5E45B0" }}>
                 Registrar relato {showReport ? "▲" : "▼"}
               </button>
               {showReport && (
@@ -167,10 +163,10 @@ export default function Acolhimento() {
                     className="min-h-[100px] rounded-xl"
                   />
                   <div className="flex gap-2">
-                    <button className="flex items-center gap-1.5 h-10 px-4 rounded-xl border text-sm focus:outline-none focus:ring-2" style={{ borderColor: "#E7E5E4", color: "#57534E" }}>
+                    <button className="flex items-center gap-1.5 h-11 px-4 rounded-xl border text-sm focus:outline-none focus:ring-2" style={{ borderColor: "#D9CFF0", color: "#4F4570" }}>
                       <Mic className="w-4 h-4" /> Gravar voz
                     </button>
-                    <button className="flex items-center gap-1.5 h-10 px-4 rounded-xl text-sm text-white ml-auto focus:outline-none focus:ring-2" style={{ background: "#0F766E" }}>
+                    <button className="flex items-center gap-1.5 h-11 px-4 rounded-xl text-sm text-white ml-auto focus:outline-none focus:ring-2" style={{ background: "#5E45B0" }}>
                       <Send className="w-4 h-4" /> Enviar
                     </button>
                   </div>
@@ -178,7 +174,7 @@ export default function Acolhimento() {
               )}
             </div>
 
-            <button onClick={() => { setStep(0); setAnswers([]); setRisk(null); }} className="w-full text-sm py-3 rounded-xl border transition-colors focus:outline-none focus:ring-2" style={{ borderColor: "#E7E5E4", color: "#78716C" }}>
+            <button onClick={() => { setStep(0); setAnswers([]); setRisk(null); }} className="w-full text-sm py-3 rounded-xl border transition-colors focus:outline-none focus:ring-2" style={{ borderColor: "#D9CFF0", color: "#5F5680" }}>
               Refazer triagem
             </button>
           </motion.div>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, MessageCircle, Heart } from "lucide-react";
-import { T, TELEFONES } from "./tokens";
+import { T } from "./tokens";
 
 /* Peças reaproveitadas pelas páginas institucionais. */
 
@@ -41,39 +41,6 @@ export function Cartao({ children, className = "", ...rest }) {
     <div className={`rounded-2xl border ${className}`}
       style={{ background: T.cartao, borderColor: T.borda }} {...rest}>
       {children}
-    </div>
-  );
-}
-
-/* Bloco "Atendimento Estadual" — os 5 canais verificados, clicáveis. */
-export function AtendimentoEstadual({ compacto = false }) {
-  const cores = [
-    { fg: T.roxo, bg: T.roxoSuave },
-    { fg: T.roxo, bg: T.roxoSuave },
-    { fg: "#EF4444", bg: "#FEE2E2" },
-    { fg: T.ambar, bg: T.ambarSuave },
-    { fg: T.verde, bg: T.verdeSuave },
-  ];
-  return (
-    <div className={`grid grid-cols-2 md:grid-cols-5 gap-3 ${compacto ? "" : "mt-1"}`}>
-      {TELEFONES.map((t, i) => {
-        const c = cores[i] || cores[0];
-        return (
-          <a key={t.numero} href={`tel:${t.numero}`}
-            className="rounded-xl border p-4 text-center transition-colors hover:border-violet-300"
-            style={{ background: T.cartao, borderColor: T.borda }}
-            aria-label={`Ligar para ${t.nome} — ${t.sub}`}>
-            <span className="w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-2.5"
-              style={{ background: c.bg }}>
-              <Phone className="w-5 h-5" style={{ color: c.fg }} aria-hidden="true" />
-            </span>
-            <p className="font-bold text-sm" style={{ color: T.tinta }}>{t.nome}</p>
-            <p className="text-xs mt-0.5 leading-snug" style={{ color: T.apagado }}>{t.sub}</p>
-            <span className="inline-block text-[11px] px-2 py-1 rounded-md font-medium mt-2.5"
-              style={{ background: c.bg, color: c.fg }}>24h — Todos os dias</span>
-          </a>
-        );
-      })}
     </div>
   );
 }

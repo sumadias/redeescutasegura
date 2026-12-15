@@ -84,21 +84,21 @@ Todos os atendimentos são gratuitos, funcionam 24 horas e garantem sigilo. Voc�
 function Topico({ item }) {
   const [aberto, setAberto] = useState(false);
   return (
-    <div className="rounded-xl border overflow-hidden" style={{ background: "#fff", borderColor: "#e5e7eb" }}>
+    <div className="rounded-xl border overflow-hidden" style={{ background: "#fff", borderColor: "#D9CFF0" }}>
       <button
         onClick={() => setAberto(!aberto)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left focus:outline-none transition-colors hover:bg-gray-50"
+        className="w-full flex items-center justify-between px-5 py-4 text-left focus:outline-none transition-colors hover:bg-violet-50"
         aria-expanded={aberto}
         style={{ minHeight: 56 }}
       >
-        <span className="font-semibold text-base leading-snug pr-4" style={{ color: "#292524" }}>{item.titulo}</span>
+        <span className="font-semibold text-base leading-snug pr-4" style={{ color: "#2E2352" }}>{item.titulo}</span>
         {aberto
-          ? <ChevronUp className="w-5 h-5 flex-shrink-0" style={{ color: "#57534E" }} />
-          : <ChevronDown className="w-5 h-5 flex-shrink-0" style={{ color: "#57534E" }} />}
+          ? <ChevronUp className="w-5 h-5 flex-shrink-0" style={{ color: "#4F4570" }} />
+          : <ChevronDown className="w-5 h-5 flex-shrink-0" style={{ color: "#4F4570" }} />}
       </button>
       {aberto && (
         <div className="px-5 pb-5 border-t border-gray-100">
-          <p className="text-sm leading-relaxed whitespace-pre-line mt-4" style={{ color: "#57534E" }}>{item.conteudo}</p>
+          <p className="text-sm leading-relaxed whitespace-pre-line mt-4" style={{ color: "#4F4570" }}>{item.conteudo}</p>
         </div>
       )}
     </div>
@@ -109,24 +109,24 @@ export default function MeusDireitos() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#FAFAF9" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8FE" }}>
       <QuickExitButton />
       <main className="flex-1 px-4 pt-14 pb-10 max-w-md mx-auto w-full space-y-6">
         <div className="pt-4 flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2"
+            className="w-11 h-11 -ml-2 flex-shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-violet-50 transition-colors focus:outline-none focus:ring-2"
             aria-label="Voltar"
           >
-            <ArrowLeft className="w-5 h-5" style={{ color: "#57534E" }} />
+            <ArrowLeft className="w-5 h-5" style={{ color: "#4F4570" }} />
           </button>
           <div>
-            <h1 className="text-xl font-semibold" style={{ color: "#292524" }}>Meus direitos</h1>
-            <p className="text-sm" style={{ color: "#57534E" }}>Leis, proteção e como denunciar</p>
+            <h1 className="text-xl font-semibold" style={{ color: "#2E2352" }}>Meus direitos</h1>
+            <p className="text-sm" style={{ color: "#4F4570" }}>Leis, proteção e como denunciar</p>
           </div>
         </div>
 
-        <div className="space-y-4 text-sm leading-relaxed" style={{ color: "#57534E" }}>
+        <div className="space-y-4 text-sm leading-relaxed" style={{ color: "#4F4570" }}>
           <p>Você tem direitos garantidos por lei. Conhecê-los é uma forma de proteção.</p>
           <p>Aqui você encontra informações sobre as principais leis que protegem a mulher, como solicitar medidas protetivas, onde registrar uma ocorrência e como acessar assistência jurídica gratuita — tudo em linguagem simples.</p>
         </div>
@@ -137,14 +137,14 @@ export default function MeusDireitos() {
           ))}
         </div>
 
-        <div className="rounded-xl px-5 py-4 flex items-start gap-3" style={{ background: "#FEF3C7", border: "1px solid #B4530922" }}>
-          <Phone className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#92400E" }} />
-          <p className="text-sm leading-relaxed" style={{ color: "#92400E" }}>
+        <div className="rounded-xl px-5 py-4 flex items-start gap-3" style={{ background: "#FCEAF2", border: "1px solid #8F225322" }}>
+          <Phone className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#8F2253" }} />
+          <p className="text-sm leading-relaxed" style={{ color: "#8F2253" }}>
             Em perigo imediato? Ligue <strong>190</strong> ou <strong>180</strong> agora.
           </p>
         </div>
 
-        <p className="text-xs text-center px-2 leading-relaxed" style={{ color: "#A8A29E" }}>
+        <p className="text-xs text-center px-2 leading-relaxed" style={{ color: "#6A618A" }}>
           Estas informações são orientativas e não substituem atendimento jurídico profissional.
           Para orientação gratuita, procure a Defensoria Pública do seu estado.
         </p>
