@@ -5,7 +5,7 @@ export const APPS = [
   {
     id: "sos", nome: "SOS Agora", escolha: "Pedir socorro com um toque",
     resumo: "Um toque avisa as pessoas em quem você confia.",
-    tela: "/aplicativos/app-sos.jpg", icone: "/aplicativos/icone-sos.jpg",
+    tela: "/imagens-apps/app-sos.jpg", icone: "/imagens-apps/icone-sos.jpg",
     alt: "Tela inicial do SOS Agora, com o botão vermelho de socorro no centro",
     pontos: [
       ["Avisa até três pessoas", "Por SMS e ligação, com a sua localização."],
@@ -17,7 +17,7 @@ export const APPS = [
   {
     id: "rede", nome: "Rede Escuta Segura", escolha: "Encontrar ajuda e orientação",
     resumo: "Serviços da sua cidade, seus direitos e um espaço só seu.",
-    tela: "/aplicativos/app-rede.jpg", icone: "/aplicativos/icone-rede.jpg",
+    tela: "/imagens-apps/app-rede.jpg", icone: "/imagens-apps/icone-rede.jpg",
     alt: "Tela inicial do aplicativo Rede Escuta Segura, com botões para ligar 190 e 180",
     pontos: [
       ["Ajuda sem cadastro", "Telefones e serviços por cidade, sem usar a sua localização."],
@@ -30,7 +30,7 @@ export const APPS = [
   {
     id: "dias", nome: "Entre Dias", escolha: "Cuidar da minha saúde",
     resumo: "Um diário de saúde para chegar à consulta com tudo anotado.",
-    tela: "/aplicativos/app-dias.jpg", icone: "/aplicativos/icone-dias.jpg",
+    tela: "/imagens-apps/app-dias.jpg", icone: "/imagens-apps/icone-dias.jpg",
     alt: "Tela inicial do Entre Dias, com o botão Anotar meu dia e os remédios de hoje",
     pontos: [
       ["Anote em poucos toques", "Dor, ciclo, sono, humor e remédios."],
