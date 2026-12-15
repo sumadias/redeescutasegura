@@ -52,9 +52,12 @@ const DADOS = [
     icone: Server,
     titulo: "Onde os dados ficam",
     texto:
-      "Na plataforma Base44, que hospeda a sua conta e os seus registros. A conexão é " +
-      "sempre criptografada (HTTPS). No seu aparelho ficam apenas preferências de uso — " +
-      "tamanho de fonte, contraste e o endereço da saída rápida.",
+      "Num servidor próprio da Rede Escuta Segura, em hospedagem contratada pelo projeto. " +
+      "O diário, o plano de segurança, as cartas, os itens salvos, as conversas e os " +
+      "agendamentos ficam criptografados no banco de dados, e a conexão é sempre " +
+      "criptografada (HTTPS). No seu aparelho ficam apenas preferências de uso — tamanho " +
+      "de fonte, contraste e o endereço da saída rápida — e, enquanto você estiver " +
+      "conectada, um cookie de sessão que o próprio site não consegue ler.",
   },
   {
     icone: Trash2,

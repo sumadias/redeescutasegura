@@ -40,11 +40,6 @@ const CONHECIDOS = {
     rotulo: "Chave do atendimento",
     finalidade: "Mantém a conversa de um atendimento ligada a você, sem identificação.",
   },
-  base44_access_token: {
-    rotulo: "Sessão (login)",
-    finalidade: "Mantém você conectada à sua conta. Apagar aqui é o mesmo que sair.",
-    ehSessao: true,
-  },
   token: {
     rotulo: "Sessão (login)",
     finalidade: "Mantém você conectada à sua conta. Apagar aqui é o mesmo que sair.",

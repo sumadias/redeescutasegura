@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 
 const EMOCAO_VALOR = {
   otima: 5,
@@ -101,7 +101,7 @@ export default function GraficoHumor() {
     trinta.setDate(trinta.getDate() - 30);
     const cutoff = trinta.toISOString().split("T")[0];
 
-    base44.entities.DiarioEmocao.filter({}, "data", 60)
+    api.entities.DiarioEmocao.filter({}, "data", 60)
       .then(registros => {
         const recentes = registros
           .filter(r => r.data >= cutoff)

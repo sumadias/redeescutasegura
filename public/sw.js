@@ -1,5 +1,5 @@
 // Service worker: habilita a instalação como app (PWA/TWA) e guarda o "casco"
-// do site para funcionar offline. O conteúdo dinâmico (Base44) vem sempre da rede.
+// do site para funcionar offline. O conteúdo dinâmico (/api) vem sempre da rede.
 //
 // A VERSÃO é substituída a cada build pelo workflow de deploy. Isso é o que faz
 // o worker se atualizar: antes o nome do cache era fixo ("res-v1") e este arquivo
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  // Só interfere no próprio domínio. Base44 e terceiros passam direto.
+  // Só interfere no próprio domínio. /api e terceiros passam direto.
   if (url.origin !== self.location.origin) return;
 
   // O próprio worker e o manifest sempre da rede — senão voltamos ao problema

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Phone, Trash2, Save, Plus, X } from "lucide-react";
 import { motion } from "framer-motion";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { toast } from "@/components/ui/use-toast";
 import { getOrCreateAnonymousId } from "@/lib/anonymousId";
 import { GravuraAbrigo } from "@/components/art/Gravuras";
@@ -32,7 +32,7 @@ export default function PlanoSeguranca() {
   const [apagando, setApagando] = useState(false);
 
   useEffect(() => {
-    base44.entities.PlanoSeguranca.filter({}, "-created_date", 1).then(data => {
+    api.entities.PlanoSeguranca.filter({}, "-created_date", 1).then(data => {
       if (data.length > 0) {
         const p = data[0];
         setPlanoId(p.id);
@@ -88,9 +88,9 @@ export default function PlanoSeguranca() {
     };
     try {
       if (planoId) {
-        await base44.entities.PlanoSeguranca.update(planoId, payload);
+        await api.entities.PlanoSeguranca.update(planoId, payload);
       } else {
-        const novo = await base44.entities.PlanoSeguranca.create(payload);
+        const novo = await api.entities.PlanoSeguranca.create(payload);
         setPlanoId(novo.id);
       }
       setSalvo(true);
@@ -112,7 +112,7 @@ export default function PlanoSeguranca() {
     if (!planoId) return;
     setApagando(true);
     try {
-      await base44.entities.PlanoSeguranca.delete(planoId);
+      await api.entities.PlanoSeguranca.delete(planoId);
       setPlanoId(null);
       setContatos([{ ...CONTATO_VAZIO }]);
       setLugarSeguro("");

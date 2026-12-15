@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Bookmark, BookmarkX, GraduationCap, Palette } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { GravuraSol } from "@/components/art/Gravuras";
 
 const TIPO_ICON = {
@@ -26,14 +26,14 @@ export default function MeusSalvos() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.entities.ItemSalvo.filter({}, "-created_date")
+    api.entities.ItemSalvo.filter({}, "-created_date")
       .then(setSalvos)
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
   const remover = async (item) => {
-    await base44.entities.ItemSalvo.delete(item.id);
+    await api.entities.ItemSalvo.delete(item.id);
     setSalvos(prev => prev.filter(s => s.id !== item.id));
   };
 

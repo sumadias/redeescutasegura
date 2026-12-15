@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 
 /**
  * Hook para gerenciar a fila de espera:
@@ -14,8 +14,8 @@ export function useFila() {
 
   const fetchFila = async () => {
     const [aw, at] = await Promise.all([
-      base44.entities.ChatSessao.filter({ status: "aguardando" }, "created_date", 50),
-      base44.entities.ChatSessao.filter({ status: "ativa" }, "created_date", 50),
+      api.entities.ChatSessao.filter({ status: "aguardando" }, "created_date", 50),
+      api.entities.ChatSessao.filter({ status: "ativa" }, "created_date", 50),
     ]);
     setAguardando(aw);
     setAtivas(at);

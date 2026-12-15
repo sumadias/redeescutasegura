@@ -32,9 +32,6 @@ jobs:
 
       - name: Gerar build de produção
         run: npm run build
-        env:
-          VITE_BASE44_APP_ID: 6a0cbe38006b2f3439037e1d
-          VITE_BASE44_APP_BASE_URL: https://omniscient-escuta-segura-rede.base44.app
 
       - name: Versionar o service worker com o SHA do commit
         # sw.js nao tem hash no nome. Sem isso ele fica byte-identico entre

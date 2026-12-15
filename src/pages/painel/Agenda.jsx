@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -46,14 +46,14 @@ export default function Agenda() {
 
   async function loadConsultas() {
     setLoading(true);
-    const data = await base44.entities.Consulta.list("-data", 100);
+    const data = await api.entities.Consulta.list("-data", 100);
     setConsultas(data);
     setLoading(false);
   }
 
   async function updateStatus(id, status) {
     setUpdating(id);
-    await base44.entities.Consulta.update(id, { status });
+    await api.entities.Consulta.update(id, { status });
     setConsultas(c => c.map(x => x.id === id ? { ...x, status } : x));
     setUpdating(null);
   }
@@ -61,12 +61,12 @@ export default function Agenda() {
   async function enviarLembrete(consulta) {
     if (!consulta.email_contato) return;
     setUpdating(consulta.id);
-    await base44.integrations.Core.SendEmail({
+    await api.integrations.Core.SendEmail({
       to: consulta.email_contato,
       subject: "⏰ Lembrete de consulta — Rede Escuta Segura",
       body: `Olá!\n\nEste é um lembrete da sua consulta agendada para amanhã.\n\n📅 Data: ${consulta.data}\n⏰ Horário: ${consulta.horario}\n👩‍⚕️ Profissional: ${consulta.profissional_nome}\n💻 Modalidade: ${consulta.modalidade === "online" ? "Online" : "Presencial"}\n\nRede Escuta Segura — Campina Grande/PB`
     });
-    await base44.entities.Consulta.update(consulta.id, { lembrete_enviado: true });
+    await api.entities.Consulta.update(consulta.id, { lembrete_enviado: true });
     setConsultas(c => c.map(x => x.id === consulta.id ? { ...x, lembrete_enviado: true } : x));
     setUpdating(null);
   }

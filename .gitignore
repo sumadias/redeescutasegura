@@ -56,3 +56,7 @@ local.properties
 store_icon.png
 .gradle/
 build/
+
+# back-end local (dev): configuração e banco de teste
+scripts/api-dev/config.php
+scripts/api-dev/dados/

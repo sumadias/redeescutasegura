@@ -5,13 +5,14 @@ import {
   Info, Heart, MessageCircle, ChevronDown, Lock, Scale, GraduationCap,
   Building2, Stethoscope, HandHeart, Navigation,
 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import {
   SERVICOS_ESTADUAIS, MUNICIPIOS,
   ORIENTACAO_ZONA_RURAL, DATA_VERIFICACAO,
 } from "@/data/redePB";
 import { SERVICOS_LOCAIS } from "@/data/redeSaudePB";
 import { SERVICOS_ESPECIALIZADOS } from "@/data/redeEspecializadaPB";
+import { SERVICOS_SUAS } from "@/data/redeSuasPB";
 
 /* Tipos que são SEMPRE sigilosos, independentemente do que estiver cadastrado.
    Abrigo de mulheres em situação de violência nunca pode ter endereço público. */
@@ -25,6 +26,7 @@ const TIPO_ROTULO = {
   casa_acolhimento: "Abrigo",
   cram: "CRAM",
   creas: "CREAS",
+  cras: "CRAS",
   upa: "UPA / Saúde",
   hospital: "Hospital",
   defensoria: "Defensoria",
@@ -49,6 +51,7 @@ const ORDEM_CATEGORIA = [
   "Ministério Público",
   "CREAS",
   "Patrulha Maria da Penha",
+  "CRAS",
   "Perícia / Sala Lilás",
   "Órgão gestor",
   "ONG / Coletivo",
@@ -124,6 +127,7 @@ const CAT_UI = {
   "Abrigo":                { fg: "#DB2777", bg: C.pinkSoft,   icon: Lock,        rot: "Abrigo" },
   "CRAM":                  { fg: "#DB2777", bg: C.pinkSoft,   icon: HandHeart,   rot: "CRAM" },
   "CREAS":                 { fg: C.teal,    bg: C.tealSoft,   icon: HandHeart,   rot: "CREAS" },
+  "CRAS":                  { fg: C.teal,    bg: C.tealSoft,   icon: Users,       rot: "CRAS (assistência social)" },
   "UPA / Saúde":           { fg: C.red,     bg: C.redSoft,    icon: Plus,        rot: "UPA / Saúde" },
   "Hospital":              { fg: C.red,     bg: C.redSoft,    icon: Stethoscope, rot: "Hospital" },
   "CAPS":                  { fg: C.teal,    bg: C.tealSoft,   icon: HandHeart,   rot: "CAPS (saúde mental)" },
@@ -258,7 +262,7 @@ export default function RedeMunicipios() {
      FORÇADO para abrigos — nunca exibimos endereço/coordenada de abrigo. */
   useEffect(() => {
     let vivo = true;
-    base44.entities.Servico.filter({ active: true })
+    api.entities.Servico.filter({ active: true })
       .then((rows) => {
         if (!vivo) return;
         const norm = (rows || []).map((r) => {
@@ -296,8 +300,10 @@ export default function RedeMunicipios() {
        que a pessoa em situação de violência precisa encontrar antes de tudo */
     const especializados = SERVICOS_ESPECIALIZADOS[ibge] || [];
     const daPlanilha = SERVICOS_LOCAIS[ibge] || [];
+    /* CRAS e CREAS do Censo SUAS 2024 (MDS) */
+    const doSuas = SERVICOS_SUAS[ibge] || [];
     const doCadastro = cadastrados.filter((s) => s.cidadeIbge === ibge);
-    return ordenarPorRelevancia([...especializados, ...daPlanilha, ...doCadastro]);
+    return ordenarPorRelevancia([...especializados, ...daPlanilha, ...doSuas, ...doCadastro]);
   }, [municipio, ibge, cadastrados]);
 
   /* A cidade tem algum serviço ESPECIALIZADO em violência contra a mulher?
@@ -566,7 +572,8 @@ export default function RedeMunicipios() {
         </section>
 
         <p className="text-xs text-center pb-2" style={{ color: "#9CA3AF" }}>
-          Informações verificadas em fontes oficiais: Ministério da Saúde (CNES), IBGE e
+          Informações verificadas em fontes oficiais: Ministério da Saúde (CNES), Ministério do
+          Desenvolvimento e Assistência Social (Censo SUAS 2024 — CRAS e CREAS), IBGE e
           Senado Federal — Observatório da Mulher contra a Violência.
           Última atualização: {DATA_VERIFICACAO}.
         </p>

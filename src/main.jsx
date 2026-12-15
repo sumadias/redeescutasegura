@@ -2,6 +2,11 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
+import { apagarRestosDaVersaoAnterior } from '@/lib/sairDaConta'
+
+/* antes de qualquer tela ler o localStorage: tira do aparelho o que a versão
+   anterior do site deixou (token e configurações antigas) */
+apagarRestosDaVersaoAnterior()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <App />

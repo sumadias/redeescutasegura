@@ -6,7 +6,7 @@ import {
   Stethoscope, ShieldCheck, UserPlus, LayoutDashboard, FileText
 } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { GravuraBroto, DivisorCostura } from "@/components/art/Gravuras";
 import AppFooter from "@/components/AppFooter";
 
@@ -74,7 +74,7 @@ export default function AppMenu() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    base44.auth.isAuthenticated().then(setIsLoggedIn).catch(() => setIsLoggedIn(false));
+    api.auth.isAuthenticated().then(setIsLoggedIn).catch(() => setIsLoggedIn(false));
   }, []);
 
   return (

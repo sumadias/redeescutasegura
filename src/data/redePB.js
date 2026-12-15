@@ -2,7 +2,7 @@
 // Base verificada — contém APENAS serviços confirmados. Os contatos municipais
 // (CRAS, CREAS, DEAM, abrigos...) ainda estão em auditoria e NÃO devem ser
 // preenchidos sem confirmação em portal oficial.
-export const DATA_VERIFICACAO = "20/07/2026";
+export const DATA_VERIFICACAO = "15/12/2026";
 
 // Serviços com cobertura estadual/nacional — atendem TODOS os municípios da PB.
 export const SERVICOS_ESTADUAIS = [

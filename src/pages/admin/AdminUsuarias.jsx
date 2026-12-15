@@ -6,6 +6,7 @@ import { Shield, FlaskConical } from "lucide-react";
 import RiskBadge from "@/components/RiskBadge";
 import { mockUsuarias } from "@/lib/mockData";
 import { useState } from "react";
+import EquipePainel from "@/components/admin/EquipePainel";
 
 const statusLabels = {
   triagem: { label: "Em Triagem", class: "bg-amber-100 text-amber-800" },
@@ -42,6 +43,8 @@ export default function AdminUsuarias() {
           </SelectContent>
         </Select>
       </div>
+
+      <EquipePainel />
 
       <Card className="p-4 bg-accent/50 flex items-center gap-3">
         <Shield className="w-5 h-5 text-primary shrink-0" />

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, User, CheckCircle, RefreshCw, Mail, ChevronRight } from "lucide-react";
@@ -62,7 +62,7 @@ export default function Agendamento() {
 
   useEffect(() => {
     if (step === 2 && form.tipo) {
-      base44.entities.Profissional.filter({ available: true }).then(setProfissionais);
+      api.entities.Profissional.filter({ available: true }).then(setProfissionais);
     }
   }, [step, form.tipo]);
 
@@ -75,7 +75,7 @@ export default function Agendamento() {
   async function confirmar() {
     setLoading(true);
     const anonId = "ESC-" + Math.floor(Math.random() * 9000 + 1000);
-    const record = await base44.entities.Consulta.create({
+    const record = await api.entities.Consulta.create({
       anonymous_id: anonId,
       profissional_id: form.profissional.id,
       profissional_nome: form.profissional.name,
@@ -90,7 +90,7 @@ export default function Agendamento() {
       email_contato: form.email_contato || undefined,
     });
     if (form.email_contato) {
-      await base44.integrations.Core.SendEmail({
+      await api.integrations.Core.SendEmail({
         to: form.email_contato,
         subject: "✅ Consulta agendada — Rede Escuta Segura",
         body: `Olá!\n\nSua consulta foi agendada com sucesso.\n\n📅 Data: ${form.data.toLocaleDateString("pt-BR")}\n⏰ Horário: ${form.horario}\n👩‍⚕️ Profissional: ${form.profissional.name} (${form.profissional.specialty})\n💻 Modalidade: ${form.modalidade === "online" ? "Online" : "Presencial"}\n${form.recorrente ? `🔁 Recorrência: ${FREQS.find(f => f.value === form.frequencia)?.label}\n` : ""}\nLembrete: enviaremos um aviso 24h antes.\n\nRede Escuta Segura — Campina Grande/PB`

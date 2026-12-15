@@ -1,7 +1,7 @@
 /**
  * ATENÇÃO: Dados mockados para desenvolvimento/prototipagem.
  * NUNCA usar em produção ou staging com dados reais.
- * IDs fixos (u1, p1, etc.) devem ser substituídos por dados reais das entidades Base44.
+ * IDs fixos (u1, p1, etc.) devem ser substituídos por dados reais da API própria.
  */
 // eslint-disable-next-line no-console
 if (typeof window !== "undefined" && import.meta.env.PROD) {
@@ -16,10 +16,10 @@ export const mockUsuarias = [
   { id: "u3", anonymous_id: "DEMO-0003", risk_level: "verde", status: "autonoma", journey_stage: 5, courses_completed: 3 },
 ];
 
-/** @deprecated — dados agora na entidade Servico (importados em 2026-07-02). Use base44.entities.Servico.list() */
+/** @deprecated — dados agora na entidade Servico (importados em 2026-07-02). Use api.entities.Servico.list() */
 export const mockServicos = [];
 
-/** @deprecated — dados agora na entidade Profissional (importados em 2026-07-02). Use base44.entities.Profissional.list() */
+/** @deprecated — dados agora na entidade Profissional (importados em 2026-07-02). Use api.entities.Profissional.list() */
 export const mockProfissionais = [];
 
 export const mockCursos = [

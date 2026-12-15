@@ -2,9 +2,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
 
-/* Config de teste separada da vite.config.js de propósito: aquela carrega o
- * plugin do Base44 (editor, telemetria, HMR), que não tem função nenhuma num
- * teste e só acrescentaria peças que podem falhar por conta própria. */
+/* Config de teste separada da vite.config.js: aquela traz o proxy de /api
+ * para o back-end local, que não tem função num teste de componente. */
 export default defineConfig({
   plugins: [react()],
   resolve: {

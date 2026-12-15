@@ -49,7 +49,7 @@ encaminhamentos, serviços, relatórios e mapa de calor das ocorrências.
 ## Dados da rede de proteção
 
 O mapa da rede usa **fontes oficiais** — cadastro do CNES cruzado com os equipamentos
-especializados de atendimento à mulher. Levantamentos publicados de forma agregada estavam
+especializados de atendimento à mulher e com os CRAS e CREAS do Censo SUAS (MDS). Levantamentos publicados de forma agregada estavam
 desatualizados e incompletos para a Paraíba, e por isso não são usados como fonte primária.
 
 ## Stack
@@ -59,7 +59,7 @@ desatualizados e incompletos para a Paraíba, e por isso não são usados como f
 | UI | React 18 + Vite |
 | Estilo | Tailwind CSS + shadcn/ui (Radix) |
 | App | PWA instalável, com service worker versionado |
-| Backend | Base44 SDK (`@base44/sdk`) |
+| Backend | API própria em PHP 8.1+ (`public/api/`) com MySQL — sessão em cookie HttpOnly, dados pessoais cifrados (AES-256-GCM) |
 | CI/CD | GitHub Actions → branch `deploy` → cron pull no cPanel |
 
 ## Arquitetura de publicação
@@ -74,18 +74,18 @@ push na main  →  GitHub Actions (npm ci + vite build)
 
 ## Rodando localmente
 
-Pré-requisitos: Node.js 22+.
+Pré-requisitos: Node.js 22+ e PHP 8.1+ (com pdo_sqlite, openssl e mbstring).
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha as variáveis abaixo
-npm run dev
+cp scripts/api-dev/config.exemplo.php scripts/api-dev/config.php   # use 'modo' => 'dev' e SQLite
+npm run api       # back-end local em 127.0.0.1:8787
+npm run dev       # site em localhost:5173, com /api apontando para o back-end local
+npm run test:api  # verificações de ponta a ponta da API
 ```
 
-| Variável | Descrição |
-| --- | --- |
-| `VITE_BASE44_APP_ID` | ID da aplicação no Base44 |
-| `VITE_BASE44_APP_BASE_URL` | URL do backend Base44 |
+Publicação do back-end (banco, configuração fora da pasta pública, chave de criptografia):
+veja [BACKEND-PROPRIO.md](BACKEND-PROPRIO.md).
 
 ```bash
 npm run build     # build de produção em dist/

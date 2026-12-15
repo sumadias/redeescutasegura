@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { Shield, Lock } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 
 /**
  * Guard de rota por role — bloqueia renderização de qualquer filho
@@ -17,7 +17,7 @@ export default function RoleGuardRoute({ allowedRoles = [] }) {
 
   useEffect(() => {
     let cancelled = false;
-    base44.auth.me()
+    api.auth.me()
       .then((user) => {
         if (cancelled) return;
         if (!user) { setStatus("unauthenticated"); return; }

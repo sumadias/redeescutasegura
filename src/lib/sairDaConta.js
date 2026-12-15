@@ -1,29 +1,48 @@
 /* Encerra a sessão e devolve a pessoa a uma página nossa.
  *
- * POR QUE NÃO USAMOS base44.auth.logout(url):
- * o SDK navega para <app>.base44.app/api/apps/auth/logout?from_url=... e o
- * Base44 só redireciona de volta para domínios que ele mesmo hospeda. Quem
- * clicava em "Sair" no nosso domínio terminava em
- * omniscient-escuta-segura-rede.base44.app — outro site, com outra versão do
- * app. É o mesmo limite que já nos obrigou a remover o login com Google.
+ * Desde dez/2026 a sessão é um cookie HttpOnly da nossa API (/api). O
+ * JavaScript não consegue apagá-lo — quem invalida é o servidor, em
+ * POST /api/auth/sair. Usamos keepalive para a chamada terminar mesmo com a
+ * página sendo trocada logo em seguida (saída rápida).
  *
- * Podemos encerrar por conta própria porque o SDK autentica apenas com o
- * Bearer token guardado no localStorage (verificado em client.js: nenhuma
- * chamada usa cookie/withCredentials). Sem o token, não há sessão aqui.
- * O cookie que fica no domínio da Base44 só vale para a versão hospedada lá.
+ * Também apagamos chaves de sessão da versão anterior do site que possam ter
+ * ficado no localStorage do aparelho.
  *
  * Usamos replace() para o "voltar" do navegador não devolver a tela logada.
  */
-const CHAVES_DE_SESSAO = ["base44_access_token", "token"];
+/* chaves de sessão e de configuração deixadas pela versão anterior do site:
+   apagadas pelo formato, sem depender do nome do fornecedor antigo */
+const EH_CHAVE_ANTIGA = (k) => k === "token" || /_(access_token|app_id|app_base_url|from_url|functions_version|analytics_session_id)$/.test(k);
 
-/* Apaga a credencial sem sair da página. Para quem precisa encerrar a sessão
-   e continuar onde está (ex.: sessão expirada, com aviso na tela). */
-export function limparSessao() {
+function avisarServidor() {
   try {
-    CHAVES_DE_SESSAO.forEach((k) => window.localStorage.removeItem(k));
+    fetch("/api/auth/sair", {
+      method: "POST",
+      credentials: "same-origin",
+      keepalive: true,
+      headers: { "X-Requested-With": "RES", "Content-Type": "application/json" },
+      body: "{}",
+    }).catch(() => {});
+  } catch {
+    /* sem rede: a sessão expira sozinha no servidor */
+  }
+}
+
+/* Apaga do aparelho o que a versão anterior do site deixou no localStorage
+   (token e configurações antigas). Não encerra a sessão atual. Roda sozinho
+   ao abrir o site, para limpar também o celular de quem nunca clicou em Sair. */
+export function apagarRestosDaVersaoAnterior() {
+  try {
+    Object.keys(window.localStorage).filter(EH_CHAVE_ANTIGA).forEach((k) => window.localStorage.removeItem(k));
   } catch {
     /* navegador com storage bloqueado */
   }
+}
+
+/* Encerra a sessão sem sair da página (ex.: sessão expirada, com aviso). */
+export function limparSessao() {
+  avisarServidor();
+  apagarRestosDaVersaoAnterior();
   try {
     window.sessionStorage.clear();
   } catch {}
@@ -31,7 +50,5 @@ export function limparSessao() {
 
 export function sairDaConta(destino = "/app/meu-espaco") {
   limparSessao();
-  /* recarga completa de propósito: zera o estado do SDK em memória, que
-     mantém o header Authorization já configurado */
   window.location.replace(destino);
 }

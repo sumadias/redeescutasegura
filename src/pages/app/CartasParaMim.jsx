@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Lock, Send, Trash2, ChevronDown, ChevronUp, PenLine } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 /* toast era chamado em enviarCarta() sem nunca ter sido importado: ao guardar
    uma carta a tela lancava ReferenceError, o botao ficava travado em
    "guardando" e o proprio catch quebrava de novo ao tentar avisar do erro. */
@@ -51,7 +51,7 @@ export default function CartasParaMim() {
   async function carregar() {
     setCarregando(true);
     try {
-      const data = await base44.entities.CartaPessoal.filter({}, "-criada_em", 50);
+      const data = await api.entities.CartaPessoal.filter({}, "-criada_em", 50);
       setCartas(data);
     } catch (e) {
       /* SEG-11: era catch vazio. A lista abria vazia e parecia que as cartas
@@ -78,7 +78,7 @@ export default function CartasParaMim() {
     if (!conteudo.trim()) return;
     setSalvando(true);
     try {
-      await base44.entities.CartaPessoal.create({
+      await api.entities.CartaPessoal.create({
         anonymous_id: ANONYMOUS_ID,
         titulo: titulo.trim() || "Carta para mim",
         conteudo: conteudo.trim(),
@@ -106,7 +106,7 @@ export default function CartasParaMim() {
     /* Sem try/catch a falha do apagar virava rejeicao nao tratada: nada mudava
        na tela e a pessoa nao sabia se a carta tinha sido apagada. */
     try {
-      await base44.entities.CartaPessoal.delete(id);
+      await api.entities.CartaPessoal.delete(id);
       await carregar();
       toast({ title: "Carta apagada" });
     } catch (e) {

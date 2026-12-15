@@ -33,7 +33,7 @@ const COMPROMISSOS = [
   {
     icone: Database, titulo: "Só publicamos o que foi verificado",
     texto:
-      "Os contatos vêm do CNES/Ministério da Saúde, do IBGE e do Observatório da Mulher contra a Violência do Senado. Onde as fontes divergem, publicamos o telefone e avisamos para confirmar.",
+      "Os contatos vêm do CNES/Ministério da Saúde, do Censo SUAS do Ministério do Desenvolvimento e Assistência Social (CRAS e CREAS), do IBGE e do Observatório da Mulher contra a Violência do Senado. Onde as fontes divergem, publicamos o telefone e avisamos para confirmar.",
   },
   {
     icone: Target, titulo: "Sem cadastro para pedir ajuda",

@@ -1,4 +1,4 @@
-/* Rede especializada de atendimento à mulher — Paraíba.
+/* Rede especializada de atendimento à mulher — Paraíba (DEAM e Defensoria).
  *
  * FONTE: Senado Federal — Observatório da Mulher contra a Violência (OMV),
  * documento oficial "Rede de atendimento à mulher — Paraíba" (rede-pb.pdf).
@@ -7,7 +7,7 @@
  * REGRAS APLICADAS NESTE ARQUIVO:
  *
  * 1. Não duplicamos o que já está no cadastro verificado pela equipe
- *    (DEAM e CREAS de Campina Grande) — esses vêm do Base44.
+ *    (DEAM e CREAS de Campina Grande) — esses vêm da entidade Servico da API própria.
  *
  * 2. Quando o endereço da fonte oficial DIVERGE de outra fonte, publicamos
  *    apenas o telefone e sinalizamos para a pessoa confirmar por ligação.
@@ -19,6 +19,10 @@
  *    errada a quem procura ajuda.
  *
  * 4. Casa abrigo NUNCA entra aqui com endereço. Ver TIPOS_SIGILOSOS.
+ *
+ * 5. CREAS SAÍRAM daqui em dez/2026: os endereços e telefones do Senado estavam
+ *    desatualizados (João Pessoa, Patos e Santa Rita). Agora vêm do Censo SUAS 2024
+ *    do MDS, em redeSuasPB.js, junto com os CRAS de todo o estado.
  */
 
 export const FONTE_ESPECIALIZADA =
@@ -65,12 +69,6 @@ export const SERVICOS_ESPECIALIZADOS = {
       CONFIRMAR),
     s("esp-dpe-jp", "Defensoria", "Defensoria Pública do Estado da Paraíba",
       "(83) 3221-6327", null, "Rua Deputado Barreto Sobrinho, 168 — Tambiá"),
-    s("esp-creas-jp1", "CREAS", "CREAS João Pessoa — PAEFI I",
-      "(83) 3214-7058", null, "Rua 13 de Maio — Centro"),
-    s("esp-creas-jp2", "CREAS", "CREAS João Pessoa — PAEFI II",
-      "(83) 3243-4005", null, "Rua Dep. José Resende da Costa Filho, 189 — Bairro dos Estados"),
-    s("esp-creas-jp3", "CREAS", "CREAS João Pessoa — PAEFI III",
-      "(83) 3214-1985", null, "Rua Renato Gomes de Oliveira, s/n"),
   ],
 
   /* Patos */
@@ -79,8 +77,6 @@ export const SERVICOS_ESPECIALIZADOS = {
       "(83) 3423-2237", null, "Rua Elias Asfora, 803 — Jardim Guanabara"),
     s("esp-def-patos", "Defensoria", "Defensoria Pública — Fórum Miguel Sátyro",
       "(83) 3421-5205", null, "Av. Pedro Firmino, s/n — Centro"),
-    s("esp-creas-patos", "CREAS", "CREAS Patos",
-      "(83) 3421-1471", null, "Rua Bousset Wanderley, 519 — Centro"),
   ],
 
   /* Campina Grande fica de fora: DEAM, CREAS I/II e Defensoria (NUDEM/NUDAR)
@@ -91,8 +87,6 @@ export const SERVICOS_ESPECIALIZADOS = {
   2513703: [
     s("esp-def-santarita", "Defensoria", "Defensoria Pública — Fórum Juiz João Navarro Filho",
       "(83) 3229-3391", null, "Rua Antenor Navarro, s/n — Centro"),
-    s("esp-creas-santarita", "CREAS", "CREAS Santa Rita",
-      "(83) 3032-0110", null, "Rua Horácio de Mendonça Furtado, 47 — Centro"),
   ],
 
   /* Bayeux */

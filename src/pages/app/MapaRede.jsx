@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { motion } from "framer-motion";
 import QuickExitButton from "@/components/QuickExitButton";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
@@ -82,7 +82,7 @@ export default function MapaRede() {
   const [filter, setFilter] = useState(initialFilter);
 
   useEffect(() => {
-    base44.entities.Servico.filter({ active: true })
+    api.entities.Servico.filter({ active: true })
       .then(setServicos)
       .finally(() => setLoading(false));
   }, []);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { Shield, Lock } from "lucide-react";
 
 /**
@@ -16,7 +16,7 @@ export default function PanelGuard({ children, requiredRole = "profissional" }) 
 
   useEffect(() => {
     let cancelled = false;
-    base44.auth.me()
+    api.auth.me()
       .then((user) => {
         if (cancelled) return;
         if (!user) { setStatus("unauthenticated"); return; }

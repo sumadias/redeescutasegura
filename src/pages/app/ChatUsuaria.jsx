@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import QuickExitButton from "@/components/QuickExitButton";
 import BolhaMensagem from "@/components/chat/BolhaMensagem";
 import InputMensagem from "@/components/chat/InputMensagem";
@@ -73,10 +73,10 @@ export default function ChatUsuaria() {
     setErroCampos("");
 
     // Conta quantos estão aguardando para posição na fila
-    const fila = await base44.entities.ChatSessao.filter({ status: "aguardando" });
+    const fila = await api.entities.ChatSessao.filter({ status: "aguardando" });
     const posicao = fila.length + 1;
 
-    const nova = await base44.entities.ChatSessao.create({
+    const nova = await api.entities.ChatSessao.create({
       anonymous_id: anonymousId,
       status: "aguardando",
       tipo_atendimento: tipo,
@@ -86,7 +86,7 @@ export default function ChatUsuaria() {
     });
 
     // Mensagem de sistema
-    await base44.entities.ChatMensagem.create({
+    await api.entities.ChatMensagem.create({
       sessao_id: nova.id,
       remetente: "sistema",
       conteudo: `Sessão iniciada. Você está na posição ${posicao} da fila. Um(a) ${tipoLabels[tipo]} responderá em breve.`,
@@ -103,7 +103,7 @@ export default function ChatUsuaria() {
   };
 
   const handleVerHistorico = async () => {
-    const anteriores = await base44.entities.ChatSessao.filter(
+    const anteriores = await api.entities.ChatSessao.filter(
       { anonymous_id: anonymousId, status: "encerrada" },
       "-created_date",
       10
@@ -113,7 +113,7 @@ export default function ChatUsuaria() {
   };
 
   const handleAbrirSessao = async (s) => {
-    const msgs = await base44.entities.ChatMensagem.filter({ sessao_id: s.id }, "created_date", 200);
+    const msgs = await api.entities.ChatMensagem.filter({ sessao_id: s.id }, "created_date", 200);
     setSessaoSelecionada(s);
     setMsgsSessaoAnt(msgs);
     setModalHistorico(true);

@@ -6,7 +6,7 @@ import {
   ChevronRight, LogOut, GraduationCap, Wind,
   TrendingUp, Bookmark, Scale, Lock
 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { sairDaConta } from "@/lib/sairDaConta";
 import { GravuraBroto, DivisorCostura } from "@/components/art/Gravuras";
 
@@ -40,12 +40,11 @@ export default function MeuEspaco() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => {});
+    api.auth.me().then(setUser).catch(() => {});
   }, []);
 
   /* Sair volta para a porta do Meu Espaço, que sem sessão mostra "Este espaço
-     é privado", com entrar e criar conta. Ver src/lib/sairDaConta.js: o logout
-     do SDK levava para o domínio da Base44, fora do nosso site. */
+     é privado", com entrar e criar conta. Ver src/lib/sairDaConta.js: o logout */
   const handleLogout = () => sairDaConta("/app/meu-espaco");
 
   return (

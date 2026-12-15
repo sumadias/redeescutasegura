@@ -12,6 +12,7 @@
 import { MUNICIPIOS, SERVICOS_ESTADUAIS } from "@/data/redePB";
 import { SERVICOS_LOCAIS } from "@/data/redeSaudePB";
 import { SERVICOS_ESPECIALIZADOS } from "@/data/redeEspecializadaPB";
+import { SERVICOS_SUAS } from "@/data/redeSuasPB";
 
 export const TEXTO_SIGILO =
   "O endereço é sigiloso, por segurança. O acesso acontece por encaminhamento do CRAM, da DEAM ou da Justiça — ligue no número acima que elas fazem o encaminhamento.";
@@ -58,7 +59,7 @@ const CATS = {
   abrigo: ["Abrigo"],
   cram: ["CRAM"],
   juridico: ["Defensoria"],
-  creas: ["CREAS"],
+  creas: ["CREAS", "CRAS"],
   mp: ["Ministério Público"],
   saude: ["UPA / Saúde", "Hospital", "CAPS", "Saúde"],
 };
@@ -71,11 +72,12 @@ export function detectarIntencao(texto) {
 
 /* ---------- montagem da resposta ---------- */
 
-/* cadastrados = registros vindos do Base44 já normalizados pelo componente */
+/* cadastrados = registros da entidade Servico (API própria), já normalizados pelo componente */
 export function servicosDaCidade(ibge, cadastrados = []) {
   return [
     ...(SERVICOS_ESPECIALIZADOS[ibge] || []),
     ...(SERVICOS_LOCAIS[ibge] || []),
+    ...(SERVICOS_SUAS[ibge] || []),
     ...cadastrados.filter((s) => s.cidadeIbge === ibge),
   ];
 }
@@ -144,7 +146,10 @@ export function responder(pergunta, contexto = {}) {
   /* 4. busca por categoria */
   const cats = CATS[intencao];
   if (cats) {
-    const achados = todos.filter((s) => cats.includes(s.categoria));
+    const achados = todos
+      .filter((s) => cats.includes(s.categoria))
+      /* na ordem da lista de categorias: CREAS (especializado) antes do CRAS */
+      .sort((x, y) => cats.indexOf(x.categoria) - cats.indexOf(y.categoria));
 
     if (achados.length) {
       const rotulo = {
@@ -165,7 +170,7 @@ export function responder(pergunta, contexto = {}) {
           : "";
 
       return {
-        texto: `Em **${cidade.nome}** encontrei ${achados.length === 1 ? "este" : `estes ${achados.length}`} ${rotulo}:${extra}`,
+        texto: `Em **${cidade.nome}** encontrei ${achados.length === 1 ? "esta opção" : `${achados.length} opções`} de ${rotulo}:${extra}`,
         cartoes: achados.slice(0, 6),
         cidade,
         sugestoes: sugestoesPara(cidade, todos, intencao),

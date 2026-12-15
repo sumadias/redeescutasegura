@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lock, Building2, X, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { motion, AnimatePresence } from "framer-motion";
 
 const AREAS = {
@@ -34,7 +34,7 @@ export default function AcessoInstitucional() {
 
   async function handlePortalClick(path) {
     try {
-      const user = await base44.auth.me();
+      const user = await api.auth.me();
       if (user) {
         const role = user.role || "user";
         const canAccess =

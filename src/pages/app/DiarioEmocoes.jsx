@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import QuickExitButton from "@/components/QuickExitButton";
 import CanvasDesenho from "@/components/diario/CanvasDesenho";
 import GravadorAudio from "@/components/diario/GravadorAudio";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { getOrCreateAnonymousId } from "@/lib/anonymousId";
 import { toast } from "@/components/ui/use-toast";
 
@@ -68,7 +68,7 @@ export default function DiarioEmocoes() {
   async function carregarHistorico() {
     setCarregando(true);
     try {
-      const data = await base44.entities.DiarioEmocao.filter({}, "-data", 30);
+      const data = await api.entities.DiarioEmocao.filter({}, "-data", 30);
       setHistorico(data);
       const hoje = data.find(r => r.data === today);
       if (hoje) {
@@ -105,9 +105,9 @@ export default function DiarioEmocoes() {
     };
     try {
       if (registroHojeId) {
-        await base44.entities.DiarioEmocao.update(registroHojeId, payload);
+        await api.entities.DiarioEmocao.update(registroHojeId, payload);
       } else {
-        const novo = await base44.entities.DiarioEmocao.create(payload);
+        const novo = await api.entities.DiarioEmocao.create(payload);
         setRegistroHojeId(novo.id);
       }
       await carregarHistorico();
@@ -130,7 +130,7 @@ export default function DiarioEmocoes() {
     /* Sem try/catch a falha do apagar virava rejeicao nao tratada e a tela
        ficava igual, sem dizer se o registro saiu ou nao. */
     try {
-      await base44.entities.DiarioEmocao.delete(id);
+      await api.entities.DiarioEmocao.delete(id);
       if (id === registroHojeId) {
         setEmocao(null); setTexto(""); setImagemLocal(null);
         setDesenhoLocal(null); setAudioLocal(null); setGravuras([]);

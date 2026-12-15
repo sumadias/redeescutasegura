@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 
 /**
  * Hook que encapsula toda a lógica de uma sessão de chat:
@@ -16,7 +16,7 @@ export function useChatSessao(sessaoId) {
 
   const fetchMensagens = useCallback(async () => {
     if (!sessaoId) return;
-    const msgs = await base44.entities.ChatMensagem.filter(
+    const msgs = await api.entities.ChatMensagem.filter(
       { sessao_id: sessaoId },
       "created_date",
       200
@@ -26,7 +26,7 @@ export function useChatSessao(sessaoId) {
 
   const fetchSessao = useCallback(async () => {
     if (!sessaoId) return;
-    const all = await base44.entities.ChatSessao.filter({ id: sessaoId });
+    const all = await api.entities.ChatSessao.filter({ id: sessaoId });
     if (all.length > 0) setSessao(all[0]);
   }, [sessaoId]);
 
@@ -51,7 +51,7 @@ export function useChatSessao(sessaoId) {
 
   const enviarMensagem = async (conteudo, remetente = "usuaria", tipo = "texto") => {
     if (!conteudo.trim() || !sessaoId) return;
-    await base44.entities.ChatMensagem.create({
+    await api.entities.ChatMensagem.create({
       sessao_id: sessaoId,
       remetente,
       conteudo,
@@ -63,7 +63,7 @@ export function useChatSessao(sessaoId) {
 
   const atualizarSessao = async (dados) => {
     if (!sessaoId) return;
-    await base44.entities.ChatSessao.update(sessaoId, dados);
+    await api.entities.ChatSessao.update(sessaoId, dados);
     await fetchSessao();
   };
 

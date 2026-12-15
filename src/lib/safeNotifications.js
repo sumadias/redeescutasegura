@@ -6,7 +6,7 @@
  *      await sendDiscreteEmail("appointment_confirmed", "destinatario@email.com");
  */
 
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 
 /**
  * Envia e-mail discreto usando os templates seguros.
@@ -18,7 +18,7 @@ export async function sendDiscreteEmail(templateKey, toEmail) {
   if (!toEmail) return;
   const tpl = DISCRETE_TEMPLATES[templateKey];
   if (!tpl) return;
-  await base44.integrations.Core.SendEmail({
+  await api.integrations.Core.SendEmail({
     to: toEmail,
     subject: tpl.subject,
     body: tpl.body,

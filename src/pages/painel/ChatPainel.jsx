@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,12 +15,17 @@ import InputMensagem from "@/components/chat/InputMensagem";
 import ModalHistorico from "@/components/chat/ModalHistorico";
 import { useChatSessao } from "@/hooks/useChatSessao";
 import { useFila } from "@/hooks/useFila";
+import { useAuth } from "@/lib/AuthContext";
 
-const PROFISSIONAL_DEMO = {
-  id: "prof-001",
-  nome: "Dra. Ana Beatriz",
-  especialidade: "Psicóloga Clínica",
-};
+/* Quem atende é a pessoa da equipe que está logada (antes era um
+   "profissional de demonstração" fixo, igual para todo mundo). */
+function profissionalDaConta(user) {
+  return {
+    id: user?.id || "",
+    nome: user?.full_name || user?.email || "Equipe da Rede",
+    especialidade: user?.role === "admin" ? "Coordenação" : "Equipe de atendimento",
+  };
+}
 
 const tipoLabel = {
   social: { label: "Assistente Social", color: "bg-blue-100 text-blue-800 border-blue-300", emoji: "👥" },
@@ -111,13 +116,13 @@ function PainelChatAtivo({ sessaoId, onEncerrar, profissional }) {
   };
 
   const handleEncerrar = async () => {
-    await base44.entities.ChatSessao.update(sessaoId, {
+    await api.entities.ChatSessao.update(sessaoId, {
       status: "encerrada",
       encerrada_em: new Date().toISOString(),
       avaliacao,
       observacoes_profissional: observacoes,
     });
-    await base44.entities.ChatMensagem.create({
+    await api.entities.ChatMensagem.create({
       sessao_id: sessaoId,
       remetente: "sistema",
       conteudo: "Atendimento encerrado pelo profissional. Obrigada por confiar no Rede Escuta Segura 💜",
@@ -258,6 +263,8 @@ function PainelChatAtivo({ sessaoId, onEncerrar, profissional }) {
 
 // Componente principal
 export default function ChatPainel() {
+  const { user } = useAuth();
+  const PROFISSIONAL = profissionalDaConta(user);
   const { aguardando, ativas, loading, refetch } = useFila();
   const [sessaoAtiva, setSessaoAtiva] = useState(null); // sessão sendo atendida AGORA
   const [view, setView] = useState("fila"); // fila | chat
@@ -267,19 +274,19 @@ export default function ChatPainel() {
   const [encerradas, setEncerradas] = useState([]);
   const [loadingEnc, setLoadingEnc] = useState(false);
 
-  const minhasAtivas = ativas.filter(s => s.profissional_id === PROFISSIONAL_DEMO.id);
+  const minhasAtivas = ativas.filter(s => s.profissional_id === PROFISSIONAL.id);
 
   const handleAceitar = async (sessao) => {
-    await base44.entities.ChatSessao.update(sessao.id, {
+    await api.entities.ChatSessao.update(sessao.id, {
       status: "ativa",
-      profissional_id: PROFISSIONAL_DEMO.id,
-      profissional_nome: PROFISSIONAL_DEMO.nome,
-      profissional_especialidade: PROFISSIONAL_DEMO.especialidade,
+      profissional_id: PROFISSIONAL.id,
+      profissional_nome: PROFISSIONAL.nome,
+      profissional_especialidade: PROFISSIONAL.especialidade,
     });
-    await base44.entities.ChatMensagem.create({
+    await api.entities.ChatMensagem.create({
       sessao_id: sessao.id,
       remetente: "sistema",
-      conteudo: `${PROFISSIONAL_DEMO.nome} entrou no atendimento. Você pode começar a escrever.`,
+      conteudo: `${PROFISSIONAL.nome} entrou no atendimento. Você pode começar a escrever.`,
       tipo: "texto",
     });
     setSessaoAtiva(sessao.id);
@@ -294,7 +301,7 @@ export default function ChatPainel() {
   };
 
   const handleVerHistorico = async (s) => {
-    const msgs = await base44.entities.ChatMensagem.filter({ sessao_id: s.id }, "created_date", 200);
+    const msgs = await api.entities.ChatMensagem.filter({ sessao_id: s.id }, "created_date", 200);
     setHistSessao(s);
     setHistMsgs(msgs);
     setModalHist(true);
@@ -302,7 +309,7 @@ export default function ChatPainel() {
 
   const handleCarregarEncerradas = async () => {
     setLoadingEnc(true);
-    const enc = await base44.entities.ChatSessao.filter({ status: "encerrada" }, "-created_date", 20);
+    const enc = await api.entities.ChatSessao.filter({ status: "encerrada" }, "-created_date", 20);
     setEncerradas(enc);
     setLoadingEnc(false);
   };
@@ -396,7 +403,7 @@ export default function ChatPainel() {
         <div className="p-3 border-t">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Shield className="w-3.5 h-3.5 text-primary" />
-            <span>Atendendo como: <strong>{PROFISSIONAL_DEMO.nome}</strong></span>
+            <span>Atendendo como: <strong>{PROFISSIONAL.nome}</strong></span>
           </div>
         </div>
       </div>
@@ -407,7 +414,7 @@ export default function ChatPainel() {
           <PainelChatAtivo
             sessaoId={sessaoAtiva}
             onEncerrar={handleEncerrarAtivo}
-            profissional={PROFISSIONAL_DEMO}
+            profissional={PROFISSIONAL}
           />
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-center px-8 space-y-4">

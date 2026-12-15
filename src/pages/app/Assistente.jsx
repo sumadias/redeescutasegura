@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
 import MapaPBNeon from "@/components/MapaPBNeon";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { responder, responderInformativo, SAUDACAO, detectarCidade } from "@/lib/assistenteRede";
 
 const C = {
@@ -110,7 +110,7 @@ export default function Assistente() {
   /* mesma normalização e mesma regra de sigilo do diretório */
   useEffect(() => {
     let vivo = true;
-    base44.entities.Servico.filter({ active: true })
+    api.entities.Servico.filter({ active: true })
       .then((rows) => {
         if (!vivo) return;
         setCadastrados((rows || []).map((r) => {

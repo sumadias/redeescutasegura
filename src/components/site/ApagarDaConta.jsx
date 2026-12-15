@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Trash2, Cloud, Loader2, AlertTriangle, Check } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/apiClient";
 import { useAuth } from "@/lib/AuthContext";
 import { T } from "@/components/site/tokens";
 import { Cartao } from "@/components/site/ui";
@@ -41,7 +41,7 @@ export default function ApagarDaConta() {
     setErroLeitura(false);
     try {
       const pares = await Promise.all(
-        ENTIDADES.map(async (e) => [e.chave, (await base44.entities[e.chave].filter({})).length])
+        ENTIDADES.map(async (e) => [e.chave, (await api.entities[e.chave].filter({})).length])
       );
       setContagem(Object.fromEntries(pares));
     } catch {
@@ -62,10 +62,10 @@ export default function ApagarDaConta() {
 
     for (const ent of ENTIDADES) {
       try {
-        const registros = await base44.entities[ent.chave].filter({});
+        const registros = await api.entities[ent.chave].filter({});
         for (const r of registros) {
           try {
-            await base44.entities[ent.chave].delete(r.id);
+            await api.entities[ent.chave].delete(r.id);
             apagados += 1;
           } catch {
             falhas.push(ent.rotulo);
