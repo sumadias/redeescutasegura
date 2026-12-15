@@ -1,13 +1,12 @@
-# Tudo em /api passa pelo index.php
+# Tudo em /api passa pelo index.php.
+# (A pasta lib/ tem o próprio .htaccess negando qualquer acesso direto.
+#  Não usar <FilesMatch> com "Require all denied" aqui: o Apache avalia o
+#  bloqueio ANTES do rewrite e barraria todas as rotas com 403.)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^ index.php [QSA,L]
 </IfModule>
-# Nada além do index.php é acessível por URL
-<FilesMatch "^(?!index\.php$).*">
-  Require all denied
-</FilesMatch>
 <IfModule LiteSpeed>
   CacheDisable public /
 </IfModule>
