@@ -11,6 +11,7 @@ import {
   ORIENTACAO_ZONA_RURAL, DATA_VERIFICACAO,
 } from "@/data/redePB";
 import { carregarRede, servicosDaCidade } from "@/lib/redeApoio";
+import { ESTADOS, estadoDe, municipiosDe } from "@/lib/estados";
 import { numeroParaLigar } from "@/lib/telefone";
 
 /* Tipos que são SEMPRE sigilosos, independentemente do que estiver cadastrado.
@@ -45,6 +46,7 @@ const TIPO_ROTULO = {
 const ORDEM_CATEGORIA = [
   "Delegacia / DEAM",
   "CRAM",
+  "Casa da Mulher",
   "Abrigo",
   "Defensoria",
   "Ministério Público",
@@ -56,6 +58,7 @@ const ORDEM_CATEGORIA = [
   "CRAS",
   "Assistência social",
   "Órgão gestor",
+  "Procuradoria da Mulher",
   "Centro de referência",
   "Centro POP",
   "Acolhimento de adultos",
@@ -73,13 +76,16 @@ const posicaoCategoria = (c) => {
   return i === -1 ? ORDEM_CATEGORIA.length : i;
 };
 function ordenarPorRelevancia(lista) {
-  return [...lista].sort((a, b) => posicaoCategoria(a.categoria) - posicaoCategoria(b.categoria));
+  /* dentro da categoria, primeiro o que se resolve pela internet (medida protetiva, boletim):
+     em cidade grande ficaria escondido atrás do "Mostrar todos" */
+  return [...lista].sort((a, b) =>
+    posicaoCategoria(a.categoria) - posicaoCategoria(b.categoria) || Boolean(b.site) - Boolean(a.site));
 }
 
 /* As categorias que atendem violência contra a mulher de forma especializada.
    Saúde geral é importante, mas não substitui delegacia, CRAM ou abrigo. */
 const ESPECIALIZADAS = [
-  "Delegacia / DEAM", "CRAM", "Abrigo", "Defensoria",
+  "Delegacia / DEAM", "CRAM", "Casa da Mulher", "Abrigo", "Defensoria",
   "Ministério Público", "CREAS", "Patrulha Maria da Penha", "Justiça",
   "Perícia / Sala Lilás",
 ];
@@ -128,6 +134,8 @@ const CAT_UI = {
   "Delegacia / DEAM":      { fg: C.purple,  bg: C.purpleSoft, icon: ShieldAlert, rot: "Delegacia / DEAM" },
   "Abrigo":                { fg: "#B02E69", bg: C.pinkSoft,   icon: Lock,        rot: "Abrigo" },
   "CRAM":                  { fg: "#B02E69", bg: C.pinkSoft,   icon: HandHeart,   rot: "CRAM" },
+  "Casa da Mulher":        { fg: "#B02E69", bg: C.pinkSoft,   icon: HandHeart,   rot: "Casa da Mulher" },
+  "Procuradoria da Mulher": { fg: C.purple, bg: C.purpleSoft, icon: Scale,       rot: "Procuradoria da Mulher" },
   "CREAS":                 { fg: C.teal,    bg: C.tealSoft,   icon: HandHeart,   rot: "CREAS" },
   "CRAS":                  { fg: C.teal,    bg: C.tealSoft,   icon: Users,       rot: "CRAS (assistência social)" },
   "UPA / Saúde":           { fg: C.red,     bg: C.redSoft,    icon: Plus,        rot: "UPA / Saúde" },
@@ -160,7 +168,7 @@ function LinhaServico({ s, cidade }) {
   return (
     <div className="rounded-xl border overflow-hidden" style={{ background: C.card, borderColor: C.border }}>
       <div className="p-4 flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
-        <div className="flex items-start gap-3 md:w-[34%] min-w-0">
+        <div className="flex items-start gap-3 md:w-[31%] min-w-0">
           <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: ui.bg }}>
             <Icone className="w-5 h-5" style={{ color: ui.fg }} aria-hidden="true" />
           </div>
@@ -171,10 +179,10 @@ function LinhaServico({ s, cidade }) {
           </div>
         </div>
 
-        <div className="md:w-[28%] text-xs leading-relaxed" style={{ color: C.muted }}>
+        <div className="md:flex-1 min-w-0 text-xs leading-relaxed" style={{ color: C.muted }}>
           <p className="flex items-center gap-1.5 font-medium" style={{ color: C.ink }}>
             <MapPin className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ui.fg }} aria-hidden="true" />
-            {s.local ? `${cidade || "Município"} – PB` : "Toda a Paraíba"}
+            {s.local ? `${cidade || "Município"} – ${s.uf || "PB"}` : estadoDe(s.uf).todo}
           </p>
           {s.local ? (
             s.sigiloso ? (
@@ -186,25 +194,32 @@ function LinhaServico({ s, cidade }) {
               <p className="mt-0.5 pl-5">{s.endereco || "Endereço não informado"}</p>
             )
           ) : (
-            <p className="mt-0.5 pl-5">Cobertura estadual/nacional</p>
+            <p className="mt-0.5 pl-5">Atende o estado inteiro</p>
           )}
         </div>
 
-        <div className="md:w-[24%] text-xs" style={{ color: C.muted }}>
+        <div className="md:w-[20%] min-w-0 text-xs" style={{ color: C.muted }}>
           <p className="flex items-center gap-1.5 font-medium" style={{ color: C.ink }}>
-            <Phone className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ui.fg }} aria-hidden="true" />{s.telefone || "Sem telefone confirmado"}
+            <Phone className="w-3.5 h-3.5 flex-shrink-0" style={{ color: ui.fg }} aria-hidden="true" /><span>{s.telefone ? s.telefone.replace(/ (?=\d)/g, "\u00a0").replace(/(\d)-(\d)/g, "$1\u2011$2") : (s.whatsapp ? `WhatsApp ${s.whatsapp}` : s.site ? "Atende pela internet" : "Sem telefone confirmado")}</span>
           </p>
           <p className="mt-0.5 flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />{s.horario}
           </p>
         </div>
 
-        <div className="md:w-[14%] flex md:justify-end gap-2">
+        <div className="md:w-[190px] md:flex-shrink-0 flex md:justify-end gap-2">
           {tel && (
             <a href={`tel:${tel}`}
               className="inline-flex items-center justify-center gap-1.5 h-11 px-3 rounded-lg text-xs font-semibold text-white"
               style={{ background: ui.fg }} aria-label={`Ligar para ${s.servico}`}>
               <Phone className="w-3.5 h-3.5" aria-hidden="true" /> Ligar
+            </a>
+          )}
+          {!tel && s.site && (
+            <a href={s.site} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center justify-center h-11 px-3 rounded-lg text-xs font-semibold text-white"
+              style={{ background: ui.fg }} aria-label={`Abrir o site de ${s.servico} em nova aba`}>
+              Abrir
             </a>
           )}
           <button onClick={() => setAberto(!aberto)}
@@ -239,7 +254,7 @@ function LinhaServico({ s, cidade }) {
               </p>
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                  `${s.servico}, ${s.endereco}, ${cidade || ""} - PB`
+                  `${s.servico}, ${s.endereco}, ${cidade || ""} - ${s.uf || "PB"}`
                 )}&travelmode=driving`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -265,6 +280,7 @@ function LinhaServico({ s, cidade }) {
 
 export default function RedeMunicipios() {
   const navigate = useNavigate();
+  const [uf, setUf] = useState("PB");
   const [ibge, setIbge] = useState("");
   const [busca, setBusca] = useState("");
   const [aba, setAba] = useState("Todos os serviços");
@@ -277,11 +293,11 @@ export default function RedeMunicipios() {
   useEffect(() => {
     let vivo = true;
     setRede("carregando");
-    carregarRede()
+    carregarRede(uf)
       .then(() => { if (vivo) setRede("pronta"); })
       .catch(() => { if (vivo) setRede("erro"); });
     return () => { vivo = false; };
-  }, [tentativa]);
+  }, [uf, tentativa]);
 
   useEffect(() => { setVerTodos(false); }, [ibge, aba, busca]);
 
@@ -316,7 +332,8 @@ export default function RedeMunicipios() {
     return () => { vivo = false; };
   }, []);
 
-  const municipio = useMemo(() => MUNICIPIOS.find((m) => m.ibge === ibge) || null, [ibge]);
+  const estado = estadoDe(uf);
+  const municipio = useMemo(() => municipiosDe(uf).find((m) => m.ibge === ibge) || null, [uf, ibge]);
 
   /* Serviços do município selecionado: os do arquivo verificado + os cadastrados
      cujo endereço menciona a cidade. Sem cidade selecionada, não listamos os
@@ -376,18 +393,26 @@ export default function RedeMunicipios() {
             <h2 className="text-xl font-bold" style={{ color: C.ink }}>Encontre ajuda na sua região</h2>
           </div>
           <p className="text-sm mb-4" style={{ color: C.muted }}>
-            Use os filtros abaixo para encontrar serviços de apoio na sua cidade
+            Escolha o estado e depois a cidade. Temos a Paraíba, Pernambuco, o Rio Grande do Norte e o Ceará.
           </p>
 
-          <div className="rounded-2xl border p-4 md:p-5 grid md:grid-cols-[1fr_1fr_auto] gap-3 items-end"
+          <div className="rounded-2xl border p-4 md:p-5 grid md:grid-cols-[1fr_1fr_1fr_auto] gap-3 items-end"
             style={{ background: C.card, borderColor: C.border }}>
             <div>
-              <label htmlFor="cidade" className="text-xs font-medium" style={{ color: C.muted }}>Filtrar por Cidade</label>
+              <label htmlFor="estado" className="text-xs font-medium" style={{ color: C.muted }}>Estado</label>
+              <select id="estado" value={uf} onChange={(e) => { setUf(e.target.value); setIbge(""); }}
+                className="mt-1.5 w-full h-11 rounded-lg border px-3 text-sm bg-white focus:outline-none focus:ring-2"
+                style={{ borderColor: "#C9BDE8", color: C.ink }}>
+                {ESTADOS.map((e) => <option key={e.uf} value={e.uf}>{e.nome}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="cidade" className="text-xs font-medium" style={{ color: C.muted }}>Cidade</label>
               <select id="cidade" value={ibge} onChange={(e) => setIbge(e.target.value)}
                 className="mt-1.5 w-full h-11 rounded-lg border px-3 text-sm bg-white focus:outline-none focus:ring-2"
                 style={{ borderColor: "#C9BDE8", color: C.ink }}>
-                <option value="">Todas as cidades da Paraíba</option>
-                {MUNICIPIOS.map((m) => <option key={m.ibge} value={m.ibge}>{m.nome}</option>)}
+                <option value="">Escolha a cidade</option>
+                {municipiosDe(uf).map((m) => <option key={m.ibge} value={m.ibge}>{m.nome}</option>)}
               </select>
             </div>
             <div>
@@ -408,7 +433,7 @@ export default function RedeMunicipios() {
         <section>
           <h2 className="text-xl font-bold" style={{ color: C.ink }}>Serviços disponíveis</h2>
           <p className="text-sm mb-4" style={{ color: C.muted }}>
-            Resultados para: {municipio ? `${municipio.nome} – PB` : "Todas as cidades"}
+            Resultados para: {municipio ? `${municipio.nome} – ${uf}` : estado.nome}
             {aba !== "Todos os serviços" ? ` · ${CAT_UI[aba]?.rot || aba}` : ""}
           </p>
 
@@ -503,7 +528,7 @@ export default function RedeMunicipios() {
                 <p className="text-sm mt-1" style={{ color: C.muted }}>
                   {municipio
                     ? "Tente outra categoria ou ligue 180."
-                    : "Assim mostramos os serviços que atendem você. Os telefones do alto da página funcionam em todo o estado."}
+                    : "Assim mostramos os serviços que atendem você. Os telefones do alto da página funcionam em todo o país."}
                 </p>
               </div>
             )}
@@ -520,7 +545,7 @@ export default function RedeMunicipios() {
                   {municipio.nome} não tem serviço especializado próprio
                 </p>
                 <p className="text-sm mt-1 leading-relaxed" style={{ color: "#6E1B42" }}>
-                  Nem toda cidade da Paraíba tem Delegacia da Mulher (DEAM), CRAM, casa abrigo ou
+                  Nem toda cidade tem Delegacia da Mulher (DEAM), CRAM, casa abrigo ou
                   Defensoria. Nesses casos, o atendimento é feito por uma <strong>unidade de referência
                   regional</strong> — e você tem direito a ser atendida nela.
                 </p>
@@ -583,8 +608,8 @@ export default function RedeMunicipios() {
 
         <p className="text-xs text-center pb-2" style={{ color: "#6A618A" }}>
           Fontes: Ministério da Saúde (CNES), Ministério do Desenvolvimento e Assistência Social
-          (Censo SUAS 2024), Ministério Público, Defensoria Pública, Tribunal de Justiça, Polícia
-          Civil e Secretaria da Mulher e da Diversidade Humana da Paraíba. Endereços e telefones
+          (Censo SUAS 2024) e, em cada estado, Ministério Público, Defensoria Pública, Tribunal de
+          Justiça, Polícia Civil e órgãos de políticas para as mulheres. Endereços e telefones
           podem mudar: ligue antes de ir.
           Última atualização: {DATA_VERIFICACAO}.
         </p>

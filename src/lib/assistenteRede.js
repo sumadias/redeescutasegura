@@ -11,6 +11,7 @@
 
 import { MUNICIPIOS, SERVICOS_ESTADUAIS } from "@/data/redePB";
 import { servicosDaCidade } from "@/lib/redeApoio";
+import { TODOS_MUNICIPIOS } from "@/lib/estados";
 
 export const TEXTO_SIGILO =
   "O endereço é sigiloso, por segurança. O acesso acontece por encaminhamento do CRAM, da DEAM ou da Justiça — ligue no número acima que elas fazem o encaminhamento.";
@@ -23,17 +24,83 @@ export function semAcento(t) {
 }
 
 /* ---------- detecção de cidade ---------- */
-/* Casa o maior nome possível, para "Santa Rita" não virar "Santa Cruz" e
-   para "São José de Piranhas" não ser confundido com "São José". */
-export function detectarCidade(texto) {
+/* Nome escrito de um jeito só: sem acento, sem hífen e sem apóstrofo. */
+const simples = (t) => ` ${semAcento(t).replace(/[^a-z0-9]+/g, " ").trim()} `;
+
+/* Cidades cujo nome também é palavra do dia a dia ("sinto solidão", "guarda e custódia").
+   Só valem com "em", "cidade de"..., com a sigla do estado ao lado, junto de um serviço
+   ou sozinhas na mensagem. */
+const PALAVRA_COMUM = new Set([
+  "amparo", "aparecida", "areia", "assuncao", "conceicao", "conde", "congo", "desterro", "diamante", "emas",
+  "esperanca", "imaculada", "lagoa", "lastro", "livramento", "logradouro", "malta", "marcacao", "passagem",
+  "paulista", "pilar", "prata", "sobrado", "soledade", "serraria", "boa vista", "bom sucesso", "capim", "arara",
+  "alianca", "barreiros", "bonito", "brejinho", "calcado", "capoeiras", "casinhas", "cedro", "condado", "correntes",
+  "cortes", "custodia", "escada", "exu", "feira nova", "ferreiros", "flores", "floresta", "gameleira", "granito",
+  "jaqueira", "lajedo", "machados", "moreno", "palmares", "panelas", "pedra", "pocao", "pombos", "primavera",
+  "ribeirao", "solidao", "terezinha", "terra nova", "trindade", "triunfo", "venturosa", "vertentes", "vicencia",
+  "alexandria", "barcelona", "cruzeta", "encanto", "equador", "grossos", "itau", "lajes", "lucrecia", "macau",
+  "martins", "montanhas", "monte alegre", "parana", "passa e fica", "pendencias", "pureza", "touros", "varzea", "venha ver",
+  "aurora", "barreira", "barro", "boa viagem", "caridade", "cascavel", "catarina", "cruz", "forquilha", "graca",
+  "granja", "horizonte", "independencia", "iracema", "jardim", "madalena", "marco", "milagres", "morrinhos",
+  "pereiro", "porteiras", "redencao", "salitre", "russas", "ouro branco", "campo grande", "santa maria",
+  "sao joao", "sao jose", "sao pedro", "boa ventura", "mari",
+]);
+
+/* Como as pessoas chamam algumas cidades. */
+const APELIDOS = {
+  jaboatao: "2607901", itamaraca: "2607604", noronha: "2605459", acu: "2400208",
+  campina: "2504009", jampa: "2507507",
+};
+
+const SERVICO = / (delegacia|deam|cram|cras|creas|defensoria|hospital|upa|posto|abrigo|servicos?|promotoria|forum|casa da mulher) /;
+const LUGAR = [" em", " cidade de", " municipio de", " sou de", " delegacia de", " cram de", " cras de", " creas de",
+  " defensoria de", " hospital de", " upa de", " promotoria de"];
+
+const NOME_ESTADO = { PB: "paraiba", PE: "pernambuco", RN: "rio grande do norte", CE: "ceara" };
+const NOMES = TODOS_MUNICIPIOS.map((m) => ({ m, n: simples(m.nome) }));
+
+/* Todas as cidades que o texto pode estar citando. Vale o maior nome, para "Santa Rita"
+   não virar "Santa Cruz" e "São José de Piranhas" não ser confundido com "São José".
+   Há 20 nomes repetidos entre os estados (Santa Cruz existe em três): sem o estado no
+   texto, devolve todas e o assistente pergunta qual é. */
+export function cidadesCitadas(texto) {
+  const t = simples(texto).replace(/ (no|neste|nesse|do|o|feliz|dia de|noite de|vespera de) natal /g, " ");
+  if (!t.trim()) return [];
+  const temServico = SERVICO.test(t);
+  /* a sigla do estado, logo depois do nome: "Triunfo PE", "Santa Cruz (RN)" */
+  const comSigla = ({ m, n }) => t.includes(`${n}${m.uf.toLowerCase()} `);
+  const vale = (x) => {
+    const { n } = x;
+    if (!t.includes(n)) return false;
+    if (!PALAVRA_COMUM.has(n.trim()) || t === n || comSigla(x)) return true;
+    if (LUGAR.some((l) => t.includes(`${l}${n}`))) return true;
+    return temServico && t.endsWith(n); /* "delegacia da mulher Bonito" */
+  };
+  let achados = NOMES.filter(vale);
+  const apelido = Object.keys(APELIDOS).find((a) => t.includes(` ${a} `));
+  const maior = Math.max(0, ...achados.map(({ n }) => n.length));
+  achados = achados.filter(({ n }) => n.length === maior);
+  if (!achados.length && apelido) return TODOS_MUNICIPIOS.filter((m) => m.ibge === APELIDOS[apelido]);
+  /* dois nomes diferentes do mesmo tamanho: fica o que foi escrito primeiro */
+  achados.sort((a, b) => t.indexOf(a.n) - t.indexOf(b.n));
+  achados = achados.filter(({ n }) => n === achados[0].n);
+  const doEstado = achados.filter((x) => comSigla(x) || t.includes(` ${NOME_ESTADO[x.m.uf]} `));
+  return (doEstado.length ? doEstado : achados).map(({ m }) => m);
+}
+
+/* A cidade citada, quando não há dúvida. Entre homônimas, vale a que já estava na conversa. */
+export function detectarCidade(texto, atual = null) {
+  const l = cidadesCitadas(texto);
+  return l.length === 1 ? l[0] : l.find((m) => m.ibge === atual?.ibge) || null;
+}
+
+/* Cidade de um cadastro da equipe, a partir do endereço. Os cadastros são só da Paraíba. */
+export function cidadeDoCadastro(texto) {
   const t = semAcento(texto);
-  if (!t) return null;
   let achado = null;
   for (const m of MUNICIPIOS) {
     const n = semAcento(m.nome);
-    if (n.length > 3 && t.includes(n)) {
-      if (!achado || n.length > semAcento(achado.nome).length) achado = m;
-    }
+    if (n.length > 3 && t.includes(n) && (!achado || n.length > semAcento(achado.nome).length)) achado = m;
   }
   return achado;
 }
@@ -55,11 +122,16 @@ const INTENCOES = [
 const CATS = {
   delegacia: ["Delegacia / DEAM", "Patrulha Maria da Penha", "Delegacia comum"],
   abrigo: ["Abrigo"],
-  cram: ["CRAM"],
+  cram: ["CRAM", "Casa da Mulher"],
   juridico: ["Defensoria"],
   creas: ["CREAS", "CRAS", "Assistência social"],
   mp: ["Ministério Público"],
   saude: ["UPA / Saúde", "Hospital", "CAPS", "Saúde", "Posto de saúde"],
+};
+
+const ROTULO_PERGUNTA = {
+  delegacia: "Delegacia", abrigo: "Abrigo", cram: "Centro de referência", juridico: "Defensoria",
+  creas: "Assistência social", mp: "Ministério Público", saude: "Saúde",
 };
 
 export function detectarIntencao(texto) {
@@ -94,7 +166,8 @@ const D_190 = () =>
 /* Resposta principal. Devolve { texto, cartoes, sugestoes } */
 export function responder(pergunta, contexto = {}) {
   const { cidadeAtual = null, cadastrados = [], semRede = false } = contexto;
-  const cidadeDita = detectarCidade(pergunta);
+  const citadas = cidadesCitadas(pergunta);
+  const cidadeDita = detectarCidade(pergunta, cidadeAtual);
   const cidade = cidadeDita || cidadeAtual;
   const intencao = detectarIntencao(pergunta);
 
@@ -109,13 +182,22 @@ export function responder(pergunta, contexto = {}) {
     };
   }
 
-  /* 2. sem cidade não dá para responder rede local */
+  /* 2. o mesmo nome em mais de um estado: pergunta, não adivinha */
+  if (!cidadeDita && citadas.length > 1) {
+    return {
+      texto: `Existe **${citadas[0].nome}** em mais de um estado. Qual é a sua?`,
+      cartoes: [],
+      sugestoes: citadas.map((m) => `${(CATS[intencao] && ROTULO_PERGUNTA[intencao]) || "Serviços"} em ${m.nome} - ${m.uf}`),
+    };
+  }
+
+  /* 3. sem cidade não dá para responder rede local */
   if (!cidade) {
     return {
       texto:
-        "Me diga a sua cidade que eu procuro os serviços mais perto de você. Pode escrever só o nome — por exemplo: *Campina Grande*, *João Pessoa*, *Patos*.\n\nSe preferir não dizer, o **180** atende todo o estado e faz o encaminhamento.",
+        "Me diga a sua cidade que eu procuro os serviços mais perto de você. Pode escrever só o nome — por exemplo: *Campina Grande*, *Recife*, *Natal*, *Fortaleza*.\n\nSe preferir não dizer, o **180** atende o país inteiro e faz o encaminhamento.",
       cartoes: [D_180()],
-      sugestoes: ["Campina Grande", "João Pessoa", "Patos", "O que é medida protetiva?"],
+      sugestoes: ["João Pessoa", "Recife", "Natal", "Fortaleza", "O que é medida protetiva?"],
     };
   }
 
@@ -131,7 +213,7 @@ export function responder(pergunta, contexto = {}) {
   const todos = servicosDaCidade(cidade.ibge, cadastrados);
   const daCidade = todos.filter((s) => s.local !== false);
 
-  /* 3. denúncia anônima */
+  /* 4. denúncia anônima */
   if (intencao === "anonimo") {
     return {
       texto:
@@ -141,7 +223,7 @@ export function responder(pergunta, contexto = {}) {
     };
   }
 
-  /* 4. busca por categoria */
+  /* 5. busca por categoria */
   const cats = CATS[intencao];
   if (cats) {
     const achados = todos
@@ -175,24 +257,33 @@ export function responder(pergunta, contexto = {}) {
       };
     }
 
+    /* abrigo de mulheres não aparece na lista nem quando existe */
+    if (intencao === "abrigo") {
+      return {
+        texto: `Os abrigos para mulheres têm endereço sigiloso, por segurança, e por isso não aparecem aqui.\n\nPara conseguir uma vaga, ligue **180** ou procure a delegacia, o **CREAS** ou o **CRAS** de **${cidade.nome}**. Eles fazem o encaminhamento. Em perigo imediato, ligue **190**.`,
+        cartoes: [D_180(), ...todos.filter((s) => s.categoria === "CREAS").slice(0, 2)],
+        cidade,
+        sugestoes: sugestoesPara(cidade, todos, intencao),
+      };
+    }
+
     /* categoria pedida não existe na cidade: 180 e os canais que atendem todo o estado */
     return {
       texto: `**${cidade.nome}** não tem ${
         intencao === "delegacia" ? "delegacia da mulher própria"
-        : intencao === "abrigo" ? "casa de acolhimento própria"
         : intencao === "cram" ? "CRAM próprio"
         : "esse serviço"
-      } no nosso levantamento — e isso é comum: nem toda cidade da Paraíba tem.\n\nVocê tem direito a ser atendida na **unidade de referência da sua região**. Ligue **180** que a central identifica qual é e te orienta sobre como chegar. O **CRAS** da sua cidade também faz esse encaminhamento.`,
+      } no nosso levantamento — e isso é comum: nem toda cidade tem.\n\nVocê tem direito a ser atendida na **unidade de referência da sua região**. Ligue **180** que a central identifica qual é e te orienta sobre como chegar. O **CRAS** da sua cidade também faz esse encaminhamento.`,
       cartoes: [D_180(), ...todos.filter((s) => s.local === false && cats.includes(s.categoria))],
       cidade,
       sugestoes: sugestoesPara(cidade, todos, intencao),
     };
   }
 
-  /* 5. lista geral da cidade */
+  /* 6. lista geral da cidade */
   if (daCidade.length) {
     const especializados = daCidade.filter((s) =>
-      ["Delegacia / DEAM", "CRAM", "Abrigo", "Defensoria", "CREAS", "Ministério Público", "Patrulha Maria da Penha"].includes(s.categoria) && !s.geral
+      ["Delegacia / DEAM", "CRAM", "Casa da Mulher", "Abrigo", "Defensoria", "CREAS", "Ministério Público", "Patrulha Maria da Penha"].includes(s.categoria) && !s.geral
     );
     const mostrar = especializados.length ? especializados : daCidade;
     return {
@@ -206,21 +297,23 @@ export function responder(pergunta, contexto = {}) {
   }
 
   return {
-    texto: `Ainda não tenho serviços cadastrados em **${cidade.nome}**. Não quer dizer que não exista — quer dizer que ainda não confirmamos em fonte oficial, e eu não publico o que não confirmei.\n\nLigue **180**: a central cobre todo o estado e te diz qual é a unidade de referência da sua região.`,
+    texto: `Ainda não tenho serviços cadastrados em **${cidade.nome}**. Não quer dizer que não exista — quer dizer que ainda não confirmamos em fonte oficial, e eu não publico o que não confirmei.\n\nLigue **180**: a central atende o país inteiro e te diz qual é a unidade de referência da sua região.`,
     cartoes: [D_180()],
     cidade,
     sugestoes: ["O que é medida protetiva?", "Quero denunciar sem me identificar"],
   };
 }
 
+/* nome repetido em outro estado leva a sigla junto, para a próxima pergunta não ficar em dúvida */
 function sugestoesPara(cidade, todos, jaVisto) {
   const tem = (c) => todos.some((s) => s.categoria === c);
   const opcoes = [];
-  if (jaVisto !== "delegacia" && tem("Delegacia / DEAM")) opcoes.push(`Delegacia da mulher em ${cidade.nome}`);
-  if (jaVisto !== "juridico" && tem("Defensoria")) opcoes.push(`Defensoria em ${cidade.nome}`);
-  if (jaVisto !== "cram" && tem("CRAM")) opcoes.push(`CRAM em ${cidade.nome}`);
+  const nome = cidadesCitadas(cidade.nome).length > 1 ? `${cidade.nome} - ${cidade.uf}` : cidade.nome;
+  if (jaVisto !== "delegacia" && tem("Delegacia / DEAM")) opcoes.push(`Delegacia da mulher em ${nome}`);
+  if (jaVisto !== "juridico" && tem("Defensoria")) opcoes.push(`Defensoria em ${nome}`);
+  if (jaVisto !== "cram" && tem("CRAM")) opcoes.push(`CRAM em ${nome}`);
   if (jaVisto !== "abrigo") opcoes.push("Preciso de um lugar seguro");
-  if (jaVisto !== "saude" && tem("UPA / Saúde")) opcoes.push(`Saúde em ${cidade.nome}`);
+  if (jaVisto !== "saude" && tem("UPA / Saúde")) opcoes.push(`Saúde em ${nome}`);
   opcoes.push("O que é medida protetiva?");
   return opcoes.slice(0, 4);
 }
@@ -263,7 +356,7 @@ export function responderInformativo(pergunta) {
 
 export const SAUDACAO = {
   texto:
-    "Oi. Eu ajudo a encontrar onde buscar apoio na Paraíba — delegacia da mulher, centro de referência, defensoria, saúde.\n\nMe diga **sua cidade** e o que você precisa. Se estiver em perigo agora, ligue **190**.\n\nEsta conversa não é gravada e não pede login.",
+    "Oi. Eu ajudo a encontrar onde buscar apoio na Paraíba, em Pernambuco, no Rio Grande do Norte e no Ceará — delegacia da mulher, centro de referência, defensoria, saúde.\n\nMe diga **sua cidade** e o que você precisa. Se estiver em perigo agora, ligue **190**.\n\nEsta conversa não é gravada e não pede login.",
   cartoes: [],
   sugestoes: ["Serviços em Campina Grande", "Preciso de um lugar seguro", "O que é medida protetiva?", "Quero denunciar sem me identificar"],
 };

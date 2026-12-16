@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import QuickExitButton from "@/components/QuickExitButton";
 import { api } from "@/api/apiClient";
-import { responder, responderInformativo, SAUDACAO, detectarCidade } from "@/lib/assistenteRede";
+import { responder, responderInformativo, SAUDACAO, detectarCidade, cidadeDoCadastro } from "@/lib/assistenteRede";
 import { numeroParaLigar } from "@/lib/telefone";
 import { carregarRede } from "@/lib/redeApoio";
 
@@ -75,6 +75,10 @@ function CartaoServico({ s, cidade }) {
         </p>
       )}
 
+      {!tel && s.whatsapp && (
+        <p className="text-xs mt-1" style={{ color: C.muted }}>WhatsApp: <strong>{s.whatsapp}</strong></p>
+      )}
+
       <div className="flex gap-2 mt-3">
         {tel.length >= 3 && (
           <a href={`tel:${tel}`}
@@ -83,10 +87,17 @@ function CartaoServico({ s, cidade }) {
             <Phone className="w-3.5 h-3.5" aria-hidden="true" /> {s.telefone}
           </a>
         )}
+        {!tel && s.site && (
+          <a href={s.site} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center h-11 px-3.5 rounded-lg text-xs font-semibold text-white"
+            style={{ background: cor }} aria-label={`Abrir o site de ${s.servico} em nova aba`}>
+            Abrir o site
+          </a>
+        )}
         {!s.sigiloso && s.endereco && !s.estadual && (
           <a
             href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-              `${s.servico}, ${s.endereco}, ${cidade || ""} - PB`)}&travelmode=driving`}
+              `${s.servico}, ${s.endereco}, ${cidade || ""} - ${s.uf || "PB"}`)}&travelmode=driving`}
             target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 h-11 px-3.5 rounded-lg text-xs font-semibold border"
             style={{ borderColor: cor + "55", color: cor }}
@@ -108,7 +119,7 @@ export default function Assistente() {
   const [pensando, setPensando] = useState(false);
   const fimRef = useRef(null);
 
-  /* já vai baixando a lista enquanto a pessoa lê a saudação */
+  /* já vai baixando a lista da Paraíba enquanto a pessoa lê a saudação */
   useEffect(() => { carregarRede().catch(() => {}); }, []);
 
   /* mesma normalização e mesma regra de sigilo do diretório */
@@ -119,7 +130,7 @@ export default function Assistente() {
         if (!vivo) return;
         setCadastrados((rows || []).map((r) => {
           const sigiloso = TIPOS_SIGILOSOS.includes(r.type);
-          const cid = detectarCidade(`${r.address || ""} ${r.name || ""}`);
+          const cid = cidadeDoCadastro(`${r.address || ""} ${r.name || ""}`);
           return {
             id: `loc-${r.id}`,
             categoria: TIPO_ROTULO[r.type] || "Outros serviços",
@@ -148,8 +159,9 @@ export default function Assistente() {
     /* pequeno atraso só para a resposta não "piscar" na tela; a busca é local.
        Se a lista não baixar, responde mesmo assim: 180 e 190 não dependem dela. */
     setTimeout(async () => {
-      const semRede = await carregarRede().then(() => false, () => true);
-      const nova = detectarCidade(p);
+      const nova = detectarCidade(p, cidadeAtual);
+      const uf = (nova || cidadeAtual)?.uf;
+      const semRede = uf ? await carregarRede(uf).then(() => false, () => true) : false;
       if (nova) setCidadeAtual(nova);
       const r =
         responderInformativo(p) ||
@@ -180,7 +192,7 @@ export default function Assistente() {
           <div className="min-w-0">
             <h1 className="text-[#2E2352] font-semibold text-base leading-tight">Assistente da Rede</h1>
             <p className="text-xs" style={{ color: "#4F4570" }}>
-              Sem login · sem gravação {cidadeAtual ? `· ${cidadeAtual.nome}` : ""}
+              Sem login · sem gravação {cidadeAtual ? `· ${cidadeAtual.nome} – ${cidadeAtual.uf}` : ""}
             </p>
           </div>
           <a href="tel:180"

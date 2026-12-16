@@ -14,7 +14,7 @@ export default function Emergencia() {
             <div className="duas">
               <div>
                 <h1>Onde buscar ajuda</h1>
-                <p className="lead">Toque no número para ligar. Todos atendem 24 horas, de graça, em toda a Paraíba.</p>
+                <p className="lead">Toque no número para ligar. Todos atendem 24 horas, de graça, em todo o Brasil.</p>
                 <p className="peq" style={{ marginTop: 12 }}>Esta página não pede cadastro e não guarda a cidade que você escolhe.</p>
                 <div className="acoes"><Link className="bt claro" to="/assistente">Perguntar ao assistente</Link></div>
               </div>
