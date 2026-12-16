@@ -45,8 +45,12 @@ twa-manifest.json
 *.apk
 /android/
 manifest-checksum.txt
-app/
-gradle/
+# "app/" sem a barra inicial casava com QUALQUER pasta chamada app em
+# qualquer nivel — inclusive src/pages/app/ e src/components/app/, que sao
+# codigo do produto. Arquivos novos nessas pastas ficavam invisiveis para o
+# git. A barra inicial prende o padrao a raiz, onde fica o projeto Android.
+/app/
+/gradle/
 gradlew
 gradlew.bat
 build.gradle
@@ -54,5 +58,5 @@ settings.gradle
 gradle.properties
 local.properties
 store_icon.png
-.gradle/
-build/
+/.gradle/
+/build/

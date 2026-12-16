@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { motion } from "framer-motion";
-import QuickExitButton from "@/components/QuickExitButton";
 import { base44 } from "@/api/base44Client";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -93,7 +92,6 @@ export default function MapaRede() {
 
   return (
     <div className="min-h-screen relative" style={{ background: "#FAF9F7" }}>
-      <QuickExitButton />
 
       <div className="px-4 py-6 space-y-4">
         <button onClick={() => navigate("/app/menu")} className="flex items-center gap-2 text-sm pt-6 focus:outline-none focus:ring-2 rounded" style={{ color: "#78716C" }}>

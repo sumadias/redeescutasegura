@@ -161,19 +161,27 @@ export default function Assistente() {
 
       {/* topo */}
       <div className="relative overflow-hidden shrink-0" style={{ background: "linear-gradient(115deg,#150E38 0%,#1E1450 45%,#2A1A63 100%)" }}>
-        {/* dimensionada pela altura da faixa, como no hero da Emergência */}
-        <MapaPBNeon className="absolute pointer-events-none opacity-40 h-[190%] w-auto max-w-none right-[-8%] top-1/2 -translate-y-1/2" />
-        {/* pr reserva a faixa do botão fixo "Sair rapidamente" (z-50) */}
-        <div className="max-w-2xl mx-auto pl-2 pr-[160px] py-4 relative flex items-center gap-3">
-          <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/emergencia"))}
-            className="p-1.5 rounded-lg text-white/80 hover:text-white" aria-label="Voltar">
-            <ArrowLeft className="w-5 h-5" />
-          </button>
+        {/* dimensionada pela altura da faixa, como no hero da Emergência; no
+            celular o right-2 deixa o coração inteiro à esquerda do 180, em vez
+            de meio escondido atrás dele */}
+        <MapaPBNeon className="absolute pointer-events-none opacity-40 h-[190%] w-auto max-w-none right-2 sm:right-[-8%] top-1/2 -translate-y-1/2" />
+        {/* pr reserva a faixa do botão fixo "Sair rapidamente" (z-50). Abaixo
+            de sm a reserva espremia o título: lá o Voltar sobe para a altura
+            desse botão (pt-3.5 alinha os centros) e o título e o 180 ganham a
+            linha de baixo inteira. */}
+        <div className="max-w-2xl mx-auto px-3 pt-3.5 pb-4 sm:pl-2 sm:pr-[160px] sm:pt-4 relative flex flex-wrap sm:flex-nowrap items-center gap-3">
+          {/* basis-full no invólucro, nunca no botão: esticaria a área clicável */}
+          <div className="flex basis-full sm:basis-auto">
+            <button onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/emergencia"))}
+              className="p-1.5 rounded-lg text-white/80 hover:text-white" aria-label="Voltar">
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+          </div>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{ background: "rgba(255,45,120,0.18)", border: "1px solid rgba(255,45,120,0.4)" }}>
             <Bot className="w-5 h-5" style={{ color: "#FF7DAE" }} aria-hidden="true" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1 sm:flex-initial">
             <h1 className="text-white font-bold text-base leading-tight">Assistente da Rede</h1>
             <p className="text-xs" style={{ color: "#C9C2E8" }}>
               Sem login · sem gravação {cidadeAtual ? `· ${cidadeAtual.nome}` : ""}

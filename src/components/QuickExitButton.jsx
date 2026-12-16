@@ -1,32 +1,14 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { sairRapido, getQuickExitUrl } from "@/lib/sairRapido";
 
-const DEFAULT_EXIT_URL = "https://www.google.com/search?q=previsao+do+tempo+hoje";
+/* Re-exportado para nao quebrar quem ja importava daqui. */
+export { getQuickExitUrl };
 
-export function getQuickExitUrl() {
-  try {
-    return localStorage.getItem("quick_exit_url") || DEFAULT_EXIT_URL;
-  } catch {
-    return DEFAULT_EXIT_URL;
-  }
-}
+/* A limpeza vive em @/lib/sairRapido: o cabecalho do aplicativo e o heroi
+   da Inicio precisam exatamente da mesma. */
+const activateExit = sairRapido;
 
-function activateExit() {
-  // Limpar dados sensíveis antes de sair (quick_exit_url é mantido intencionalmente)
-  try {
-    localStorage.removeItem("esc_anon_id");
-    localStorage.removeItem("diary_master_key");
-    localStorage.removeItem("chat_session_key");
-    sessionStorage.clear();
-  } catch {}
-
-  // Substituir histórico para não voltar com "voltar"
-  try {
-    window.history.replaceState(null, "", "/");
-  } catch {}
-
-  window.location.replace(getQuickExitUrl());
-}
 
 export default function QuickExitButton() {
   useEffect(() => {

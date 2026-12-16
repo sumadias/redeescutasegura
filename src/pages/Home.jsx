@@ -100,6 +100,29 @@ export default function Home() {
         Navegação livre: as páginas de emergência e de informação não pedem cadastro.
       </div>
 
+      {/* Convite ao aplicativo (ADR-003). Esta home e o site institucional;
+          a experiencia de aplicativo vive em /app/inicio, e e para la que o
+          TWA aponta. Quem chega pelo celular precisa de uma porta visivel. */}
+      <Secao className="pt-8 md:pt-10">
+        <Link to="/app/inicio"
+          className="rounded-2xl border p-4 flex items-center gap-3"
+          style={{ background: T.roxoSuave, borderColor: T.borda }}>
+          <span className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+            style={{ background: T.cartao }}>
+            <Smartphone className="w-5 h-5" style={{ color: T.roxo }} aria-hidden="true" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-bold text-sm" style={{ color: T.tinta }}>
+              Abrir o aplicativo
+            </span>
+            <span className="block text-sm mt-0.5 leading-relaxed" style={{ color: T.texto }}>
+              Emergencia, Meu Espaco, jogos e busca de servico, em uma tela so.
+            </span>
+          </span>
+          <ArrowRight className="w-4 h-4 flex-shrink-0" style={{ color: T.roxo }} aria-hidden="true" />
+        </Link>
+      </Secao>
+
       {/* ATENDIMENTO ESTADUAL */}
       <Secao className="py-10 md:py-14">
         <Cartao className="p-5 md:p-6">

@@ -36,9 +36,17 @@ import Agenda from './pages/painel/Agenda';
 import ChatUsuaria from './pages/app/ChatUsuaria';
 import Assistente from './pages/app/Assistente';
 import SiteLayout from './components/site/SiteLayout';
+import AppShell from './components/app/AppShell';
+import Inicio from './pages/app/Inicio';
+import Ajuda from './pages/app/Ajuda';
+import Telefones from './pages/app/Telefones';
+import JogosApp from './pages/app/JogosApp';
+import BuscarAjuda from './pages/app/BuscarAjuda';
+import MeuEspacoApp from './pages/app/MeuEspacoApp';
 import RolagemDeRota from './components/RolagemDeRota';
 import BarraAcessibilidade from './components/BarraAcessibilidade';
 import TrancaPorInatividade from './components/TrancaPorInatividade';
+import { ConfirmacaoDeChamada } from './components/Ligar';
 import SobreARede from './pages/site/SobreARede';
 import NossosProjetos from './pages/site/NossosProjetos';
 import JogosEducativos from './pages/site/JogosEducativos';
@@ -87,6 +95,8 @@ const AuthenticatedApp = () => {
     <BarraAcessibilidade />
     {/* Encerra a sessão parada nas rotas com conteúdo pessoal (SEG-01). */}
     <TrancaPorInatividade />
+    {/* Intercepta todo link tel: e pede confirmacao antes de discar. */}
+    <ConfirmacaoDeChamada />
     <Routes>
       {/* Auth routes */}
       <Route path="/login" element={<Login />} />
@@ -118,26 +128,39 @@ const AuthenticatedApp = () => {
         <Route path="/orientacao/relato" element={<RelatoOrganizado />} />
         <Route path="/orientacao/simples" element={<LeituraSimples />} />
 
-        {/* Emergencia e Meu Espaco passam a usar o cabecalho e o rodape do
-            site, a pedido: antes eram as unicas paginas sem a navegacao. */}
+        {/* Emergencia usa o cabecalho e o rodape do site. Meu Espaco saiu
+            daqui e passou para a casca do aplicativo (ADR-003). */}
         <Route path="/emergencia" element={<Emergencia />} />
         <Route path="/app/emergencia" element={<Emergencia />} />
-        <Route element={<ProtectedRoute unauthenticatedElement={<MeuEspacoGuard />} />}>
-          <Route path="/app/meu-espaco" element={<MeuEspaco />} />
-        </Route>
       </Route>
 
       {/* Página "30 segundos" (#13) — mínima e standalone, fora do layout do
           site de propósito: leveza é o requisito. */}
       <Route path="/agora" element={<Agora />} />
 
+      {/* Casca do aplicativo (ADR-003): cabeçalho compacto, conteúdo e barra
+          inferior de quatro destinos. É para onde o TWA aponta. A home
+          institucional em "/" continua intacta, para quem chega pelo
+          navegador de computador. */}
+      <Route element={<AppShell />}>
+        <Route path="/app/inicio" element={<Inicio />} />
+        <Route path="/app/ajuda" element={<Ajuda />} />
+        <Route path="/app/telefones" element={<Telefones />} />
+        <Route path="/app/jogos" element={<JogosApp />} />
+        <Route path="/app/mapa" element={<BuscarAjuda />} />
+        {/* mapa completo do site, com endereco e horario de cada servico */}
+        <Route path="/app/mapa-completo" element={<MapaRede />} />
+        <Route element={<ProtectedRoute unauthenticatedElement={<MeuEspacoGuard />} />}>
+          <Route path="/app/meu-espaco" element={<MeuEspacoApp />} />
+        </Route>
+      </Route>
+
       {/* Rotas públicas — sem login */}
-      <Route path="/app" element={<Navigate to="/app/menu" replace />} />
+      <Route path="/app" element={<Navigate to="/app/inicio" replace />} />
       <Route path="/app/menu" element={<AppMenu />} />
       {/* Assistente automático — público, sem login e sem gravar conversa */}
       <Route path="/assistente" element={<Assistente />} />
       <Route path="/app/assistente" element={<Assistente />} />
-      <Route path="/app/mapa" element={<MapaRede />} />
       <Route path="/app/acolhimento" element={<Acolhimento />} />
       <Route path="/app/apoio" element={<ApoioJuridico />} />
       {/* Conteúdo informativo e serviços — acesso livre, sem login */}

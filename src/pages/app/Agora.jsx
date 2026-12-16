@@ -73,8 +73,11 @@ export default function Agora() {
                 A ligação para o 190 só começa quando você tocar abaixo.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-4">
+                {/* Esta tela ja tem a sua propria confirmacao acima. Um
+                    segundo dialogo seria confirmar a mesma decisao duas vezes. */}
                 <a
                   href="tel:190"
+                  data-ligar-imediato="true"
                   className="flex-1 h-14 rounded-xl bg-white inline-flex items-center justify-center gap-2 font-extrabold text-lg"
                   style={{ color: C.perigo }}
                 >
