@@ -1,7 +1,7 @@
 /* Sobe o back-end PHP local em http://127.0.0.1:8787 (o Vite faz proxy de /api).
  * Uso: npm run api      (em outro terminal: npm run dev)
  * Requer PHP 8.1+ com pdo_sqlite, openssl e mbstring. A configuração de dev
- * fica em scripts/api-dev/config.php (fora do git) — veja config.exemplo.php.
+ * fica em scripts/api-dev/config.php (fora do git) — copie de config.dev.exemplo.php.
  */
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
@@ -12,7 +12,7 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.resolve(aqui, "../..");
 const config = path.join(aqui, "config.php");
 if (!existsSync(config)) {
-  console.error("Falta scripts/api-dev/config.php — copie de config.exemplo.php e use 'modo' => 'dev' com SQLite.");
+  console.error("Falta scripts/api-dev/config.php — copie de config.dev.exemplo.php.");
   process.exit(1);
 }
 

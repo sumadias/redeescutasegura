@@ -49,14 +49,14 @@ desenvolvimento os e-mails não saem da máquina: ficam em `scripts/api-dev/dado
 > O diretório da rede continua funcionando pelos arquivos versionados.
 
 1. **PHP 8.1+** no domínio (em 15/12/2026 já estava em 8.3).
-2. **Banco:** `apopyr59_redeescuta` (criado em 15/12/2026).
-3. **Usuário do banco** `apopyr59_redeapi` — criado por quem administra a conta, com senha do
+2. **Banco** MySQL, criado no painel da hospedagem.
+3. **Usuário do banco** — criado por quem administra a conta, com senha do
    gerador do cPanel, e ligado ao banco com todos os privilégios.
-4. **Configuração** em `/home3/apopyr59/redeescutasegura-config.php` (fora da pasta pública,
+4. **Configuração** em `/home/<usuario>/redeescutasegura-config.php` (fora da pasta pública,
    permissão 0600), a partir de `scripts/api-dev/config.exemplo.php`. Os únicos campos a
    preencher à mão são a senha do banco e o e-mail da administração (`admin_inicial`).
 5. **Chave de criptografia:** não precisa criar. Na primeira execução o servidor gera
-   `/home3/apopyr59/redeescutasegura-chave.key` (0600). **Baixe uma cópia de segurança** desse
+   `/home/<usuario>/redeescutasegura-chave.key` (0600). **Baixe uma cópia de segurança** desse
    arquivo e guarde fora do servidor — sem ele os dados cifrados não abrem.
 6. **Publicar** (push na `main`). Em ~5 min, conferir `https://redeescutasegura.com.br/api/saude`
    e `https://redeescutasegura.com.br/api/entidades/Servico` (este testa o banco).
@@ -75,9 +75,7 @@ desenvolvimento os e-mails não saem da máquina: ficam em `scripts/api-dev/dado
 
 ## Depois de validar em produção (ações no painel do Base44)
 
-1. Apagar o endereço e as coordenadas do registro *Casa de Acolhimento Sílvia Mariz Fernandes*,
-   que continuam públicos na API do Base44 enquanto o app existir lá.
-2. Desativar ou excluir o app no Base44, para não sobrar uma segunda cópia dos dados.
+Desativar ou excluir o app no Base44, para não sobrar uma segunda cópia dos dados.
 
 ## Desfazer
 

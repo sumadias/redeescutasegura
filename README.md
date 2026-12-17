@@ -5,6 +5,36 @@
 [![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-5a0fc8)](public/manifest.json)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
+## In English
+
+**Rede Escuta Segura** ("Safe Listening Network") is a free, open-source platform for women facing
+violence in Northeast Brazil and for the professionals who support them. It is live at
+[redeescutasegura.com.br](https://redeescutasegura.com.br), in Portuguese.
+
+**The problem.** A woman who decides to seek help often does not know which service to go to, and
+searching for one can leave traces on a phone her abuser checks. Official data exists, but it is
+scattered across health, social assistance, police and justice sources.
+
+**What it does**
+
+- **Service directory:** 16,412 support services covering all 759 municipalities in Paraíba,
+  Pernambuco, Rio Grande do Norte and Ceará, built mainly from official sources. No account needed.
+- **Safety by design:** a quick-exit button, automatic lock after two minutes of inactivity in
+  private areas, and shelter addresses that are never published.
+- **Private space:** safety plan, mood diary and letters, encrypted at rest (AES-256-GCM).
+- **Plain-language content**, and a panel for the professionals who provide care.
+
+**Status.** A young project with one maintainer, started in July 2026. Help is welcome, especially with
+data corrections, accessibility and new states: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Stack.** React 18, Vite and Tailwind CSS on the front end; PHP 8.1+ and MySQL on the back end.
+MIT license.
+
+> This is support software, not an emergency service. In Brazil, call **190** (police) or **180**
+> (women's helpline).
+
+## Em português
+
 Plataforma de acolhimento, orientação e encaminhamento para **mulheres em situação de violência
 na Paraíba** — e para a rede de profissionais que as atende. No ar em
 **[redeescutasegura.com.br](https://redeescutasegura.com.br)**.
@@ -26,7 +56,7 @@ detalhe de interface.
 | Salvaguarda | Implementação |
 | --- | --- |
 | **Saída rápida** | Botão presente em toda tela sensível: abandona a sessão e troca a página na hora — [`src/components/QuickExitButton.jsx`](src/components/QuickExitButton.jsx) |
-| **PIN de acesso** | O conteúdo pessoal só abre com PIN, não basta abrir o app |
+| **Conta e tranca automática** | O conteúdo pessoal só abre com login e tranca depois de 2 minutos sem uso — [`src/components/TrancaPorInatividade.jsx`](src/components/TrancaPorInatividade.jsx) |
 | **Sem vazamento de domínio** | Sair da conta não devolve a pessoa para um domínio de terceiro que denuncie o que ela usou |
 | **Cache que expira de verdade** | O service worker é versionado com o SHA do commit no build; sem isso o navegador nunca reinstalaria o worker e o cache antigo permaneceria no aparelho |
 | **LGPD explícita** | Páginas de privacidade e de dados pessoais escritas para a usuária, não para o jurídico — [`src/pages/site/MeusDados.jsx`](src/pages/site/MeusDados.jsx) |
@@ -47,6 +77,10 @@ encaminhamentos, serviços, relatórios e mapa de calor das ocorrências.
 **Administração** (`src/pages/admin`) — dashboard, gestão de usuárias e configuração.
 
 ## Dados da rede de proteção
+
+A busca reúne **16.412 serviços nos 759 municípios** da Paraíba, de Pernambuco, do Rio Grande do Norte
+e do Ceará. Não é preciso ter conta para usar. O formato dos dados está em
+[CONTRIBUTING.md](CONTRIBUTING.md#como-os-dados-da-rede-são-organizados).
 
 O mapa da rede usa **fontes oficiais** — cadastro do CNES cruzado com os equipamentos
 especializados de atendimento à mulher e com os CRAS e CREAS do Censo SUAS (MDS). Levantamentos publicados de forma agregada estavam
@@ -74,13 +108,13 @@ push na main  →  GitHub Actions (npm ci + vite build)
 
 ## Rodando localmente
 
-Pré-requisitos: Node.js 22+ e PHP 8.1+ (com pdo_sqlite, openssl e mbstring).
+Pré-requisitos: Node.js 22.13+ e PHP 8.1+ (com pdo_sqlite, openssl e mbstring).
 
 ```bash
 npm install
-cp scripts/api-dev/config.exemplo.php scripts/api-dev/config.php   # use 'modo' => 'dev' e SQLite
+cp scripts/api-dev/config.dev.exemplo.php scripts/api-dev/config.php
 npm run api       # back-end local em 127.0.0.1:8787
-npm run dev       # site em localhost:5173, com /api apontando para o back-end local
+npm run dev       # em outro terminal: site em localhost:5173
 npm run test:api  # verificações de ponta a ponta da API
 ```
 
@@ -94,6 +128,9 @@ npm run lint      # ESLint
 ```
 
 ## Contribuindo
+
+Comece por [CONTRIBUTING.md](CONTRIBUTING.md): regras de segurança, como corrigir um dado, como rodar o
+projeto e como levar para outro estado.
 
 Alterações passam primeiro por validação em ambiente de desenvolvimento antes de ir ao ar.
 Recurso novo entra como **adição** ao fluxo existente — o caminho que a usuária já conhece
