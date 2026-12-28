@@ -1,0 +1,123 @@
+[
+ {
+  "id": "6a4687c7c73da360ad49c284",
+  "antes": {
+   "address": "Avenida Floriano Peixoto, nº 1045, Malvinas / Centro, Campina Grande - PB",
+   "latitude": -7.238,
+   "longitude": -35.9
+  },
+  "depois": {
+   "address": "Avenida Floriano Peixoto, nº 4700, Malvinas, Campina Grande - PB",
+   "latitude": -7.23947,
+   "longitude": -35.93175
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c27f",
+  "antes": {
+   "hours": "Seg–Sex 8h–17h"
+  },
+  "depois": {
+   "hours": "7h às 13h"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c27e",
+  "antes": {
+   "phone": "(83) 3343-4111 | Alternativo: (83) 3342-2767",
+   "hours": "Segunda a quinta, das 8h às 12h. Sexta com expediente interno."
+  },
+  "depois": {
+   "phone": "(83) 99612-4600",
+   "hours": "Seg–Sex 8h–12h"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c27b",
+  "antes": {
+   "phone": "(83) 98826-8834 | Central nacional: 180",
+   "hours": "Segunda a sexta, das 8h às 17h"
+  },
+  "depois": {
+   "phone": "(83) 3342-9129 | WhatsApp: (83) 98826-8834",
+   "hours": "Seg–Sex 8h–12h e 14h–17h"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c27a",
+  "antes": {
+   "address": "Rua Capitão João Alves de Lira, nº 354, Bairro Prata, Campina Grande - PB",
+   "phone": "(83) 8839-1631 / (83) 3322-2368",
+   "hours": "Seg–Sex 8h–17h"
+  },
+  "depois": {
+   "address": "Rua Capitão João Alves de Lira, nº 295, Bairro Prata, Campina Grande - PB",
+   "phone": "(83) 3310-6279 | WhatsApp: (83) 98826-6906",
+   "hours": "Seg–Sex 8h–18h"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c279",
+  "antes": {
+   "address": "Avenida Otacílio Nepomuceno, nº 430, Bairro Catolé, Campina Grande - PB",
+   "phone": "(83) 3310-6117 / (83) 98898-4955",
+   "name": "CREAS Campina Grande II (Catolé)",
+   "latitude": -7.229,
+   "longitude": -35.886,
+   "hours": "Seg–Sex 8h–17h"
+  },
+  "depois": {
+   "address": "Rua Antônio Cirilo Gomes, nº 108, Bairro Cruzeiro, Campina Grande - PB",
+   "phone": "(83) 3310-6117",
+   "name": "CREAS Campina Grande II",
+   "latitude": null,
+   "longitude": null,
+   "hours": "Ligue antes de ir"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c278",
+  "antes": {
+   "address": "Rua Desembargador Trindade, nº 162, Centro, Campina Grande - PB",
+   "name": "CREAS Campina Grande I (Centro)",
+   "latitude": -7.216,
+   "longitude": -35.881,
+   "hours": "Seg–Sex 8h–17h"
+  },
+  "depois": {
+   "address": "Avenida Cônsul Joseph Noujaim Habib Nacad, nº 1346, Bairro Catolé, Campina Grande - PB",
+   "name": "CREAS Campina Grande I",
+   "latitude": null,
+   "longitude": null,
+   "hours": "Ligue antes de ir"
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c276",
+  "antes": {
+   "address": "Operação itinerante - SEMDH / Polícia Militar de Campina Grande",
+   "phone": "190 / 180",
+   "name": "Patrulha Maria da Penha (Operação Itinerante)",
+   "hours": "24h",
+   "latitude": -7.2177,
+   "longitude": -35.8817
+  },
+  "depois": {
+   "address": "Rua Coronel João Lourenço Porto, nº 179, Centro, Campina Grande - PB",
+   "phone": "(83) 3342-3856 / (83) 3221-1673 | Emergência: 190",
+   "name": "Patrulha Maria da Penha",
+   "hours": "Ligue antes de ir. Em emergência, ligue 190 (24h)",
+   "latitude": null,
+   "longitude": null
+  }
+ },
+ {
+  "id": "6a4687c7c73da360ad49c274",
+  "antes": {
+   "phone": "(83) 3310-9300 / (83) 3310-9303 / (83) 3310-9310"
+  },
+  "depois": {
+   "phone": "(83) 3310-9310 / (83) 3310-9309 / (83) 3310-9300"
+  }
+ }
+]
